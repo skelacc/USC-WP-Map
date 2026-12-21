@@ -61,3 +61,40 @@ export function resetInstallPrompt() {
   deferred = null
   listeners.clear()
 }
+
+// hub-925: Hinweis „Zum Startbildschirm hinzufügen“ auch ohne `beforeinstallprompt` (iPhone/iPad, Firefox) und
+// einmal als Fenster nach echter Nutzung. Regeln wie im Hub (`src/shared/install-prompt.ts`, hub-221).
+
+/** Wo der Browser keinen eigenen Dialog anbietet, zeigt die App eine kurze Anleitung */
+export type InstallGuide = 'ios' | 'android'
+
+export function installGuide(ua: string): InstallGuide | null {
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'ios'
+  if (/Android/i.test(ua)) return 'android'
+  return null
+}
+
+export const INSTALL_MIN_DAYS = 3
+export const INSTALL_MIN_SESSION_MS = 60_000
+export const INSTALL_PAUSE_DAYS = 30
+const MAX_DAYS = 30
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/** Datum als `JJJJ-MM-TT` in der Ortszeit (nur das Datum) */
+export function usageDay(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+
+/** Nutzungstage ohne Doppelte und fremde Werte, höchstens die neuesten 30 */
+export function addUsageDay(days: readonly string[], day: string): string[] {
+  const all = [...new Set([...days.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)), day])].sort()
+  return all.slice(-MAX_DAYS)
+}
+
+/** Fenster nach Nutzung: an mindestens 3 Tagen genutzt, gerade 60 s da, nach „Später“ 30 Tage Ruhe */
+export function shouldAskInstall(o: { days: readonly string[]; sessionMs: number; laterAt: Date | null; now: Date }): boolean {
+  if (o.days.length < INSTALL_MIN_DAYS || o.sessionMs < INSTALL_MIN_SESSION_MS) return false
+  if (o.laterAt && o.now.getTime() - o.laterAt.getTime() < INSTALL_PAUSE_DAYS * DAY_MS) return false
+  return true
+}
