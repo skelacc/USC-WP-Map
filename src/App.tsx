@@ -3,6 +3,7 @@ import { AlertTriangle, Dumbbell, List, Loader2, LocateFixed } from 'lucide-reac
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { DataDialog } from '@/components/data/DataDialog'
+import { InstallNudge } from '@/components/InstallHint'
 import { MergeDialog } from '@/components/detail/MergeDialog'
 import { StudioDetail } from '@/components/detail/StudioDetail'
 import { ActivityFilter, PlusToggle } from '@/components/filters/ActivityFilter'
@@ -568,6 +569,8 @@ export default function App() {
           onClose={closeMerge}
         />
       )}
+      {/* hub-925: einmal nach echter Nutzung „Studio Map als App“ */}
+      <InstallNudge />
     </div>
   )
 }
