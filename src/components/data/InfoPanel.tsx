@@ -49,8 +49,8 @@ export function InfoPanel({ dataset, tiles }: { dataset: Dataset | null; tiles?:
             ermittelt (OpenStreetMap). So ergänzte Straßen sind mit „ca.“ gekennzeichnet.
           </Note>
         )}
-        <Note warn title="Außerhalb Berlins nur Wellpass">
-          Urban Sports Club wird nur für Berlin geladen. Außerhalb erscheinen alle Studios als „Nur Wellpass“, auch wenn sie ebenfalls bei USC sind. Der Filter
+        <Note warn title="Außerhalb von Berlin und Brandenburg nur Wellpass">
+          Urban Sports Club wird nur für Berlin und Brandenburg geladen. Außerhalb erscheinen alle Studios als „Nur Wellpass“, auch wenn sie ebenfalls bei USC sind. Der Filter
           „Beide“ zeigt dort nichts – bitte „Nur Wellpass“ einschalten.
         </Note>
         <Note warn title="USC-Limits gelten für Privatmitgliedschaften">

@@ -175,6 +175,8 @@ export interface TileIndex {
   fetchedAt: string | null
   cellDeg: number
   coreBounds: [number, number, number, number]
+  /** Rechteck aller USC-Studios (S, N, W, E); fehlt in älteren Ständen */
+  uscBounds?: [number, number, number, number]
   urlBase: string
   activities: string[]
   types: string[]

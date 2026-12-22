@@ -1,4 +1,4 @@
-"""Urban Sports Club – Berliner Standorte von der öffentlichen Website.
+"""Urban Sports Club – Standorte in Berlin und weiteren Städten von der öffentlichen Website.
 
 Es gibt keine dokumentierte öffentliche API. Die öffentlich zugängliche
 Seite https://urbansportsclub.com/de/venues lädt ihre Daten selbst über
@@ -8,6 +8,11 @@ zwei Anfragen nach, die hier in gleicher Form (ohne Login) gestellt werden:
   Adress-ID und Koordinaten aller Standorte, die in Tarifstufe N nutzbar sind.
 * ``/de/venues?city_id=1&plan_type=6&page=N`` – paginierte Ergebnisliste
   (HTML-Fragment) mit Straße, Bezirk und Sportarten.
+
+Die Kartendaten gelten immer für den Großraum Berlin, egal welche ``city_id``.
+Für jede weitere Stadt (Auswahl nach Bundesland, siehe ``usc_cities``) wird
+deshalb die Ergebnisliste dieser Stadt abgefragt. Position, PLZ und Stufen
+dieser Studios kommen dann von der Studioseite (``enrich-usc``).
 
 robots.txt von urbansportsclub.com sperrt diese Pfade nicht (gesperrt sind
 nur /membership, /reservations, /account). Der Import arbeitet mit
@@ -28,6 +33,9 @@ from ..records import SOURCE_OFFICIAL, SourceRecord
 
 BASE = "https://urbansportsclub.com"
 BERLIN_CITY_ID = 1
+BERLIN = {str(BERLIN_CITY_ID): {"name": "Berlin", "country": "Deutschland", "region": "BE"}}
+# Bundesländer, deren USC-Städte geladen werden (Kürzel wie im Wellpass-Gym-Finder)
+USC_REGIONS = ["BE", "BB"]
 PLAN_TYPES = {1: "Essential", 2: "Classic", 3: "Premium", 6: "Max"}
 XHR = {"X-Requested-With": "XMLHttpRequest", "Accept": "application/json"}
 MAX_PAGES = 250
@@ -65,10 +73,30 @@ def parse_list_fragment(fragment: str) -> dict[str, dict]:
     return out
 
 
-def fetch(client: PoliteClient, progress: Callable[[str], None], should_stop: Callable[[], bool]) -> list[SourceRecord]:
-    fetched_at = now_iso()
+def _list_pages(client: PoliteClient, city_id: str, label: str, progress: Callable[[str], None],
+                should_stop: Callable[[], bool]) -> dict[str, dict]:
+    details: dict[str, dict] = {}
+    for page in range(1, MAX_PAGES + 1):
+        if should_stop():
+            raise InterruptedError
+        data = client.get_json(f"{BASE}/de/venues?city_id={city_id}&plan_type=6&page={page}", XHR)
+        if not isinstance(data, dict) or not isinstance(data.get("data"), dict):
+            raise FetchError(f"USC: unerwartetes Format der Ergebnisliste ({label})")
+        parsed = parse_list_fragment(data["data"].get("content", "") or "")
+        details.update(parsed)
+        progress(f"USC: Ergebnisliste {label} Seite {page} ({len(details)} Adressen)")
+        if not parsed or not data["data"].get("showMore"):
+            break
+    return details
 
-    # 1) Koordinaten + Tarifstufen
+
+def fetch(client: PoliteClient, progress: Callable[[str], None], should_stop: Callable[[], bool],
+          cities: dict[str, dict] | None = None) -> list[SourceRecord]:
+    """``cities``: Stadt-ID → {name, region} der zu ladenden Städte (Standard: nur Berlin)."""
+    fetched_at = now_iso()
+    cities = {**BERLIN, **(cities or {})}
+
+    # 1) Koordinaten + Tarifstufen (Großraum Berlin, auch Umland-Städte)
     plan_sets: dict[str, set[str]] = {}
     venues: dict[str, dict] = {}
     for plan_id, plan_name in PLAN_TYPES.items():
@@ -80,7 +108,7 @@ def fetch(client: PoliteClient, progress: Callable[[str], None], should_stop: Ca
             raise FetchError("USC: unerwartetes Format der Kartendaten (Seite geändert?)")
         ids: set[str] = set()
         for v in data["data"]["venues"]:
-            if v.get("cityId") != BERLIN_CITY_ID:
+            if str(v.get("cityId")) not in cities:
                 continue
             aid = str(v["addressId"])
             ids.add(aid)
@@ -89,24 +117,23 @@ def fetch(client: PoliteClient, progress: Callable[[str], None], should_stop: Ca
     if not venues:
         raise FetchError("USC: keine Standorte erhalten")
 
-    # 2) Adressen + Sportarten aus der Ergebnisliste
+    # 2) Adressen + Sportarten aus der Ergebnisliste je Stadt
     details: dict[str, dict] = {}
-    for page in range(1, MAX_PAGES + 1):
-        if should_stop():
-            raise InterruptedError
-        data = client.get_json(f"{BASE}/de/venues?city_id={BERLIN_CITY_ID}&plan_type=6&page={page}", XHR)
-        content = (data or {}).get("data", {}).get("content", "") if isinstance(data, dict) else ""
-        parsed = parse_list_fragment(content)
-        details.update(parsed)
-        progress(f"USC: Ergebnisliste Seite {page} ({len(details)} Adressen)")
-        if not parsed or not data["data"].get("showMore"):
-            break
+    city_of: dict[str, str] = {}
+    for cid in sorted(cities, key=lambda c: (c != str(BERLIN_CITY_ID), cities[c].get("name") or "")):
+        parsed = _list_pages(client, cid, cities[cid].get("name") or cid, progress, should_stop)
+        for aid, d in parsed.items():
+            details.setdefault(aid, d)
+            city_of.setdefault(aid, cid)
 
     records: list[SourceRecord] = []
     all_ids = set(venues) | set(details)
     for aid in sorted(all_ids, key=int):
         v = venues.get(aid, {})
         d = details.get(aid, {})
+        cid = str(v.get("cityId") or city_of.get(aid) or BERLIN_CITY_ID)
+        city = cities.get(cid) or BERLIN[str(BERLIN_CITY_ID)]
+        in_berlin = cid == str(BERLIN_CITY_ID)
         loc = v.get("location") or {}
         lat, lng = loc.get("lat"), loc.get("lng")
         slug = v.get("slug") or d.get("slug")
@@ -118,8 +145,10 @@ def fetch(client: PoliteClient, progress: Callable[[str], None], should_stop: Ca
                 name=(v.get("name") or d.get("name") or "").strip(),
                 street=d.get("street"),
                 postalCode=None,  # nicht in den öffentlichen Listen enthalten
-                city="Berlin",
-                district=d.get("district"),
+                city=city.get("name") or "Berlin",
+                # Außerhalb Berlins steht in der Liste nur der Ort, kein Bezirk
+                district=d.get("district") if in_berlin else None,
+                region=None if in_berlin else city.get("region"),
                 latitude=round(lat, 7) if isinstance(lat, (int, float)) else None,
                 longitude=round(lng, 7) if isinstance(lng, (int, float)) else None,
                 coordinatePrecision="source" if lat is not None else None,

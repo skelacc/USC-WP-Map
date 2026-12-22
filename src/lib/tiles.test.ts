@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TileIndex } from '@/types/studio'
-import { boundsIntersect, cellsInBounds, coreBounds, expandTile, inBounds } from './tiles'
+import { boundsIntersect, cellsInBounds, coreBounds, expandTile, inBounds, uscBounds } from './tiles'
 
 const index: TileIndex = {
   schemaVersion: 1,
@@ -46,5 +46,17 @@ describe('Kacheln', () => {
     expect(inBounds(s, { south: 52, north: 53, west: 13, east: 14 })).toBe(false)
     expect(boundsIntersect({ south: 52.5, north: 52.6, west: 13.3, east: 13.4 }, coreBounds(index))).toBe(true)
     expect(boundsIntersect({ south: 48, north: 48.2, west: 11.4, east: 11.6 }, coreBounds(index))).toBe(false)
+  })
+})
+
+describe('uscBounds', () => {
+  it('uses the USC area from the index, else the Berlin core', () => {
+    const base = { coreBounds: [52.3, 52.72, 12.95, 13.85] } as unknown as Parameters<typeof uscBounds>[0]
+    expect(uscBounds(base)).toEqual({ south: 52.3, north: 52.72, west: 12.95, east: 13.85 })
+    const bb = { ...base!, uscBounds: [51.4, 53.5, 11.3, 14.7] } as Parameters<typeof uscBounds>[0]
+    const cottbus = { south: 51.7, north: 51.8, west: 14.3, east: 14.4 }
+    const munich = { south: 48, north: 48.2, west: 11.4, east: 11.6 }
+    expect(boundsIntersect(cottbus, uscBounds(bb))).toBe(true)
+    expect(boundsIntersect(munich, uscBounds(bb))).toBe(false)
   })
 })

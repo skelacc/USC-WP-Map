@@ -28,11 +28,12 @@ from .http import FetchError, PoliteClient
 from .io import emit, now_iso, read_json, write_json_atomic
 from .merge import merge
 from .records import SourceRecord, validate_record
-from .sources import manual, usc, usc_details, wellpass_egym, wellpass_fff
+from .sources import manual, usc, usc_cities, usc_details, wellpass_egym, wellpass_fff
 from .supplement import link_fair_for_fitness
 
 STAGING_RAW = paths.STAGING / "raw"
 USC_DETAILS = paths.RAW / "usc_details.json"
+USC_CITIES = paths.RAW / "usc_cities.json"  # USC-Städte mit Mittelpunkt und Bundesland, Zwischenspeicher
 WELLPASS_FFF = paths.RAW / "wellpass_fff.json"  # frühere Fair-for-Fitness-Daten: Adressen + alte Schlüssel
 OSM_ADDRESSES = paths.RAW / "osm_addresses.json"  # fehlende Adressangaben per Rückwärtssuche (OSM), Zwischenspeicher
 WELLPASS_EXPORTS = paths.DATA / "WP-network"  # Browser-Exporte des Gym-Finders (HAR/JSON, nicht versioniert)
@@ -132,7 +133,7 @@ def _published_meta(name: str) -> dict:
 def fetch_source(name: str, client: PoliteClient, progress: Callable[[str], None], geocode: bool, wellpass_official: bool = False,
                  wellpass_file: str | None = None) -> tuple[list[SourceRecord], list[str]]:
     if name == "usc":
-        return usc.fetch(client, progress, should_stop), []
+        return usc.fetch(client, progress, should_stop, _usc_cities(client, progress)), []
     if name == "wellpass":
         if wellpass_file:
             return wellpass_egym.import_file(Path(wellpass_file), progress), []
@@ -156,6 +157,26 @@ def fetch_source(name: str, client: PoliteClient, progress: Callable[[str], None
     raise ValueError(f"Unbekannte Quelle: {name}")
 
 
+def _usc_cities(client: PoliteClient, progress: Callable[[str], None]) -> dict[str, dict]:
+    """USC-Städte in den Bundesländern ``usc.USC_REGIONS``. Die Städteliste wird
+    nur neu geladen, wenn der Zwischenspeicher fehlt oder veraltet ist."""
+    cache = read_json(USC_CITIES, None)
+    if usc_cities.is_fresh(cache):
+        cities = cache["cities"]
+    else:
+        progress("USC: Städteliste …")
+        cities = usc_cities.parse_cities(client.get(f"{usc.BASE}/de/venues"))
+        cache = {"fetchedAt": now_iso(), "cities": cities}
+    wp, _ = _load_raw(paths.RAW / "wellpass.json")
+    points = [(r.latitude, r.longitude, r.region) for r in wp if r.latitude is not None and r.longitude is not None and r.region]
+    usc_cities.assign_regions(cities, points, usc.USC_REGIONS)
+    cache["regionsFrom"] = "nächstes Wellpass-Studio (offizieller Gym-Finder) mit Bundesland"
+    write_json_atomic(USC_CITIES, cache)
+    selected = usc_cities.select(cities, usc.USC_REGIONS)
+    progress(f"USC: {len(selected)} Städte in {', '.join(usc.USC_REGIONS)}")
+    return selected
+
+
 def _fff_supplement() -> list[SourceRecord]:
     """Frühere Fair-for-Fitness-Daten (für Adressen und alte Schlüssel)."""
     if WELLPASS_FFF.exists():
@@ -172,6 +193,17 @@ def _attach_usc_details(records: list[SourceRecord]) -> None:
             det = details.get(r.providerUrl.rsplit("/", 1)[1])
             if det:
                 r.extra["details"] = det
+                apply_usc_details(r, det)
+
+
+def apply_usc_details(r: SourceRecord, det: dict) -> None:
+    """Fehlende Angaben aus der Studioseite übernehmen: Position (Studios
+    außerhalb der Berliner Kartendaten) und Stufen (Besuchslimit > 0)."""
+    lat, lng = det.get("lat"), det.get("lng")
+    if r.latitude is None and isinstance(lat, (int, float)) and isinstance(lng, (int, float)):
+        r.latitude, r.longitude, r.coordinatePrecision = round(lat, 7), round(lng, 7), "source"
+    if not r.plans and det.get("limits"):
+        r.plans = [p for p in usc.PLAN_TYPES.values() if any(l.get("plan") == p and l.get("included") for l in det["limits"])]
 
 
 def _published_dataset(records_by_source: dict[str, tuple[list[SourceRecord], dict]]) -> dict:

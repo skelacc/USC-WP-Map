@@ -21,7 +21,7 @@ import { usePersistentState } from '@/hooks/usePersistentState'
 import { DEFAULT_FILTER, countByCategory, filterStudios, searchStudios, sortStudios, type CategoryFilter, type LoadMode, type Scope, type SortMode } from '@/lib/filter'
 import { RatingFilterSelect, type RatingFilter } from '@/components/filters/RatingFilter'
 import { BERLIN_CENTER, distanceM, type LatLng } from '@/lib/geo'
-import { boundsIntersect, cellsInBounds, coreBounds, inBounds } from '@/lib/tiles'
+import { boundsIntersect, cellsInBounds, inBounds, uscBounds } from '@/lib/tiles'
 import { decideMatch, getStatus, type ApiStatus } from '@/lib/importApi'
 import { applyDecisions, decisionFor, loadDecisions, memberKey, membersOf, saveDecisions, upsertDecision, type Decision } from '@/lib/merges'
 import { DEFAULT_USC_PLAN, activityCounts, applyView, planLabel, type UscPlan, type ViewStudio } from '@/lib/plans'
@@ -147,7 +147,7 @@ export default function App() {
   const outsideCount = useMemo(() => (bounds ? mapStudios.reduce((n, s) => n + (s.coordinates && !inBounds(s, bounds) ? 1 : 0), 0) : 0), [mapStudios, bounds])
   const origin = userLocation ?? mapCenter
   const sorted = useMemo(() => sortStudios(visible, sort, sort === 'distance' ? origin : null, search.scores), [visible, sort, origin, search])
-  const outsideBerlin = !!view && !boundsIntersect(view.bounds, coreBounds(tiles.index))
+  const outsideUsc = !!view && !boundsIntersect(view.bounds, uscBounds(tiles.index))
 
   const active = activeId ? (byId.get(activeId) ?? null) : null
   const activeFull = activeId ? (allById.get(activeId) ?? null) : null
@@ -478,17 +478,17 @@ export default function App() {
             </div>
           )}
 
-          {(tiles.loading || (outsideBerlin && !filter.wellpass)) && !error && !message && (
+          {(tiles.loading || (outsideUsc && !filter.wellpass)) && !error && !message && (
             <div className="pointer-events-none absolute top-2 left-1/2 z-[1050] flex w-[min(92%,30rem)] -translate-x-1/2 flex-col items-center gap-1.5">
               {tiles.loading && (
                 <span className="flex items-center gap-1.5 rounded-full border bg-background/95 px-3 py-1 text-xs shadow">
                   <Loader2 className="size-3.5 animate-spin" /> Lade Wellpass-Studios …
                 </span>
               )}
-              {outsideBerlin && !filter.wellpass && (
+              {outsideUsc && !filter.wellpass && (
                 <div className="pointer-events-auto flex items-start gap-2 rounded-lg border bg-background p-2.5 text-sm shadow-lg">
                   <span className="flex-1">
-                    Außerhalb Berlins gibt es nur Wellpass-Daten (Urban Sports Club wird nur für Berlin geladen). Diese Studios sind „Nur Wellpass“ –
+                    Außerhalb von Berlin und Brandenburg gibt es nur Wellpass-Daten (Urban Sports Club wird nur dort geladen). Diese Studios sind „Nur Wellpass“ –
                     der Filter blendet sie gerade aus.
                   </span>
                   <Button size="xs" onClick={() => setFilter({ ...filter, wellpass: true })}>
