@@ -14,6 +14,7 @@ import { StudioList } from '@/components/list/StudioList'
 import { PreviewCarousel } from '@/components/map/PreviewCarousel'
 import { StudioMap, type FitRequest, type FlyRequest, type FocusRequest, type MapView } from '@/components/map/StudioMap'
 import { useDataset } from '@/hooks/useDataset'
+import { PREVIEW_OVERHANG_PX, feedbackBottom } from '@/lib/feedback'
 import { useElementHeight } from '@/hooks/useElementHeight'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { usePersistentState } from '@/hooks/usePersistentState'
@@ -90,6 +91,7 @@ export default function App() {
   const [message, setMessage] = useState<string | null>(null)
   const [api, setApi] = useState<ApiStatus>({ available: false, running: false, staging: null })
   const [bottomRef, bottomHeight] = useElementHeight<HTMLDivElement>()
+  const bottomBarRef = useRef<HTMLDivElement>(null)
   const [texts, setTexts] = useState<StudioTexts | null>(null)
 
   // Lange Texte (Beschreibung, Wichtige Infos, Öffnungszeiten) erst beim ersten Öffnen von Details laden
@@ -382,6 +384,19 @@ export default function App() {
 
   const showPreview = !!active && !detailOpen && nearby.length > 0
 
+  // Feedback-Knopf des Hubs (#4) über die untere Leiste bzw. das offene Bottom-Sheet rücken.
+  const sheetOpen = !isDesktop && detailOpen
+  useEffect(() => {
+    const root = document.documentElement
+    const el = bottomBarRef.current
+    const apply = () => root.style.setProperty('--hub-feedback-bottom', feedbackBottom({ sheetOpen, barHeight: el?.offsetHeight ?? 0, overhang: showPreview ? PREVIEW_OVERHANG_PX : 0 }))
+    apply()
+    if (!el || sheetOpen) return
+    const observer = new ResizeObserver(apply)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [sheetOpen, showPreview])
+
   return (
     <div className="flex h-dvh flex-col bg-background text-foreground">
       <header className="z-10 flex flex-col gap-2 border-b px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 md:flex-row md:items-center md:px-3">
@@ -500,7 +515,7 @@ export default function App() {
           {isDesktop && detail && <div className="absolute top-3 bottom-3 left-3 z-[1000] flex w-[26rem]">{detail}</div>}
 
           {/* Unten: Vorschaukarten bzw. Bedienknöpfe */}
-          <div className={cn('pointer-events-none absolute inset-x-0 bottom-0 z-[1000] pb-[max(0.75rem,env(safe-area-inset-bottom))]', !isDesktop && detailOpen && 'hidden')}>
+          <div ref={bottomBarRef} className={cn('pointer-events-none absolute inset-x-0 bottom-0 z-[1000] pb-[max(0.75rem,env(safe-area-inset-bottom))]', !isDesktop && detailOpen && 'hidden')}>
             <div className="pointer-events-none mb-3 flex items-end justify-end gap-2 px-3">
               {!isDesktop && !showPreview && (
                 <Button size="lg" className="pointer-events-auto mx-auto h-11 translate-x-6 rounded-full px-5 shadow-lg" onClick={() => setListOpen(true)}>
