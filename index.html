@@ -26,5 +26,8 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Feedback-Knopf des Hubs (#4): Meldungen landen als Ticket im Hub. Fehlt der Hub, fehlt nur der Knopf. -->
+    <hub-feedback project="usc-wp-map" endpoint="https://hub.skela.cc/api/feedback"></hub-feedback>
+    <script type="module" src="https://hub.skela.cc/hub-feedback.js" async></script>
   </body>
 </html>

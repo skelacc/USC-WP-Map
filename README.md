@@ -65,6 +65,10 @@ Farbe **und** Form unterscheiden die Kategorien, damit sie auch bei Farbsehschw�
 - Knopf „Zu meinem Standort“.
 - Lässt sich als App auf den Startbildschirm legen.
 
+## Feedback
+
+Unten rechts sitzt der Feedback-Knopf des Hubs (`index.html`, Skript von `https://hub.skela.cc/hub-feedback.js`). Meldungen mit Screenshot und JavaScript-Fehler der Studio Map landen als Ticket im Hub (Projekt `usc-wp-map`) und laufen von dort über Drafter, Builder und Reviewer. Ist der Hub nicht erreichbar, lädt die Karte normal, nur der Knopf fehlt.
+
 ## Voraussetzungen
 
 - Node.js ≥ 20 (getestet mit 22) und npm
