@@ -1,0 +1,1902 @@
+[
+ {
+  "key": "urbanSportsClub:official:1214",
+  "name": "FHC Sportstudio",
+  "street": "An der Wuhlheide 236-238",
+  "city": "Berlin",
+  "latitude": 52.45547,
+  "longitude": 13.55392,
+  "providerUrl": "https://urbansportsclub.com/de/venues/fhc-sportstudio",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:14608",
+  "name": "StandUpClub Berlin Funkhaus - SUP Verleih",
+  "street": "Nalepastr.18",
+  "city": "Berlin",
+  "latitude": 52.4776137,
+  "longitude": 13.4985125,
+  "providerUrl": "https://urbansportsclub.com/de/venues/standupclub-berlin-funkhaus-verleih",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:15202",
+  "name": "Yoga in Person @ HOME STUDIO",
+  "street": "Innsbrucker Str. 21",
+  "city": "Berlin",
+  "latitude": 52.4812991,
+  "longitude": 13.3423573,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yoga-in-person-yogaraum-schoneberg",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:18474",
+  "name": "InOutFit-Berlin - Mariendorf",
+  "street": "Komturstraße 20",
+  "city": "Berlin",
+  "latitude": 52.4613496,
+  "longitude": 13.3982489,
+  "providerUrl": "https://urbansportsclub.com/de/venues/inoutfit-berlin-volkspark-mariendorf",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:19136",
+  "name": "Club Athleten ☀️ MAAYA",
+  "street": "Revaler Straße 99",
+  "city": "Berlin",
+  "latitude": 52.5075685,
+  "longitude": 13.4520023,
+  "providerUrl": "https://urbansportsclub.com/de/venues/club-athleten-x-haubentaucher",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:19878",
+  "name": "Honigseele",
+  "street": "Hornstraße 1",
+  "city": "Berlin",
+  "latitude": 52.4941419,
+  "longitude": 13.3830039,
+  "providerUrl": "https://urbansportsclub.com/de/venues/honigseele",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:20228",
+  "name": "Inferno Hot Pilates (at Sunyoga)",
+  "street": "Mehringdamm 33",
+  "city": "Berlin",
+  "latitude": 52.4933802,
+  "longitude": 13.3888555,
+  "providerUrl": "https://urbansportsclub.com/de/venues/veronica-kalden-inferno-hot-pilates",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:20758",
+  "name": "Musical Theatre Berlin",
+  "street": "Oudenarder Str. 16-20",
+  "city": "Berlin",
+  "latitude": 52.5532854,
+  "longitude": 13.3603022,
+  "providerUrl": "https://urbansportsclub.com/de/venues/musical-theatre-berlin",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:20918",
+  "name": "YOGA at Lobe — PLANETARIUM",
+  "street": "Prenzlauer Allee 138",
+  "city": "Berlin",
+  "latitude": 52.55077,
+  "longitude": 13.42949,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yoga-at-lobe-planetarium",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:20995",
+  "name": "Bodywork at OMA OM /sako.sense",
+  "street": "Richardstrasse 43",
+  "city": "Berlin",
+  "latitude": 52.4734503,
+  "longitude": 13.445265,
+  "providerUrl": "https://urbansportsclub.com/de/venues/oma-om",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:21309",
+  "name": "Heilpraxis Patricia Wilhelm oder als Hausbesuch",
+  "street": "Weichselplatz 3",
+  "city": "Berlin",
+  "latitude": 52.4875343,
+  "longitude": 13.4386177,
+  "providerUrl": "https://urbansportsclub.com/de/venues/patricia-wilhelm-naturheilpraxis-massage-1",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:21413",
+  "name": "Weserstr Wellness 1-1",
+  "street": "Weserstraße 200",
+  "city": "Berlin",
+  "latitude": 52.4874016,
+  "longitude": 13.4323066,
+  "providerUrl": "https://urbansportsclub.com/de/venues/zenchaosrituals-weserstr-wellness",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:21835",
+  "name": "Osteo Massage",
+  "street": "Thiemannstr. 1, Tor 4",
+  "city": "Berlin",
+  "latitude": 52.4790907,
+  "longitude": 13.4519111,
+  "providerUrl": "https://urbansportsclub.com/de/venues/osteo-massage-2",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:23611",
+  "name": "Your Workout | Berlin",
+  "street": "Köpenicker Landstraße 277",
+  "city": "Berlin",
+  "latitude": 52.467949,
+  "longitude": 13.4942875,
+  "providerUrl": "https://urbansportsclub.com/de/venues/your-workout-berlin",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:23842",
+  "name": "Katharina Dodel – Yoga & Movement @wampediboo",
+  "street": "Schwedenstrasse 16",
+  "city": "Berlin",
+  "latitude": 52.5548978,
+  "longitude": 13.3752424,
+  "providerUrl": "https://urbansportsclub.com/de/venues/wampediboo-schwedenstrae-16",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:23996",
+  "name": "YEAH STUDIO® KRZBERG",
+  "street": "Skalitzer Straße 104",
+  "city": "Berlin",
+  "latitude": 52.4994136,
+  "longitude": 13.4276139,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yeah-studio-krzberg",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:27175",
+  "name": "Bachata Charlottenburg",
+  "street": "Kaiser-Friedrich-Straße 37A",
+  "city": "Berlin",
+  "latitude": 52.5100212,
+  "longitude": 13.3013959,
+  "providerUrl": "https://urbansportsclub.com/de/venues/flowdance-kaiser-friedrich-strae",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:27323",
+  "name": "Stephy Moves @ Dharana Yoga",
+  "street": "Maximilianstraße 17",
+  "city": "Berlin",
+  "latitude": 52.5037325,
+  "longitude": 13.4915664,
+  "providerUrl": "https://urbansportsclub.com/de/venues/stephy-moves-inner-self-studio",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:27555",
+  "name": "LosGefühlt Breathwork mit F. vd Weide @ORA Health",
+  "street": "Rudi-Dutschke-Straße 23",
+  "city": "Berlin",
+  "latitude": 52.5065973,
+  "longitude": 13.3916138,
+  "providerUrl": "https://urbansportsclub.com/de/venues/franziska-van-der-weide-praxis-therapiezentrum",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:27689",
+  "name": "Tanzraum Wedding",
+  "street": "Oudenarder Straße 16",
+  "city": "Berlin",
+  "latitude": 52.5527461,
+  "longitude": 13.3606608,
+  "providerUrl": "https://urbansportsclub.com/de/venues/tanzraum-wedding-2",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:27879",
+  "name": "INNER EYE @Treptowerpark",
+  "street": "Alt Treptow 15-17, 12435 Berlin",
+  "city": "Berlin",
+  "latitude": 52.487075,
+  "longitude": 13.477552,
+  "providerUrl": "https://urbansportsclub.com/de/venues/inner-eye-zbk-studio",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:29095",
+  "name": "Lichtkosmos",
+  "street": "Detmolder Straße 59",
+  "city": "Berlin",
+  "latitude": 52.4785333,
+  "longitude": 13.3246584,
+  "providerUrl": "https://urbansportsclub.com/de/venues/lichtkosmos",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:29553",
+  "name": "Bewegte Meditation @ Raum für Raum",
+  "street": "Krüllsstraße 18",
+  "city": "Berlin",
+  "latitude": 52.4914664,
+  "longitude": 13.4462702,
+  "providerUrl": "https://urbansportsclub.com/de/venues/bewegte-meditation-raum-fr-raum",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:29798",
+  "name": "Resonance Room x The Space",
+  "street": "Hornstraße 15",
+  "city": "Berlin",
+  "latitude": 52.4939581,
+  "longitude": 13.3801911,
+  "providerUrl": "https://urbansportsclub.com/de/venues/resonance-room-x-the-space",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:29799",
+  "name": "Resonance Room x The Space - Massage",
+  "street": "Hornstraße 15",
+  "city": "Berlin",
+  "latitude": 52.4939581,
+  "longitude": 13.3801911,
+  "providerUrl": "https://urbansportsclub.com/de/venues/resonance-room-x-the-space-massage",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:30198",
+  "name": "Berlin Mitte - Outdoor (Subway Salsa)",
+  "street": "Klosterstraße 44",
+  "city": "Berlin",
+  "latitude": 52.51814,
+  "longitude": 13.4115774,
+  "providerUrl": "https://urbansportsclub.com/de/venues/berlin-mitte-outdoor",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:30576",
+  "name": "Latin Fusion | MAAYA Berlin",
+  "street": "Revaler Straße 99",
+  "city": "Berlin",
+  "latitude": 52.5079904,
+  "longitude": 13.4513989,
+  "providerUrl": "https://urbansportsclub.com/de/venues/latin-fusion-dance-dstrkt-berlin",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:30955",
+  "name": "club citeroni·co",
+  "street": "Leuschnerdamm 13",
+  "city": "Berlin",
+  "latitude": 52.5049824,
+  "longitude": 13.4187607,
+  "providerUrl": "https://urbansportsclub.com/de/venues/club-citeronico",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:31128",
+  "name": "Subway Salsa | U Klosterstr.",
+  "street": "Klosterstraße 44",
+  "city": "Berlin",
+  "latitude": 52.5180617,
+  "longitude": 13.4118778,
+  "providerUrl": "https://urbansportsclub.com/de/venues/the-dance-club-hamburg-studio-3",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:31131",
+  "name": "Kike Cali Club | Salsa Caleña 🥁 | Mitte",
+  "street": "Klosterstraße 44",
+  "city": "Berlin",
+  "latitude": 52.518084,
+  "longitude": 13.4116143,
+  "providerUrl": "https://urbansportsclub.com/de/venues/the-dance-club-berlin-studio-3",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:32517",
+  "name": "ALEA STUDIOS POP-UP",
+  "street": "Böttgerstraße 16",
+  "city": "Berlin",
+  "latitude": 52.548784,
+  "longitude": 13.3809409,
+  "providerUrl": "https://urbansportsclub.com/de/venues/ala-studios-pop-up",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:32716",
+  "name": "RaqsDreams Tanzraum",
+  "street": "Oudenarder Straße 16-20",
+  "city": "Berlin",
+  "latitude": 52.5527461,
+  "longitude": 13.3606608,
+  "providerUrl": "https://urbansportsclub.com/de/venues/raqsdreams-tanzraum",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:32920",
+  "name": "Somana | Am Gendarmenmarkt",
+  "street": "Französische Straße 24",
+  "city": "Berlin",
+  "latitude": 52.5146348,
+  "longitude": 13.3905347,
+  "providerUrl": "https://urbansportsclub.com/de/venues/somana-am-gendarmenmarkt",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:33032",
+  "name": "Lilium Beauty & Wellness",
+  "street": "Hauptstraße 83",
+  "city": "Berlin",
+  "latitude": 52.4733047,
+  "longitude": 13.3378637,
+  "providerUrl": "https://urbansportsclub.com/de/venues/lilium-beauty-wellness",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:33072",
+  "name": "Jessica Klimach FLEX&FLOW® at adidas Sports Base",
+  "street": "Schleusenufer 4",
+  "city": "Berlin",
+  "latitude": 52.497905,
+  "longitude": 13.4502181,
+  "providerUrl": "https://urbansportsclub.com/de/venues/jessica-klimach",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:33925",
+  "name": "Outdoor Fitness - Treptower Park/Plänterwald",
+  "street": "52.493585385826215, 13.46436131184996",
+  "city": "Berlin",
+  "latitude": 52.4937789,
+  "longitude": 13.4638513,
+  "providerUrl": "https://urbansportsclub.com/de/venues/outdoor-welten-treptower-park-plnterwald",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:34161",
+  "name": "Kundalini Yoga mit Maya I AERA Rooftop",
+  "street": "Darwinstraße 5",
+  "city": "Berlin",
+  "latitude": 52.5210673,
+  "longitude": 13.3143049,
+  "providerUrl": "https://urbansportsclub.com/de/venues/maya-yoga-i-aera",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35090",
+  "name": "Para Ti Dance - The Breakfast Story",
+  "street": "Sredzkistraße 26",
+  "city": "Berlin",
+  "latitude": 52.5382204,
+  "longitude": 13.4163895,
+  "providerUrl": "https://urbansportsclub.com/de/venues/para-ti-dance-the-breakfast-story",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35136",
+  "name": "uniquEmotions Dance Class with Yannis Mitsos",
+  "street": "Boxhagener Str. 18/2. HH",
+  "city": "Berlin",
+  "latitude": 52.5134811,
+  "longitude": 13.4551728,
+  "providerUrl": "https://urbansportsclub.com/de/venues/uniquemotions-dance-class-with-yannis-mitsos-1",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35268",
+  "name": "Elisa Tzou x Studio SoniC",
+  "street": "Reichenberger Straße 124, Haus C",
+  "city": "Berlin",
+  "latitude": 52.4962379,
+  "longitude": 13.4328197,
+  "providerUrl": "https://urbansportsclub.com/de/venues/elisa-tzouvaras-x-studio-sonic",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35399",
+  "name": "Harissa Fit Club",
+  "street": "Charlottenstraße 18",
+  "city": "Berlin",
+  "latitude": 52.5085013,
+  "longitude": 13.3923909,
+  "providerUrl": "https://urbansportsclub.com/de/venues/harissa-fit-club",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35439",
+  "name": "Pilates in Moabit with Selcan",
+  "street": "Bandelstraße 22",
+  "city": "Berlin",
+  "latitude": 52.5297185,
+  "longitude": 13.3495165,
+  "providerUrl": "https://urbansportsclub.com/de/venues/pilates-in-moabit-with-sel",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35630",
+  "name": "RUNNINK - Performance Workout",
+  "street": "Storkower Straße 105",
+  "city": "Berlin",
+  "latitude": 52.5365165,
+  "longitude": 13.4510837,
+  "providerUrl": "https://urbansportsclub.com/de/venues/runnink-long-slow-distance-run-lsd",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:36296",
+  "name": "RaqsDreams Prenzlauer Berg",
+  "street": "Esmarchstraße 5",
+  "city": "Berlin",
+  "latitude": 52.5317744,
+  "longitude": 13.4315801,
+  "providerUrl": "https://urbansportsclub.com/de/venues/raqsdreams-prenzlauer-berg",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:36325",
+  "name": "Percussionstudio Beat-Etage | Treptower Park",
+  "street": "Puschkinallee 16A",
+  "city": "Berlin",
+  "latitude": 52.4915545,
+  "longitude": 13.4678117,
+  "providerUrl": "https://urbansportsclub.com/de/venues/percussionstudio-beat-etage-treptower-park",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:36785",
+  "name": "yumaYOGA @Studio Colibri Körperarbeit",
+  "street": "Karl-Marx-Straße 149",
+  "city": "Berlin",
+  "latitude": 52.4765377,
+  "longitude": 13.4400067,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yumayoga-studio-colibri-krperarbeit",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:36799",
+  "name": "artasana - HOTO Galerie",
+  "street": "Potsdamer Straße 75",
+  "city": "Berlin",
+  "latitude": 52.5025663,
+  "longitude": 13.365611,
+  "providerUrl": "https://urbansportsclub.com/de/venues/artasana-hoto-galerie",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:36824",
+  "name": "Breath & Beyond @ Humboldthain",
+  "street": "Gustav-Meyer-Allee 17",
+  "city": "Berlin",
+  "latitude": 52.54329,
+  "longitude": 13.3838535,
+  "providerUrl": "https://urbansportsclub.com/de/venues/breath-beyond-humboldthain",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:37131",
+  "name": "Kalaripayattu - Indian Martial Art",
+  "street": "Elsenstraße 87",
+  "city": "Berlin",
+  "latitude": 52.4871989,
+  "longitude": 13.4518768,
+  "providerUrl": "https://urbansportsclub.com/de/venues/hotel-continental-art-space-in-exile",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:37702",
+  "name": "Kundalini Yoga with Olympia (Taborstraße)",
+  "street": "Taborstraße 17",
+  "city": "Berlin",
+  "latitude": 52.4967703,
+  "longitude": 13.4461739,
+  "providerUrl": "https://urbansportsclub.com/de/venues/kundalini-yoga-with-olympia-taborstrae",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:38161",
+  "name": "Sinnergie",
+  "street": "Schulzestraße 1",
+  "city": "Berlin",
+  "latitude": 52.5654679,
+  "longitude": 13.3940453,
+  "providerUrl": "https://urbansportsclub.com/de/venues/sinnergie",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:38441",
+  "name": "Yoga with Reka - Art.OM",
+  "street": "Wrangelstraße 54",
+  "city": "Berlin",
+  "latitude": 52.4982833,
+  "longitude": 13.4424341,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yoga-with-reka-yoga-now",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:38442",
+  "name": "Yoga with Reka - SoniC",
+  "street": "Reichenberger Straße 124",
+  "city": "Berlin",
+  "latitude": 52.4962563,
+  "longitude": 13.4326604,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yoga-with-reka-soma",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:38741",
+  "name": "Spielraum English",
+  "street": "Marchlewskistraße 33",
+  "city": "Berlin",
+  "latitude": 52.5142989,
+  "longitude": 13.4445459,
+  "providerUrl": "https://urbansportsclub.com/de/venues/spielraum-english",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:38744",
+  "name": "Conscious Breathwork mit Tanya @ ZBK",
+  "street": "Weichselstraße 34",
+  "city": "Berlin",
+  "latitude": 52.4889259,
+  "longitude": 13.4387527,
+  "providerUrl": "https://urbansportsclub.com/de/venues/zentrum-fr-bewegung-und-kommunikation-1",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:41153",
+  "name": "NOWHERE Space",
+  "street": "Leuschnerdamm 19",
+  "city": "Berlin",
+  "latitude": 52.5046023,
+  "longitude": 13.418156,
+  "providerUrl": "https://urbansportsclub.com/de/venues/nowhere-space",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:41462",
+  "name": "Sk8ingfairy @Parkour Park - Tempelhofer Feld",
+  "street": "Oderstraße 22",
+  "city": "Berlin",
+  "latitude": 52.4719362,
+  "longitude": 13.4149049,
+  "providerUrl": "https://urbansportsclub.com/de/venues/sk8ingfairy-parkour-park-tempelhofer-feld",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:41463",
+  "name": "Sk8ingfairy @Kiezspinne Skatepark",
+  "street": "Schulze-Boysen-Straße 38",
+  "city": "Berlin",
+  "latitude": 52.5082508,
+  "longitude": 13.4790505,
+  "providerUrl": "https://urbansportsclub.com/de/venues/sk8ingfairy-kiezspinne-skatepark",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:42113",
+  "name": "Camilo & Tabea Classes",
+  "street": "Klosterstraße 45",
+  "city": "Berlin",
+  "latitude": 52.5160151,
+  "longitude": 13.4123906,
+  "providerUrl": "https://urbansportsclub.com/de/venues/kike-cali-club-mitte-2",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:42115",
+  "name": "Kike Cali Club - Kohlenquelle",
+  "street": "Milastraße 4",
+  "city": "Berlin",
+  "latitude": 52.545551,
+  "longitude": 13.4108031,
+  "providerUrl": "https://urbansportsclub.com/de/venues/kike-cali-club-kohlenquelle",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:42117",
+  "name": "Kike Cali Club - Weißensee",
+  "street": "Langhansstraße 127",
+  "city": "Berlin",
+  "latitude": 52.5504154,
+  "longitude": 13.4436039,
+  "providerUrl": "https://urbansportsclub.com/de/venues/kike-cali-club-weiensee",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:5728",
+  "name": "Yogaschatz - Kinderwelt am Feld",
+  "street": "Kinderwelt am Feld Oderstraße 174",
+  "city": "Berlin",
+  "latitude": 52.4701682,
+  "longitude": 13.41772,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yogaschatz-kinderwelt-am-feld",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:5785",
+  "name": "Yogaschatz - Greafekiezyoga",
+  "street": "Grimmstraße 19",
+  "city": "Berlin",
+  "latitude": 52.492722,
+  "longitude": 13.4143105,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yogaschatz-greafekiezyoga",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:5900",
+  "name": "InOutFit-Berlin - Lichtenrade",
+  "street": "Rangsdorfer Str. / Wolziger Zeile",
+  "city": "Berlin",
+  "latitude": 52.3821988,
+  "longitude": 13.3900465,
+  "providerUrl": "https://urbansportsclub.com/de/venues/zappelfit-lichtenrade",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "wellpass:official:1000048",
+  "name": "C.A.T. Yoga Birgit Wiedmaier - Bodenheim (Outdoor)",
+  "street": null,
+  "city": "Bodenheim",
+  "latitude": 49.92957,
+  "longitude": 8.30334,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/bodenheim-cat-yoga-birgit-wiedmaier",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1000166",
+  "name": "fitbox Braunschweig Kennedyplatz",
+  "street": null,
+  "city": "Braunschweig",
+  "latitude": 52.258506,
+  "longitude": 10.528246,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/braunschweig-fitbox-kennedyplatz",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1000236",
+  "name": "emyos sports club Schkeuditz",
+  "street": null,
+  "city": "Schkeuditz",
+  "latitude": 51.39458,
+  "longitude": 12.213345,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/schkeuditz-emyos-sports-club",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1000557",
+  "name": "Trave CrossFit Lübeck",
+  "street": null,
+  "city": "Lübeck",
+  "latitude": 53.886818,
+  "longitude": 10.688903,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/luebeck-trave-crossfit",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1000642",
+  "name": "artner.training Abensberg - Römerstraße",
+  "street": null,
+  "city": "Abensberg",
+  "latitude": 48.818071,
+  "longitude": 11.841995,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/abensberg-artner-training-roemerstrasse",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1000733",
+  "name": "Körperformen Magdeburg",
+  "street": null,
+  "city": "Magdeburg",
+  "latitude": 52.120435,
+  "longitude": 11.631533,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/magdeburg-koerperformen",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1000945",
+  "name": "Fitness First Frechen",
+  "street": null,
+  "city": "Frechen",
+  "latitude": 50.907773,
+  "longitude": 6.820087,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/frechen-just-fit-light-16",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1001750",
+  "name": "Physio-Fit Recke",
+  "street": null,
+  "city": "Recke",
+  "latitude": 52.369109,
+  "longitude": 7.717517,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/recke-physio-fit",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1001876",
+  "name": "Ostfriesland Athletik Esens",
+  "street": null,
+  "city": "Esens",
+  "latitude": 53.652532,
+  "longitude": 7.632146,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/esens-crossfit-ostfriesland",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1001915",
+  "name": "Körperformen Leipzig Lindenau",
+  "street": null,
+  "city": "Leipzig",
+  "latitude": 51.33586,
+  "longitude": 12.333232,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/leipzig-lindenau-koerperformen",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1002177",
+  "name": "(Freibad) fresch - Freisinger Erlebnis Schwimmbad",
+  "street": null,
+  "city": null,
+  "latitude": 48.393011,
+  "longitude": 11.75583,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/freising-fresch-freisinger-erlebnis-freibad",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1003003",
+  "name": "PhysioTeam Puschendorf",
+  "street": null,
+  "city": "Puschendorf",
+  "latitude": 49.522294,
+  "longitude": 10.835539,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/puschendorf-physio-team",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1003095",
+  "name": "Nordbad Dortmund",
+  "street": null,
+  "city": "Dortmund",
+  "latitude": 51.522136,
+  "longitude": 7.460059,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/dortmund-nordbad",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1003199",
+  "name": "padelBOX Ahlen (Tennis)",
+  "street": null,
+  "city": "Ahlen",
+  "latitude": 51.750784,
+  "longitude": 7.903131,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ahlen-tennishalle",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1003450",
+  "name": "Aurum Training Berlin",
+  "street": null,
+  "city": "Berlin",
+  "latitude": 52.523522,
+  "longitude": 13.386494,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/berlin-aurum-training",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1004182",
+  "name": "Pilateszentrum Plagwitz Leipzig",
+  "street": null,
+  "city": "Leipzig",
+  "latitude": 51.323156,
+  "longitude": 12.323902,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/leipzig-pilateszentrum-plagwitz",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1004342",
+  "name": "Kreuzretter Göttingen Lutteranger",
+  "street": null,
+  "city": "Göttingen",
+  "latitude": 51.558919,
+  "longitude": 9.930887,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/goettingen-lutteranger-kreuzretter",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1004635",
+  "name": "CrossFit Magdeburg",
+  "street": null,
+  "city": "Magdeburg",
+  "latitude": 52.13487,
+  "longitude": 11.599422,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/magdeburg-crossfit",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1004699",
+  "name": "Non Solo Yoga Wachtberg",
+  "street": null,
+  "city": "Wachtberg",
+  "latitude": 50.648678,
+  "longitude": 7.105457,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/wachtberg-non-solo-yoga",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1005350",
+  "name": "Rocket Yoga - Lisa Deppe Frankfurt",
+  "street": null,
+  "city": "Frankfurt",
+  "latitude": 50.120966,
+  "longitude": 8.663716,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/frankfurt-rocket-yoga-freiherr-vom-stein-strasse",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1015158",
+  "name": "AthleteGym München Weinbergerstraße",
+  "street": null,
+  "city": "München",
+  "latitude": 48.140158,
+  "longitude": 11.464351,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/muenchen-athletegym-weinbergerstrasse",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1020589",
+  "name": "Sauna Sömmerda",
+  "street": null,
+  "city": "Sömmerda",
+  "latitude": 51.161206,
+  "longitude": 11.069563,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/soemmerda-sauna",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1021300",
+  "name": "Healing Hands Studio Brandenburg Grünheide",
+  "street": null,
+  "city": "Grünheide",
+  "latitude": 52.387761,
+  "longitude": 13.881134,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/gruenheide-healing-hands-studio",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1021357",
+  "name": "GY-Fit Lauffen",
+  "street": null,
+  "city": "Lauffen",
+  "latitude": 49.076478,
+  "longitude": 9.142725,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/lauffen-gy-fit-lauffen",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1023893",
+  "name": "Wera Koblitz-Dräger - Yogihorn Wohlfühlstudio Senftenberg",
+  "street": null,
+  "city": "Senftenberg",
+  "latitude": 51.525799,
+  "longitude": 14.006991,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/senftenberg-wera-koblitz-draeger-yogihorn",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1025158",
+  "name": "Box-Athletics mit Coach Ayhan Hamburg",
+  "street": null,
+  "city": "Hamburg",
+  "latitude": 53.563236,
+  "longitude": 9.915012,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/hamburg-box-athletics",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1025257",
+  "name": "Bocholter Salzgrotte Bocholt",
+  "street": null,
+  "city": "Bocholter",
+  "latitude": 51.841427,
+  "longitude": 6.616934,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/bocholter-salzgrotte-bocholt",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1025260",
+  "name": "FSC Olymp Pritzwalk",
+  "street": null,
+  "city": "Pritzwalk",
+  "latitude": 53.15501,
+  "longitude": 12.171035,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/pritzwalk-fsc-olymp",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1025792",
+  "name": "Yoga Pachamama Schorndorf",
+  "street": null,
+  "city": "Schorndorf",
+  "latitude": 48.799952,
+  "longitude": 9.529584,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/schorndorf-yoga-pachamama",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1026272",
+  "name": "Badesee Badepark Inzell",
+  "street": null,
+  "city": "Badepark",
+  "latitude": 47.765894,
+  "longitude": 12.751793,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/badepark-inzell-badesee",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1026549",
+  "name": "Zumba mit Daniela Dallinger Sendling Westpark München",
+  "street": null,
+  "city": "München",
+  "latitude": 48.118634,
+  "longitude": 11.533508,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/muenchen-zumba-mit-daniela-dallinger-sendling-westpark",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1027037",
+  "name": "Buggyfit Herne - Schloß-Strünkede",
+  "street": null,
+  "city": "Herne",
+  "latitude": 51.551375,
+  "longitude": 7.211268,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/herne-buggyfit-schloss-struenkede",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1027039",
+  "name": "Buggyfit Volksgarten Herne - Parkplatz Restaurant Eickeler Park",
+  "street": null,
+  "city": "Buggyfit",
+  "latitude": 51.51304,
+  "longitude": 7.171712,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/buggyfit-herne-volksgarten-parkplatz-restaurant-eikeler-park",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1030265",
+  "name": "THINK OUTSIDE Berlin",
+  "street": null,
+  "city": "Berlin",
+  "latitude": 52.584029,
+  "longitude": 13.320462,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/berlin-think-outside",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1030560",
+  "name": "Storm Spaace Lübeck",
+  "street": null,
+  "city": "Storm",
+  "latitude": 53.86665,
+  "longitude": 10.686427,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/storm-spaace-luebeck",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1031449",
+  "name": "Freibad Kaltenkirchen",
+  "street": null,
+  "city": "Kaltenkirchen",
+  "latitude": 53.837723,
+  "longitude": 9.944022,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/kaltenkirchen-freibad",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1031807",
+  "name": "Zumba Club Munich Studio Fraunhofer München",
+  "street": null,
+  "city": "München",
+  "latitude": 48.129706,
+  "longitude": 11.573979,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/muenchen-zumba-club-munich-studio-fraunhofer",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1033241",
+  "name": "myPilates Herbrechtingen",
+  "street": null,
+  "city": "Herbrechtingen",
+  "latitude": 48.623692,
+  "longitude": 10.174853,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/herbrechtingen-mypilates",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1034652",
+  "name": "Aybo Dance Center Mainz Mombach",
+  "street": null,
+  "city": "Mainz",
+  "latitude": 50.015964,
+  "longitude": 8.234769,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/mainz-aybo-dance-center",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1034742",
+  "name": "Ease & Flow Hamburg",
+  "street": null,
+  "city": "Hamburg",
+  "latitude": 53.582565,
+  "longitude": 9.981038,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/hamburg-ease-flow",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035042",
+  "name": "All Time Fitness - Annaberg",
+  "street": null,
+  "city": "Annaberg",
+  "latitude": 50.588362,
+  "longitude": 13.011664,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/annaberg-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035044",
+  "name": "All Time Fitness - Auerbach",
+  "street": null,
+  "city": "Auerbach",
+  "latitude": 50.521226,
+  "longitude": 12.377325,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/auerbach-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035045",
+  "name": "All Time Fitness - Greiz",
+  "street": null,
+  "city": "Greiz",
+  "latitude": 50.657862,
+  "longitude": 12.1984,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/greiz-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035046",
+  "name": "All Time Fitness - Steinberg",
+  "street": null,
+  "city": "Steinberg",
+  "latitude": 50.536906,
+  "longitude": 12.497099,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/steinberg-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035047",
+  "name": "All Time Fitness - Oelsnitz-Vogtland",
+  "street": null,
+  "city": null,
+  "latitude": 50.415596,
+  "longitude": 12.165166,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/oelsnitz-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035048",
+  "name": "All Time Fitness - Eibenstock",
+  "street": null,
+  "city": "Eibenstock",
+  "latitude": 50.496359,
+  "longitude": 12.5944,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/eibenstock-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035049",
+  "name": "All Time Fitness - Hermsdorf",
+  "street": null,
+  "city": "Hermsdorf",
+  "latitude": 50.905568,
+  "longitude": 11.85328,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/hermsdorf-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035050",
+  "name": "All Time Fitness - Markneukirchen",
+  "street": null,
+  "city": "Markneukirchen",
+  "latitude": 50.311405,
+  "longitude": 12.332804,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/markneukirchen-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035051",
+  "name": "All Time Fitness - Schwarzenbach an der Saale",
+  "street": null,
+  "city": "Schwarzenbach",
+  "latitude": 50.222574,
+  "longitude": 11.934869,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/schwarzenbach-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035052",
+  "name": "All Time Fitness - Marienberg",
+  "street": null,
+  "city": "Marienberg",
+  "latitude": 50.65767,
+  "longitude": 13.15637,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/marienberg-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035053",
+  "name": "All Time Fitness - Zeitz",
+  "street": null,
+  "city": "Zeitz",
+  "latitude": 51.044049,
+  "longitude": 12.158386,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/zeitz-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035054",
+  "name": "All Time Fitness - Olbernhau",
+  "street": null,
+  "city": "Olbernhau",
+  "latitude": 50.652637,
+  "longitude": 13.35272,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/olbernhau-all-time-fitnes",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035055",
+  "name": "All Time Fitness - Rodewisch",
+  "street": null,
+  "city": "Rodewisch",
+  "latitude": 50.521615,
+  "longitude": 12.385489,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/rodewisch-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035056",
+  "name": "All Time Fitness - Eisenberg",
+  "street": null,
+  "city": "Eisenberg",
+  "latitude": 50.977192,
+  "longitude": 11.897859,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/eisenberg-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035057",
+  "name": "All Time Fitness - Weida",
+  "street": null,
+  "city": "Weida",
+  "latitude": 50.776493,
+  "longitude": 12.04374,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/weida-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035059",
+  "name": "All Time Fitness - Zeulenroda",
+  "street": null,
+  "city": "Zeulenroda",
+  "latitude": 50.65458,
+  "longitude": 11.996786,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/zeulenroda-all-time-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035104",
+  "name": "EMS-Lounge Singen",
+  "street": null,
+  "city": "Singen",
+  "latitude": 47.756846,
+  "longitude": 8.838699,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/singen-ems-lounge",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035238",
+  "name": "Nadine bewegt Wiesentalhalle Göttingen Langenau",
+  "street": null,
+  "city": "Langenau",
+  "latitude": 48.474647,
+  "longitude": 10.085152,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/langenau-nadine-bewegt-wiesentalhalle-goettingen",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1035306",
+  "name": "Heljensbad Heiligenhaus",
+  "street": null,
+  "city": "Heiligenhaus",
+  "latitude": 51.32309,
+  "longitude": 6.951029,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/heiligenhaus-heljensbad",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1037195",
+  "name": "Studio Femme Köln",
+  "street": null,
+  "city": "Köln",
+  "latitude": 50.9214,
+  "longitude": 6.919,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/koeln-studio-femme",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1037462",
+  "name": "WELLYOU Norden",
+  "street": null,
+  "city": "Norden",
+  "latitude": 53.60952,
+  "longitude": 7.16974,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/norden-wellyou",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1037915",
+  "name": "LinkIn Niebüll",
+  "street": null,
+  "city": "Niebüll",
+  "latitude": 54.786305,
+  "longitude": 8.827036,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/niebuell-linkin",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1038154",
+  "name": "Praxis Seelenmomente Bruckmühl",
+  "street": null,
+  "city": "Bruckmühl",
+  "latitude": 47.881436,
+  "longitude": 11.914989,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/bruckmuehl-praxisseelenmomente",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1038216",
+  "name": "Lifters Trainingclub Bad Vilbel",
+  "street": null,
+  "city": "Bad Vilbel",
+  "latitude": 50.187599,
+  "longitude": 8.732969,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/badvilbel-lifterstrainingsclub",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1038544",
+  "name": "Champi Thai Spa Koblenz Clemesstraße",
+  "street": null,
+  "city": "Koblenz",
+  "latitude": 50.358564,
+  "longitude": 7.598473,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/koblenz-champi-thai-spa",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1039253",
+  "name": "All Time Fitness - Sonneberg",
+  "street": null,
+  "city": "Sonneberg",
+  "latitude": 50.357131,
+  "longitude": 11.168496,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/sonneberg-alltimefitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1039422",
+  "name": "Spirit Yoga Moabit Berlin",
+  "street": null,
+  "city": "Berlin",
+  "latitude": 52.52642,
+  "longitude": 13.325281,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/berlin-spirtiyogamoabit",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1040192",
+  "name": "ERGOMAR Freibad Ergolding",
+  "street": null,
+  "city": "Ergolding",
+  "latitude": 48.565017,
+  "longitude": 12.168542,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ergolding-ergomar-freibad",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1040384",
+  "name": "Körperschliff Würzburg - Rottendorfer Straße",
+  "street": null,
+  "city": "Würzburg",
+  "latitude": 49.790602,
+  "longitude": 9.966247,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/wuerzburg-koerperschiff-rottendorferstrasse",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1041707",
+  "name": "Pop Up Yoga Berchtesgaden - Kulturhof Bischofswiesen",
+  "street": null,
+  "city": "Bischofswiesen",
+  "latitude": 47.627877,
+  "longitude": 12.989274,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/bischofswiesen-pop-up-yoga-berchtesgaden-kulturhof",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1042497",
+  "name": "move & shape München",
+  "street": null,
+  "city": "München",
+  "latitude": 48.157023,
+  "longitude": 11.588492,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/muenchen-moveandshape",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1042709",
+  "name": "Wunda Pilates München",
+  "street": null,
+  "city": "München",
+  "latitude": 48.136222,
+  "longitude": 11.559676,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/muenchen-wundapilates",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1043112",
+  "name": "YOGABYMEIKE Schloßstraße Hamburg",
+  "street": null,
+  "city": "Hamburg",
+  "latitude": 53.5711,
+  "longitude": 10.0648,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/hamburg-yogabymeike-schlossstrasse-4",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1043114",
+  "name": "YOGABYMEIKE Billstedter Hauptstraße Hamburg",
+  "street": null,
+  "city": "Hamburg",
+  "latitude": 53.539099,
+  "longitude": 10.103795,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/hamburg-yogabymeike-billstedter-hauptstrasse",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1043115",
+  "name": "YOGABYMEIKE Boberger Furt Hamburg",
+  "street": null,
+  "city": "Hamburg",
+  "latitude": 53.507743,
+  "longitude": 10.161767,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/hamburg-yogabymeike-boberger-furt",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1043259",
+  "name": "LLCoachingClub Flensburg",
+  "street": null,
+  "city": "Flensburg",
+  "latitude": 54.761617,
+  "longitude": 9.446243,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/flensburg-llcoachingclub",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1043291",
+  "name": "Yoga Mit Meike Bad Salgau",
+  "street": null,
+  "city": "Bad Salgau",
+  "latitude": 48.016308,
+  "longitude": 9.487523,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/bad-salgau-yoga-mit-meike",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1043303",
+  "name": "Linea Aurea Greifswald",
+  "street": null,
+  "city": "Greifswald",
+  "latitude": 54.094471,
+  "longitude": 13.378138,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/greifswald-linea-aurea",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1043443",
+  "name": "MNTM Donnersbergerstraße München",
+  "street": null,
+  "city": "München",
+  "latitude": 48.150485,
+  "longitude": 11.533262,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/muenchen-mntm-donnersbergerstrasse",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1043444",
+  "name": "MNTM Tölzer Straße München",
+  "street": null,
+  "city": "München",
+  "latitude": 48.102955,
+  "longitude": 11.537835,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/muenchen-mntm-toelzer-strasse",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1043533",
+  "name": "Good Morning Wing Chun Köln",
+  "street": null,
+  "city": "Köln",
+  "latitude": 50.883924,
+  "longitude": 7.08987,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/koeln-good-morning-wing-chun",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044180",
+  "name": "Physiotherapie & Gesundheitstraining Sonja Johannßen Bienenbüttel",
+  "street": null,
+  "city": "Bienenbüttel",
+  "latitude": 53.141592,
+  "longitude": 10.489041,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/bienenbuettel-physio-aktiv",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044191",
+  "name": "EWTO-Schule 51427 Bergisch Gladbach",
+  "street": null,
+  "city": null,
+  "latitude": 50.957611,
+  "longitude": 7.125581,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ewto-7",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044238",
+  "name": "EWTO-Schule 85049 Ingolstadt",
+  "street": null,
+  "city": null,
+  "latitude": 48.765459,
+  "longitude": 11.429024,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ewto-41",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044242",
+  "name": "EWTO-Schule 51465 Bergisch Gladbach",
+  "street": null,
+  "city": null,
+  "latitude": 50.988507,
+  "longitude": 7.120892,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ewto-46",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044315",
+  "name": "EWTO-Schule 74235 Erlenbach",
+  "street": null,
+  "city": null,
+  "latitude": 49.180108,
+  "longitude": 9.253779,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ewto-231",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044320",
+  "name": "EWTO-Schule 71717 Beilstein",
+  "street": null,
+  "city": null,
+  "latitude": 49.040658,
+  "longitude": 9.312806,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ewto-426",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044394",
+  "name": "EWTO-Schule 13086 Berlin-Weißensee",
+  "street": null,
+  "city": "Berlin",
+  "latitude": 52.551359,
+  "longitude": 13.455508,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ewto-125",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044498",
+  "name": "EWTO-Schule 04860 Torgau",
+  "street": null,
+  "city": null,
+  "latitude": 51.555094,
+  "longitude": 12.998276,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/04860",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044532",
+  "name": "EWTO-Schule 51429 Bergisch Gladbach-Bensberg",
+  "street": null,
+  "city": null,
+  "latitude": 50.966138,
+  "longitude": 7.15682,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ewto-214",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044549",
+  "name": "EWTO-Schule 74172 Neckarsulm",
+  "street": null,
+  "city": null,
+  "latitude": 49.20068,
+  "longitude": 9.245367,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/74172",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044568",
+  "name": "EWTO-Schule 74074 Heilbronn",
+  "street": null,
+  "city": null,
+  "latitude": 49.122023,
+  "longitude": 9.218594,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ewto-195",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044610",
+  "name": "EWTO-Schule 74193 Schwaigern",
+  "street": null,
+  "city": null,
+  "latitude": 49.145284,
+  "longitude": 9.055889,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/74193",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044649",
+  "name": "EWTO-Schule 74177 Bad Friedrichshall",
+  "street": null,
+  "city": null,
+  "latitude": 49.236269,
+  "longitude": 9.218794,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ewto-166",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1044681",
+  "name": "EWTO-Schule 74182 Obersulm",
+  "street": null,
+  "city": null,
+  "latitude": 49.129862,
+  "longitude": 9.360385,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/ewto-429",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1045054",
+  "name": "Amazing Souls by Alina Schiele Aalen",
+  "street": null,
+  "city": "Aalen",
+  "latitude": 48.843525,
+  "longitude": 10.099155,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/aalen-amazing-souls-by-alina-schiele",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1045115",
+  "name": "Karateschule Imeri – OBERSTAUFEN",
+  "street": null,
+  "city": "OBERSTAUFEN",
+  "latitude": 47.556619,
+  "longitude": 10.018834,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/oberstaufen-karateschule",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1045117",
+  "name": "Karateschule Imeri – WANGEN",
+  "street": null,
+  "city": "WANGEN",
+  "latitude": 47.680198,
+  "longitude": 9.845602,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/wangen-karteschule",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1046141",
+  "name": "Praxispetrovna Weißenfelserstraße Leipzig",
+  "street": null,
+  "city": "Leipzig",
+  "latitude": 51.329734,
+  "longitude": 12.341392,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/leipzig-praxispetrovna-weissenfelserstrasse",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1046168",
+  "name": "Jenny Engel - Lübeck",
+  "street": null,
+  "city": "Lübeck",
+  "latitude": 53.858131,
+  "longitude": 10.634111,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/luebeck-jenny-engel",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1046535",
+  "name": "The Routine Club Weddingstedt",
+  "street": null,
+  "city": "Weddingstedt",
+  "latitude": 54.232858,
+  "longitude": 9.075383,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/weddingstedt-theroutineclub",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:10619",
+  "name": "Personal Fitness Bonn",
+  "street": null,
+  "city": "Bonn",
+  "latitude": 50.73789,
+  "longitude": 7.081779,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/bonn-personal-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1119",
+  "name": "GYM Lounge Fitnessstudio Cottbus",
+  "street": null,
+  "city": "Cottbus",
+  "latitude": 51.757572,
+  "longitude": 14.337605,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/cottbus-injoy-cottbus",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:158",
+  "name": "Charisma Freizeit Frankenberg",
+  "street": null,
+  "city": "Frankenberg",
+  "latitude": 51.05518,
+  "longitude": 8.80233,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/frankenberg-charisma-fitness",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:1753",
+  "name": "Figura Fitness & Beauty Lounge Nürnberg",
+  "street": null,
+  "city": "Nürnberg",
+  "latitude": 49.446737,
+  "longitude": 11.073215,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/nuernberg-figura-fitness-und-beauty",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:20863",
+  "name": "ARENA Kampfsportzentrum Bad Neustadt a.d. Saale",
+  "street": null,
+  "city": "Bad Neustadt",
+  "latitude": 50.3331,
+  "longitude": 10.224914,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/bad-neustadt-an-der-saale-arena-kampfsportzentrum",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:21503",
+  "name": "AG Medical Fitness Delkenheim",
+  "street": null,
+  "city": null,
+  "latitude": 50.042737,
+  "longitude": 8.360567,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/hochheim-fitnessstudio-aktiv-und-gesund",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:23373",
+  "name": "CrossFit mit Schmackes Gevelsberg",
+  "street": null,
+  "city": "Gevelsberg",
+  "latitude": 51.318195,
+  "longitude": 7.323648,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/gevelsberg-crossfit-mit-schmackes",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:24386",
+  "name": "All Time Fitness - Zwickau",
+  "street": null,
+  "city": "Zwickau",
+  "latitude": 50.716466,
+  "longitude": 12.49626,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/zwickau-clever-fit",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:24442",
+  "name": "clever fit Aidlingen",
+  "street": null,
+  "city": "Aidlingen",
+  "latitude": 48.676786,
+  "longitude": 8.88492,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/aidlingen-clever-fit",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:24532",
+  "name": "clever fit Elsterwerda",
+  "street": null,
+  "city": "Elsterwerda",
+  "latitude": 51.46104,
+  "longitude": 13.525901,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/elsterwerda-clever-fit",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:24583",
+  "name": "clever fit Heilbronn-West",
+  "street": null,
+  "city": null,
+  "latitude": 49.145994,
+  "longitude": 9.196216,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/heilbronn-clever-fit-west",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:24717",
+  "name": "clever fit Schwäbisch Gmünd",
+  "street": null,
+  "city": "Schwäbisch",
+  "latitude": 48.800794,
+  "longitude": 9.793145,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/schwaebisch-gmuend-clever-fit",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:24789",
+  "name": "Coachyfy Baldham",
+  "street": null,
+  "city": "Baldham",
+  "latitude": 48.09477,
+  "longitude": 11.785324,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/baldham-coachyfy",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:26350",
+  "name": "EMS-Lounge Neustadt-Sonneberg",
+  "street": null,
+  "city": null,
+  "latitude": 50.33997,
+  "longitude": 11.145544,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/neustadt-bei-coburg-ems-lounge-sonneberg",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:26834",
+  "name": "fitbox Hamburg Wandsbek",
+  "street": null,
+  "city": "Hamburg",
+  "latitude": 53.573766,
+  "longitude": 10.062986,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/hamburg-fitbox-wandsbek",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:3301",
+  "name": "New Life Apolda",
+  "street": null,
+  "city": "Apolda",
+  "latitude": 51.035444,
+  "longitude": 11.535571,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/apolda-vital",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:4877",
+  "name": "VitaMed Delitzsch",
+  "street": null,
+  "city": "Delitzsch",
+  "latitude": 51.53309,
+  "longitude": 12.32209,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/delitzsch-vitamed",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:5257",
+  "name": "Fit & Fun Neuenahr-Ahrweiler",
+  "street": null,
+  "city": null,
+  "latitude": 50.53931,
+  "longitude": 7.08727,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/bad-neuenahr-ahrweiler-fit-und-fun",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:5436",
+  "name": "Dream Gym Windsbach",
+  "street": null,
+  "city": "Windsbach",
+  "latitude": 49.247084,
+  "longitude": 10.827296,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/windsbach-pure-fitness-club",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:7966",
+  "name": "Aqua Fit Zeven",
+  "street": null,
+  "city": "Zeven",
+  "latitude": 53.296292,
+  "longitude": 9.268017,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/zeven-aqua-fit",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:8257",
+  "name": "FITNESS EMOTIONS Leun",
+  "street": null,
+  "city": "Leun",
+  "latitude": 50.543263,
+  "longitude": 8.370235,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/leun-schwitzkasten",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:8660",
+  "name": "Gesundheitszentrum Balance Kahla",
+  "street": null,
+  "city": "Kahla",
+  "latitude": 50.806995,
+  "longitude": 11.591558,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/kahla-gesundheitszentrum-balance",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:8794",
+  "name": "Dantebad München (Sommerbad)",
+  "street": null,
+  "city": "München",
+  "latitude": 48.167141,
+  "longitude": 11.532018,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/muenchen-dante-bad",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:8869",
+  "name": "Tatkraft Griesheim",
+  "street": null,
+  "city": "Griesheim",
+  "latitude": 49.868144,
+  "longitude": 8.553033,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/griesheim-tatkraft",
+  "removedAt": "2026-12-23"
+ },
+ {
+  "key": "wellpass:official:9090",
+  "name": "MACHBAR Training Sindelfingen",
+  "street": null,
+  "city": "Sindelfingen",
+  "latitude": 48.690625,
+  "longitude": 8.940575,
+  "providerUrl": "https://de.egym-wellpass.com/de-de/gym-finder/sindelfingen-machbar-training",
+  "removedAt": "2026-12-23"
+ }
+]

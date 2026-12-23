@@ -32,6 +32,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from . import SCHEMA_VERSION
+from .identity import (activities_conflict, compare_aliases, compare_names, mentioned_in_description,
+                       places_conflict)
 from .io import now_iso
 from .normalize import (address_key, branch_hint, haversine_m, name_similarity,
                         same_address, split_street)
@@ -39,6 +41,7 @@ from .records import SourceRecord
 
 MAX_CANDIDATE_DISTANCE_M = 250
 AUTO_MAX_DISTANCE_M = 120
+BRAND_MAX_DISTANCE_M = 60  # ohne Adresse, wenn nur ein Teil des Eigennamens übereinstimmt
 
 
 @dataclass
@@ -122,7 +125,62 @@ def compare(u: SourceRecord, w: SourceRecord) -> MatchResult:
         level = "review"
     elif sim >= 0.4 and dist is not None and dist <= 40 and addr != "different":
         level = "review"
-    return MatchResult(level, score, reasons, dist, sim, addr)
+    return _refine(u, w, MatchResult(level, score, reasons, dist, sim, addr))
+
+
+def _refine(u: SourceRecord, w: SourceRecord, res: MatchResult) -> MatchResult:
+    """Zweiter Blick mit dem Namenskern, dem Link, der Website und dem Angebot (``identity``).
+
+    Hebt Paare an, deren ganze Namen sich wenig ähneln, und verwirft Paare, die sich nur
+    in Ort oder Gattungswörtern gleichen („Eisbahn Lankwitz“ / „Padel Lankwitz“)."""
+    dist, addr = res.distance_m, res.address_match
+    if dist is None or dist > MAX_CANDIDATE_DISTANCE_M:
+        return res
+    name, alias = compare_names(u, w), compare_aliases(u, w)
+    mentioned = mentioned_in_description(u, w)
+    other_offer = activities_conflict(u, w)
+    other_place = places_conflict(u.name, w.name)
+    name_fits = name.kind in ("equal", "contained") and name.leading
+    alias_fits = alias.kind in ("equal", "contained") and alias.leading
+
+    level, bonus = res.level, 0.0
+    if name_fits:
+        bonus = 0.15 if name.kind == "equal" else 0.1
+        same_spot = addr == "exact" or (addr == "unknown" and dist <= (MAX_CANDIDATE_DISTANCE_M if name.kind == "equal" else BRAND_MAX_DISTANCE_M))
+        if same_spot and not other_offer:
+            level = "auto"
+        elif level == "none" and dist <= AUTO_MAX_DISTANCE_M and not other_offer:
+            level = "review"
+        res.reasons.insert(0, f"Eigenname stimmt überein („{' '.join(name.shared)}“)")
+    elif alias_fits:
+        bonus = 0.05
+        if level == "none" and not other_offer and (addr == "exact" or dist <= BRAND_MAX_DISTANCE_M):
+            level = "review"
+        what = "Website passt" if alias.via == "Website" else "Name im Link stimmt überein"
+        res.reasons.insert(0, f"{what} („{' '.join(alias.shared)}“)")
+    elif name.comparable and name.kind != "contained" and res.name_similarity < 0.9 and not (name.kind == "partial" and (name.leading or len(name.shared) >= 2)):
+        # Eigennamen verschieden: Ähnlichkeit kommt nur aus Ort und Gattungswörtern
+        level = "review" if level == "auto" and res.name_similarity >= 0.8 else "none"
+    elif name.kind == "contained" and other_offer and level == "review":
+        level = "none"  # nur der Veranstaltungsort ist gleich
+    if mentioned and (addr == "exact" or dist <= 30) and level == "none":
+        level = "review"
+        res.reasons.insert(0, f"USC-Beschreibung nennt „{mentioned}“")
+    if other_offer and level == "auto" and name.kind != "equal" and res.name_similarity < 0.9:
+        level = "review"
+    if other_offer and level != "none":
+        res.reasons.append("Unterschiedliches Angebot")
+        bonus -= 0.1
+    if other_place:  # nur nachrangig, weil Ortsteil und Bezirk oft gemischt vorkommen („Alexanderplatz“ / „Mitte“)
+        bonus -= 0.2
+    res.level = level
+    res.score = round(max(0.0, min(1.0, res.score + bonus)), 3)
+    return res
+
+
+def _only_one_online(u: SourceRecord, w: SourceRecord) -> bool:
+    """Online-Kurse gehören nicht zum Studio vor Ort."""
+    return u.name.lower().startswith("online") != w.name.lower().startswith("online")
 
 
 def pair_id(u: SourceRecord, w: SourceRecord) -> str:
@@ -394,7 +452,10 @@ def merge(records: list[SourceRecord], decisions: list[dict] | None = None, alia
                 "distanceM": round(res.distance_m) if res.distance_m is not None else None,
             }))
     for u, w, res in pairs:
-        if res.level == "review" and u.key not in used and w.key not in used:
+        # Unsicher und beide frei – oder eindeutig, aber einer ist schon vergeben: dann gehört der
+        # andere vermutlich dazu (z. B. „Gezer Spa“ und „Gezer Spa – Massage“ bei USC)
+        free = (u.key not in used) + (w.key not in used)
+        if (res.level == "review" and free == 2) or (res.level == "auto" and free == 1 and not _only_one_online(u, w)):
             candidates.append({
                 "id": pair_id(u, w),
                 "status": "pending",

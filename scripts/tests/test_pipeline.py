@@ -15,6 +15,7 @@ from studiomap.diff import diff, plausibility_warnings  # noqa: E402
 from studiomap.merge import compare, merge  # noqa: E402
 from studiomap.normalize import address_key, name_similarity  # noqa: E402
 from studiomap.records import SourceRecord  # noqa: E402
+from studiomap.removed import rejoin_aliases, update_removed  # noqa: E402
 from studiomap.sources import manual, usc, usc_cities, wellpass_egym, wellpass_fff  # noqa: E402
 from studiomap import addresses, publish  # noqa: E402
 from studiomap.supplement import link_fair_for_fitness  # noqa: E402
@@ -77,8 +78,8 @@ class MatchTests(unittest.TestCase):
         self.assertEqual(compare(u, w).level, "none")
 
     def test_uncertain_match_needs_review(self):
-        u = usc_rec("1", "authentic body berlin - neukölln", "Boddinstr 4", 52.4800, 13.4300)
-        w = wp_rec("a", "authentic body control", None, 52.48005, 13.43005)
+        u = usc_rec("1", "Rocycle Berlin Kudamm", "Kurfürstendamm 64", 52.4800, 13.4300)
+        w = wp_rec("a", "Rostudios - Rocycle Berlin", None, 52.48005, 13.43005)
         out = merge([u, w])
         self.assertEqual(len(out["studios"]), 2, "unsichere Treffer dürfen nicht zusammengeführt werden")
         self.assertEqual(len(out["matchCandidates"]), 1)
@@ -107,6 +108,78 @@ class MatchTests(unittest.TestCase):
         out = merge([w, u1, u2])
         self.assertEqual(sum(1 for s in out["studios"] if s["providers"]["wellpass"]), 1)
         self.assertEqual(len(out["studios"]), 2)
+
+
+class IdentityTests(unittest.TestCase):
+    """Beispiele aus Martins Zusammenführungen und Ablehnungen (Sync-Issue #1)."""
+
+    def level(self, uname, wname, street="Musterstr. 1", wstreet="Musterstr. 1", uslug="", wslug="", dist=0.0, website=None, **kw):
+        u = usc_rec("1", uname, street, 52.5, 13.4, providerUrl=f"https://urbansportsclub.com/de/venues/{uslug}", categories=kw.get("ucat", []))
+        u.website = website
+        u.extra["details"] = {"description": kw.get("desc")}
+        w = wp_rec("a", wname, wstreet, 52.5 + dist / 111200, 13.4)
+        w.extra = {"slug": wslug, "activities": kw.get("wact", [])}
+        return compare(u, w).level
+
+    def test_same_brand_different_wording_is_merged(self):
+        for a, b in [("EWTO: Home of WingTsun Berlin-Treptow", "EWTO-Schule 12435 Berlin-Treptow"),
+                     ("Yogic Escape Yoga & Wellness Studio", "Yogicescape Berlin"),
+                     ("Top-in-Form Massagen", "TOPinFORM Berlin"),
+                     ("Gezer Spa & Fitness im Parkinn Hotel", "Gezer Spa Berlin Alexanderplatz")]:
+            self.assertEqual(self.level(a, b), "auto", a)
+        self.assertEqual(self.level("Aurè Pilates Neue Kantstr. (Reformer & Red Light)", "Aurè Berlin (Neue Kantstraße)",
+                                    "Neue Kantstraße 2", "Neue Kantstraße 2"), "auto")
+        self.assertEqual(self.level("Kombibad Seestraße", "Kombibad Seestraße (Hallen- und Sommerbad)", "Seestraße 80", None, dist=30), "auto")
+
+    def test_only_place_or_genre_in_common_is_dropped(self):
+        for a, b in [("Eisbahn Lankwitz", "Padel Lankwitz Berlin"), ("Backstagetourism Funkhaus Berlin", "HEIUKI Berlin Funkhaus"),
+                     ("On Store Mitte", "EWTO-Schule 10178 Berlin-Mitte"), ("Nanairo Yoga - Personal Yoga", "Scimmia Yoga Berlin Wilmersdorf"),
+                     ("MyPelvi Berlin Weißensee", "Mrs.Sporty Weißensee")]:
+            self.assertEqual(self.level(a, b), "none", a)
+
+    def test_link_website_and_description_only_suggest(self):
+        self.assertEqual(self.level("Just You Frauenfitness", "Frauenfitness Ladies Pur Berlin", uslug="ladies-pur"), "review")
+        self.assertEqual(self.level("Bürgerverein Finkenkrug e.V.", "Surya Yoga Havelland Falkensee", website="https://surya-yoga-havelland.de/"), "review")
+        self.assertEqual(self.level("SCALE bln Mitte", "fitbox Berlin Mitte", desc="In den Räumlichkeiten der fitbox Mitte."), "review")
+
+    def test_venue_name_is_not_a_brand(self):
+        self.assertNotEqual(self.level("Triathlon Crew Berlin - Stadtbad Tiergarten", "Stadtbad Tiergarten", None, None, dist=49), "auto")
+        self.assertNotEqual(self.level("Klangmassage @studio Yogicescape", "Yogicescape Berlin", None, None, dist=20), "auto")
+
+    def test_different_offer_blocks_automatic_merge(self):
+        self.assertNotEqual(self.level("Pilates Factory", "Padel Factory Berlin", None, None, dist=50, ucat=["Pilates"], wact=["Padel"]), "auto")
+
+    def test_second_entry_of_same_brand_is_suggested(self):
+        w = wp_rec("a", "Gezer Spa", "Behrenstraße 10", 52.5159, 13.3885)
+        u1 = usc_rec("1", "Gezer Spa & Fitness", "Behrenstraße 10", 52.5159, 13.3885)
+        u2 = usc_rec("2", "Gezer Spa Massage", "Behrenstraße 10", 52.5159, 13.3885)
+        online = usc_rec("3", "Online - Gezer Spa", "Behrenstraße 10", 52.5159, 13.3885)
+        out = merge([w, u1, u2, online])
+        self.assertEqual(len(out["studios"]), 3)
+        self.assertEqual([c["urbanSportsClub"]["key"] for c in out["matchCandidates"]], [u2.key])
+
+
+class RemovedTests(unittest.TestCase):
+    def test_archive_and_return_with_same_id(self):
+        a, b = usc_rec("1", "Alpha", "Weg 1", 52.5, 13.4), usc_rec("2", "Beta", "Weg 2", 52.5, 13.4)
+        arch = update_removed([], [a, b], [b], "2026-12-23")
+        self.assertEqual([(e["key"], e["removedAt"]) for e in arch], [(a.key, "2026-12-23")])
+        self.assertEqual(update_removed(arch, [b], [b], "2027-01-23"), arch)  # Datum bleibt
+        self.assertEqual(update_removed(arch, [b], [a, b], "2027-01-23"), [])
+
+    def test_return_with_new_id_keeps_decision(self):
+        w = wp_rec("a", "Ganz anderer Name", "Weg 9", 52.5, 13.4)
+        old, new = usc_rec("1", "Alpha Studio", "Weg 1", 52.5, 13.4), usc_rec("77", "Alpha Studio", "Weg 1", 52.5005, 13.4)
+        arch = update_removed([], [old], [], "2026-12-23")
+        d = [{"pair": f"{old.key}~{w.key}", "decision": "confirm"}]
+        self.assertEqual(len(merge([w], d)["studios"]), 1)  # entfernt: Entscheidung ruht
+        aliases = rejoin_aliases(arch, [new, w])
+        self.assertEqual(aliases, {old.key: new.key})
+        self.assertEqual(merge([new, w], d, aliases)["studios"][0]["matchConfidence"], "verified")
+        # andere Filiale oder mehrdeutig: kein Alias
+        far = usc_rec("78", "Alpha Studio", "Weg 1", 52.6, 13.4)
+        self.assertEqual(rejoin_aliases(arch, [far]), {})
+        self.assertEqual(rejoin_aliases(arch, [new, usc_rec("79", "Alpha Studio", None, 52.5, 13.4)]), {})
 
 
 class ManualImportTests(unittest.TestCase):
@@ -312,7 +385,7 @@ class OfficialWellpassMergeTests(unittest.TestCase):
         lw = self.off("3", "Padel Lankwitz Berlin", 52.43, 13.35)
         lw.extra["osmStreet"] = "Leonorenstraße 37"
         r = compare(usc_rec("7", "Eisbahn Lankwitz", "Leonorenstraße 37", 52.43, 13.35), lw)
-        self.assertEqual((r.address_match, r.level), ("exact", "review"))  # gleiche Anlage, anderes Angebot
+        self.assertEqual((r.address_match, r.level), ("exact", "none"))  # gleiche Anlage, anderer Eigenname
         same = self.off("2", "Sommerbad Pankow", 52.5815, 13.4000)
         same.extra["osmStreet"] = "Andere Straße 3"
         self.assertEqual(compare(usc_rec("8", "Sommerbad Pankow", "Wolfshagener Str. 91", 52.58, 13.40), same).level, "auto")

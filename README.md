@@ -10,10 +10,10 @@ Persönliche, lokal laufende Webanwendung, die Fitness- und Sportstudios in Berl
 
 Farbe **und** Form unterscheiden die Kategorien, damit sie auch bei Farbsehschwäche erkennbar sind. Cluster zeigen die Anzahl und als Farbring die Anteile der drei Kategorien.
 
-**Datenstand im Repository:** USC-Standorte 3. November 2026, USC-Details und Wellpass 9. November 2026.
-- **Berlin:** 2.221 USC-Studios und 731 Wellpass-Studios, davon 343 bei beiden Anbietern. Für alle USC-Studios liegen Plus-Kennzeichen (310 Plus-Studios), Besuchs- und Aktivitätslimits je Stufe, PLZ und Bewertung vor. Beispiel: Massage ist mit M in 32 Studios buchbar.
-- **Ganz Deutschland:** 17.175 Wellpass-Studios aus dem offiziellen Gym-Finder.
-- **Zuordnungen:** 170 unsichere Vorschläge warten auf eine manuelle Prüfung.
+**Datenstand im Repository:** USC 22. Dezember 2026, Wellpass 23. Dezember 2026.
+- **Berlin und Brandenburg:** 2.411 USC-Studios (Berlin 2.214), davon 528 auch bei Wellpass. Für die USC-Studios liegen Plus-Kennzeichen, Besuchs- und Aktivitätslimits je Stufe, PLZ und Bewertung vor.
+- **Ganz Deutschland:** 17.540 Wellpass-Studios aus dem offiziellen Gym-Finder.
+- **Zuordnungen:** 104 Vorschläge warten auf eine manuelle Prüfung.
 
 
 **Online:** [usc-wp-map.skela.cc](https://usc-wp-map.skela.cc) als Docker-Dienst auf dem Server (Bauplan `skelA-private/hub-SWA`). Jeder Push auf den Standard-Branch baut das Image `ghcr.io/skelacc/usc-wp-map` (amd64 und arm64, Workflow `image.yml`); der Server holt es selbst. Die Import-API gibt es nur lokal mit `npm run dev`.
@@ -200,7 +200,12 @@ Trennzeichen `,` oder `;`, Dezimalkomma wird akzeptiert. Ungültige Zeilen (unbe
 3. **Namen normalisieren**: Kleinschreibung, Rechtsformen, „Berlin“, Satzzeichen.
 4. **Namensähnlichkeit**: Zeichenfolgen-Ähnlichkeit sowie Überdeckung der *unterscheidungskräftigen* Namensteile. Gattungswörter wie „Yoga“, „Fitness“ oder „Pilates“ und Ortsangaben zählen dabei nicht.
 5. **Geografische Distanz** der Koordinaten.
-6. **Einstufung:**
+6. **Eigenname, Link, Website und Angebot** (`identity.py`): Verglichen wird zusätzlich nur der Kern des Namens, ohne Gattungswörter, Orte und die eigene Straße. „EWTO: Home of WingTsun Berlin-Treptow“ und „EWTO-Schule 12435 Berlin-Treptow“ haben denselben Kern „EWTO“. Getrennte und zusammengeschriebene Namen gelten als gleich („Yogic Escape“ / „Yogicescape“).
+   - Beginnen beide Namen mit demselben Kern und passen Ort (gleiche Adresse, sonst höchstens 60 m, bei vollständig gleichem Kern 250 m) und Angebot, wird automatisch zusammengeführt.
+   - Stimmt nur der Name im Link („ladies-pur“ für „Just You Frauenfitness“), die Website oder eine Nennung in der USC-Beschreibung überein, wird es ein Vorschlag.
+   - Gleichen sich nur Ort oder Gattungswörter („Eisbahn Lankwitz“ / „Padel Lankwitz“), entfällt der Vorschlag.
+   - Ist das passende Studio schon vergeben, erscheint der weitere Eintrag als Vorschlag („Gezer Spa“ und „Gezer Spa – Massage“).
+7. **Einstufung:**
    - **automatisch zusammengeführt** (`matchConfidence: "high"`): gleiche Adresse und ähnlicher Name, oder identische Namenskerne bei höchstens 120 m Abstand ohne widersprüchliche Adresse. Fehlt die Adresse (Wellpass-Gym-Finder), reicht ein praktisch gleicher Name (Ähnlichkeit ≥ 0,95) bis 250 m. Das betrifft etwa Bäder und Parks, deren Pins weit auseinanderliegen.
    - **Prüfvorschlag** (`matchCandidates`): plausibel, aber unsicher. Diese Standorte **bleiben getrennt**, bis man sie bestätigt.
    - **kein Treffer**
@@ -208,6 +213,8 @@ Trennzeichen `,` oder `;`, Dezimalkomma wird akzeptiert. Ungültige Zeilen (unbe
 **Schutz für Filialketten:** Eine abweichende Straße oder Hausnummer verhindert eine automatische Zuordnung. Widersprüchliche Ortsangaben im Namen („… Mitte“ vs. „… Spandau“) verhindern jede Zuordnung. Ab 120 m Abstand wird nichts automatisch zugeordnet, ab 250 m wird nicht einmal mehr verglichen. Jeder Datensatz wird höchstens einmal zugeordnet (1:1).
 
 **Nachvollziehbarkeit:** Jedes zusammengeführte Studio enthält `match.reasons`, z. B. „Adresse identisch (Torellstr. 7 ≙ Torellstraße 7)“, „Namensähnlichkeit 0.95“ oder „Abstand 7 m“. Die App zeigt diese Gründe in der Detailansicht an.
+
+**Entfernte Studios:** Was ein Anbieter nicht mehr listet, verschwindet von der Karte und bleibt in `data/raw/removed.json` vermerkt (`removed.py`). Kommt es zurück, gelten frühere Zusammenführungen weiter, auch wenn der Anbieter eine neue ID vergibt (gleicher Name, höchstens 150 m entfernt).
 
 **Manuelle Entscheidungen:** In der App unter „Daten“ → „Zuordnungen“ oder in der Detailansicht („Gleiches Studio“ / „Verschiedene Studios“, bzw. „Zuordnung lösen“ bei automatisch zusammengeführten Studios). Per Kommandozeile geht es mit `npm run data:decide -- "<Paar-ID>" confirm|reject|reset`. Die Entscheidungen liegen in `data/manual/match_decisions.json`, haben Vorrang vor dem Algorithmus und bleiben über spätere Importe erhalten. Bestätigte Paare erhalten `matchConfidence: "verified"`.
 
