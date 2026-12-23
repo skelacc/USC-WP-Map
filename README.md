@@ -10,10 +10,10 @@ Persönliche, lokal laufende Webanwendung, die Fitness- und Sportstudios in Berl
 
 Farbe **und** Form unterscheiden die Kategorien, damit sie auch bei Farbsehschwäche erkennbar sind. Cluster zeigen die Anzahl und als Farbring die Anteile der drei Kategorien.
 
-**Datenstand im Repository:** USC 22. Dezember 2026, Wellpass 9. November 2026.
-- **Berlin und Brandenburg:** 2.411 USC-Studios (Berlin 2.214), davon 517 auch bei Wellpass. Für die USC-Studios liegen Plus-Kennzeichen, Besuchs- und Aktivitätslimits je Stufe, PLZ und Bewertung vor.
-- **Ganz Deutschland:** 17.175 Wellpass-Studios aus dem offiziellen Gym-Finder.
-- **Zuordnungen:** 102 Vorschläge warten auf eine manuelle Prüfung.
+**Datenstand im Repository:** USC 22. Dezember 2026, Wellpass 23. Dezember 2026.
+- **Berlin und Brandenburg:** 2.411 USC-Studios (Berlin 2.214), davon 528 auch bei Wellpass. Für die USC-Studios liegen Plus-Kennzeichen, Besuchs- und Aktivitätslimits je Stufe, PLZ und Bewertung vor.
+- **Ganz Deutschland:** 17.540 Wellpass-Studios aus dem offiziellen Gym-Finder.
+- **Zuordnungen:** 104 Vorschläge warten auf eine manuelle Prüfung.
 
 
 **Online:** [usc-wp-map.skela.cc](https://usc-wp-map.skela.cc) als Docker-Dienst auf dem Server (Bauplan `skelA-private/hub-SWA`). Jeder Push auf den Standard-Branch baut das Image `ghcr.io/skelacc/usc-wp-map` (amd64 und arm64, Workflow `image.yml`); der Server holt es selbst. Die Import-API gibt es nur lokal mit `npm run dev`.
