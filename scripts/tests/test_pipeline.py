@@ -15,7 +15,7 @@ from studiomap.diff import diff, plausibility_warnings  # noqa: E402
 from studiomap.merge import compare, merge  # noqa: E402
 from studiomap.normalize import address_key, name_similarity  # noqa: E402
 from studiomap.records import SourceRecord  # noqa: E402
-from studiomap.sources import manual, usc, wellpass_egym, wellpass_fff  # noqa: E402
+from studiomap.sources import manual, usc, usc_cities, wellpass_egym, wellpass_fff  # noqa: E402
 from studiomap import addresses, publish  # noqa: E402
 from studiomap.supplement import link_fair_for_fitness  # noqa: E402
 
@@ -394,6 +394,88 @@ class ActivityAndOverrideTests(unittest.TestCase):
         self.assertEqual(info["rating"], 4.9)
         self.assertEqual(info["limits"][0]["size"], "M")
         self.assertFalse(info["limits"][0]["included"])
+
+
+class UscRegionTests(unittest.TestCase):
+    PAGE = (
+        '<select id="city_id" name="city_id">'
+        '<optgroup label="Deutschland"><option value="1">Berlin</option><option value="5079">Wildau</option>'
+        '<option value="69">Cottbus</option><option value="2">München</option><option value="9">Magdeburg</option></optgroup>'
+        '<optgroup label="Polen"><option value="77">Słubice</option></optgroup></select>'
+        '<div data-city-centers="{&quot;1&quot;:{&quot;lat&quot;:52.52,&quot;lng&quot;:13.40},'
+        '&quot;5079&quot;:{&quot;lat&quot;:52.32,&quot;lng&quot;:13.63},&quot;69&quot;:{&quot;lat&quot;:51.76,&quot;lng&quot;:14.33},'
+        '&quot;2&quot;:{&quot;lat&quot;:48.14,&quot;lng&quot;:11.58},&quot;9&quot;:{&quot;lat&quot;:52.13,&quot;lng&quot;:11.63},'
+        '&quot;77&quot;:{&quot;lat&quot;:52.35,&quot;lng&quot;:14.56}}"></div>'
+    )
+    POINTS = [(52.51, 13.39, "BE"), (52.33, 13.64, "BB"), (51.75, 14.34, "BB"), (52.12, 11.62, "SA"), (48.13, 11.57, "BY")]
+
+    def test_parse_and_select_by_region(self):
+        cities = usc_cities.parse_cities(self.PAGE)
+        self.assertEqual(cities["5079"], {"name": "Wildau", "country": "Deutschland", "lat": 52.32, "lng": 13.63})
+        self.assertEqual(cities["77"]["country"], "Polen")
+        usc_cities.assign_regions(cities, self.POINTS, ["BE", "BB"])
+        self.assertEqual(set(usc_cities.select(cities, ["BE", "BB"])), {"1", "5079", "69"})
+        self.assertNotIn("region", cities["2"])  # außerhalb des Rechtecks: keine Suche
+        self.assertEqual(cities["9"]["region"], "SA")  # im Rechteck, aber Sachsen-Anhalt: nicht ausgewählt
+        self.assertNotIn("region", cities["77"])  # nur deutsche Städte
+
+    def test_far_from_any_gym_gets_no_region(self):
+        cities = {"5": {"name": "Irgendwo", "country": "Deutschland", "lat": 53.0, "lng": 13.0}}
+        usc_cities.assign_regions(cities, [(52.0, 14.0, "BB")], ["BB"])
+        self.assertNotIn("region", cities["5"])
+
+    def test_changed_page_fails_clearly(self):
+        with self.assertRaises(Exception):
+            usc_cities.parse_cities("<html>kein Formular</html>")
+
+    def test_fetch_keeps_other_cities_and_sets_city_region(self):
+        class FakeClient:
+            def get_json(self, url, headers=None):
+                if "studios-map" in url:
+                    return {"success": True, "data": {"venues": [
+                        {"addressId": 1, "cityId": 1, "name": "Berlin Gym", "slug": "berlin-gym", "location": {"lat": 52.5, "lng": 13.4}},
+                        {"addressId": 2, "cityId": 10, "name": "Potsdam Gym", "slug": "potsdam-gym", "location": {"lat": 52.4, "lng": 13.06}},
+                        {"addressId": 3, "cityId": 999, "name": "Fremd", "slug": "fremd", "location": {"lat": 52.4, "lng": 13.06}},
+                    ]}}
+                if "city_id=5079" in url:
+                    frag = ('<div class="smm-studio-snippet b-studio-item" data-address-id="36804">'
+                            '<a class="smm-studio-snippet__studio-link" href="/de/venues/die-gmse">Die Gämse</a>'
+                            '<div class="disciplines">Bouldering</div>'
+                            '<p class="smm-studio-snippet__address">Wildau, <span class="smm-studio-snippet__address-street">Schwartzkopffstraße 6</span></p></div>')
+                    return {"data": {"content": frag, "showMore": False}}
+                return {"data": {"content": "", "showMore": False}}
+
+        cities = {"10": {"name": "Potsdam", "region": "BB"}, "5079": {"name": "Wildau", "region": "BB"}}
+        recs = {r.sourceId: r for r in usc.fetch(FakeClient(), lambda m: None, lambda: False, cities)}
+        self.assertEqual(set(recs), {"1", "2", "36804"})
+        self.assertEqual((recs["1"].city, recs["1"].region), ("Berlin", None))
+        self.assertEqual((recs["2"].city, recs["2"].region, recs["2"].district), ("Potsdam", "BB", None))
+        g = recs["36804"]
+        self.assertEqual((g.city, g.region, g.district, g.street), ("Wildau", "BB", None, "Schwartzkopffstraße 6"))
+        self.assertIsNone(g.latitude)
+        self.assertEqual(g.plans, [])
+
+    def test_usc_bounds_cover_usc_studios_only(self):
+        studios = [
+            {"coordinates": {"latitude": 52.5, "longitude": 13.4}, "providers": {"urbanSportsClub": True}},
+            {"coordinates": {"latitude": 51.76, "longitude": 14.33}, "providers": {"urbanSportsClub": True, "wellpass": True}},
+            {"coordinates": {"latitude": 48.1, "longitude": 11.5}, "providers": {"wellpass": True}},
+        ]
+        self.assertEqual(publish.usc_bounds(studios), [51.76, 52.5, 13.4, 14.33])
+        self.assertEqual(publish.usc_bounds([]), list(publish.CORE_BOUNDS))
+
+    def test_details_fill_position_and_plans(self):
+        from studiomap.pipeline import apply_usc_details
+        r = SourceRecord(provider="urbanSportsClub", source="official", sourceId="36804", name="Die Gämse", city="Wildau", region="BB")
+        apply_usc_details(r, {"lat": 52.3247, "lng": 13.6339, "limits": [
+            {"plan": "Essential", "size": "S", "included": False}, {"plan": "Classic", "size": "M", "included": True},
+            {"plan": "Premium", "size": "L", "included": True}, {"plan": "Max", "size": "XL", "included": True}]})
+        self.assertEqual((r.latitude, r.longitude, r.coordinatePrecision), (52.3247, 13.6339, "source"))
+        self.assertEqual(r.plans, ["Classic", "Premium", "Max"])
+        # vorhandene Werte aus den Kartendaten bleiben
+        b = SourceRecord(provider="urbanSportsClub", source="official", sourceId="1", name="B", latitude=52.5, longitude=13.4, plans=["Max"])
+        apply_usc_details(b, {"lat": 1.0, "lng": 2.0, "limits": [{"plan": "Classic", "included": True}]})
+        self.assertEqual((b.latitude, b.plans), (52.5, ["Max"]))
 
 
 class DiffTests(unittest.TestCase):

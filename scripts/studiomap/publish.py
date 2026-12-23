@@ -52,6 +52,15 @@ def _tile_candidate(s: dict) -> bool:
     )
 
 
+def usc_bounds(studios: list[dict]) -> list[float]:
+    pts = [s["coordinates"] for s in studios if s.get("coordinates") and s["providers"].get("urbanSportsClub")]
+    if not pts:
+        return list(CORE_BOUNDS)
+    lats = [c["latitude"] for c in pts]
+    lngs = [c["longitude"] for c in pts]
+    return [round(min(lats), 3), round(max(lats), 3), round(min(lngs), 3), round(max(lngs), 3)]
+
+
 def split(dataset: dict) -> tuple[dict, dict[str, list], dict]:
     core: list[dict] = []
     tiles: dict[str, list] = {}
@@ -96,6 +105,8 @@ def split(dataset: dict) -> tuple[dict, dict[str, list], dict]:
 
     index = {
         "schemaVersion": 1,
+        # Gebiet mit USC-Daten (Rechteck aller USC-Studios): außerhalb weist die App auf „nur Wellpass“ hin
+        "uscBounds": usc_bounds(core),
         "generatedAt": dataset.get("generatedAt"),
         "fetchedAt": fetched,
         "cellDeg": CELL_DEG,

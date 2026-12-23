@@ -1,6 +1,6 @@
 # Studio Map Berlin
 
-Persönliche, lokal laufende Webanwendung, die Fitness- und Sportstudios in Berlin auf einer interaktiven Karte zeigt und die Partnerstandorte von **Urban Sports Club (USC)** und **EGYM Wellpass** zusammenführt. Außerhalb Berlins zeigt sie alle Wellpass-Partner in Deutschland (ohne USC). Auf einen Blick sieht man:
+Persönliche, lokal laufende Webanwendung, die Fitness- und Sportstudios in Berlin auf einer interaktiven Karte zeigt und die Partnerstandorte von **Urban Sports Club (USC)** und **EGYM Wellpass** zusammenführt. USC wird für Berlin und Brandenburg geladen, außerhalb davon zeigt sie alle Wellpass-Partner in Deutschland (ohne USC). Auf einen Blick sieht man:
 
 | Kategorie | Marker |
 |---|---|
@@ -33,7 +33,7 @@ Farbe **und** Form unterscheiden die Kategorien, damit sie auch bei Farbsehschw�
 - **USC-Stufe** (Standard **M / Classic**): Studios und Aktivitäten, die bei USC erst in höheren Stufen enthalten sind, zählen nicht als USC.
 - **Aktivität** (z. B. Massage, Mehrfachauswahl): Zeigt nur Studios, in denen die Aktivität **mit deiner Stufe buchbar** ist (USC: Kategorie-Limits je Stufe von der Studioseite; Wellpass: angeboten). Bei Studios beider Anbieter zählen die Aktivitäten **beider** Anbieter, das Studio bleibt grün.
 - **Plus** (Standard **aus**): USC-Plus-Angebote (nur mit Plus-Check-in) sind ausgeblendet. Eingeschaltet erscheinen sie wieder.
-- **Beide / Nur USC / Nur Wellpass**: Auswahl der Anbieter-Kategorien. **Standard: nur „Beide“.** Doppelklick zeigt nur diese Kategorie. Außerhalb Berlins gibt es nur Wellpass-Daten. Die App weist darauf hin und blendet „Nur Wellpass“ auf Knopfdruck ein.
+- **Beide / Nur USC / Nur Wellpass**: Auswahl der Anbieter-Kategorien. **Standard: nur „Beide“.** Doppelklick zeigt nur diese Kategorie. Außerhalb von Berlin und Brandenburg gibt es nur Wellpass-Daten. Die App weist darauf hin und blendet „Nur Wellpass“ auf Knopfdruck ein.
 
 **Kartenausschnitt oder alle** (Umschalter oben in der Liste, wird gespeichert):
 - **Ausschnitt** (Standard): Liste, Zähler in den Filtern und Aktivitätszahlen beziehen sich auf den sichtbaren Kartenausschnitt. Die Suche läuft über alles Geladene. Liegen Treffer außerhalb, nennt die Liste deren Anzahl und bietet „Hinzoomen“ oder „Alle zeigen“ an.
@@ -64,6 +64,10 @@ Farbe **und** Form unterscheiden die Kategorien, damit sie auch bei Farbsehschw�
 - Liste sortiert nach Name, Entfernung oder Relevanz.
 - Knopf „Zu meinem Standort“.
 - Lässt sich als App auf den Startbildschirm legen.
+
+## Feedback
+
+Unten rechts sitzt der Feedback-Knopf des Hubs (`index.html`, Skript von `https://hub.skela.cc/hub-feedback.js`). Meldungen mit Screenshot und JavaScript-Fehler der Studio Map landen als Ticket im Hub (Projekt `usc-wp-map`) und laufen von dort über Drafter, Builder und Reviewer. Ist der Hub nicht erreichbar, lädt die Karte normal, nur der Knopf fehlt.
 
 ## Voraussetzungen
 
@@ -288,7 +292,7 @@ Außerdem im Browser geprüft (Playwright, Desktop und Pixel 7): Marker, Cluster
 ## Bekannte Einschränkungen
 
 - **Wellpass ohne Adressen:** Der Gym-Finder liefert keine Straße und PLZ. Adressen kommen von USC oder Fair for Fitness. Für die übrigen Studios im Großraum Berlin ermittelt `npm run data:enrich-addresses` die nächstgelegene Adresse aus der Position (siehe unten). Sie ist als „ca.“ gekennzeichnet. Außerhalb Berlins steht nur der Ort, die Route-Links nutzen die Koordinaten.
-- **Außerhalb Berlins kein USC:** Dort erscheint alles als „Nur Wellpass“. Der USC-Import lädt bisher nur Berlin (`city_id=1`).
+- **Außerhalb von Berlin und Brandenburg kein USC:** Dort erscheint alles als „Nur Wellpass“. Der USC-Import lädt Berlin und alle USC-Städte in Brandenburg (`USC_REGIONS` in `scripts/studiomap/sources/usc.py`). Das Bundesland einer USC-Stadt bestimmt der Import über das nächstgelegene Wellpass-Studio mit Bundesland (Zwischenspeicher `data/raw/usc_cities.json`). Position, PLZ und Stufen der Studios außerhalb Berlins kommen von der Studioseite (`enrich-usc`).
 - **Wellpass-Aktualisierung ist Handarbeit:** Ein neuer Stand braucht einen neuen Browser-Export.
 - **USC hat keine dokumentierte API.** Ändert USC seine Website, schlägt der Import mit klarer Meldung fehl, und der bisherige Stand bleibt erhalten. Dann muss `sources/usc.py` angepasst werden.
 - Postleitzahlen stammen bei USC von den Studioseiten (bei 81 Standorten fehlen sie noch). Bei rund 25 Standorten fehlt die Straße, bei 5 fehlen Koordinaten (diese stehen nur in der Liste).

@@ -95,7 +95,14 @@ export function boundsIntersect(a: Bounds, b: Bounds): boolean {
   return a.south <= b.north && a.north >= b.south && a.west <= b.east && a.east >= b.west
 }
 
-/** Großraum Berlin (hier gibt es auch USC-Daten). */
+/** Gebiet mit USC-Daten (Berlin und Brandenburg); ältere Stände: Großraum Berlin. */
+export function uscBounds(index: TileIndex | null): Bounds {
+  if (!index?.uscBounds) return coreBounds(index)
+  const [south, north, west, east] = index.uscBounds
+  return { south, north, west, east }
+}
+
+/** Großraum Berlin (immer in der Kerndatei). */
 export function coreBounds(index: TileIndex | null): Bounds {
   const [south, north, west, east] = index?.coreBounds ?? [52.3, 52.72, 12.95, 13.85]
   return { south, north, west, east }

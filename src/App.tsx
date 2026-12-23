@@ -14,13 +14,14 @@ import { StudioList } from '@/components/list/StudioList'
 import { PreviewCarousel } from '@/components/map/PreviewCarousel'
 import { StudioMap, type FitRequest, type FlyRequest, type FocusRequest, type MapView } from '@/components/map/StudioMap'
 import { useDataset } from '@/hooks/useDataset'
+import { PREVIEW_OVERHANG_PX, feedbackBottom } from '@/lib/feedback'
 import { useElementHeight } from '@/hooks/useElementHeight'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { DEFAULT_FILTER, countByCategory, filterStudios, searchStudios, sortStudios, type CategoryFilter, type LoadMode, type Scope, type SortMode } from '@/lib/filter'
 import { RatingFilterSelect, type RatingFilter } from '@/components/filters/RatingFilter'
 import { BERLIN_CENTER, distanceM, type LatLng } from '@/lib/geo'
-import { boundsIntersect, cellsInBounds, coreBounds, inBounds } from '@/lib/tiles'
+import { boundsIntersect, cellsInBounds, inBounds, uscBounds } from '@/lib/tiles'
 import { decideMatch, getStatus, type ApiStatus } from '@/lib/importApi'
 import { applyDecisions, decisionFor, loadDecisions, memberKey, membersOf, saveDecisions, upsertDecision, type Decision } from '@/lib/merges'
 import { DEFAULT_USC_PLAN, activityCounts, applyView, planLabel, type UscPlan, type ViewStudio } from '@/lib/plans'
@@ -90,6 +91,7 @@ export default function App() {
   const [message, setMessage] = useState<string | null>(null)
   const [api, setApi] = useState<ApiStatus>({ available: false, running: false, staging: null })
   const [bottomRef, bottomHeight] = useElementHeight<HTMLDivElement>()
+  const bottomBarRef = useRef<HTMLDivElement>(null)
   const [texts, setTexts] = useState<StudioTexts | null>(null)
 
   // Lange Texte (Beschreibung, Wichtige Infos, Öffnungszeiten) erst beim ersten Öffnen von Details laden
@@ -145,7 +147,7 @@ export default function App() {
   const outsideCount = useMemo(() => (bounds ? mapStudios.reduce((n, s) => n + (s.coordinates && !inBounds(s, bounds) ? 1 : 0), 0) : 0), [mapStudios, bounds])
   const origin = userLocation ?? mapCenter
   const sorted = useMemo(() => sortStudios(visible, sort, sort === 'distance' ? origin : null, search.scores), [visible, sort, origin, search])
-  const outsideBerlin = !!view && !boundsIntersect(view.bounds, coreBounds(tiles.index))
+  const outsideUsc = !!view && !boundsIntersect(view.bounds, uscBounds(tiles.index))
 
   const active = activeId ? (byId.get(activeId) ?? null) : null
   const activeFull = activeId ? (allById.get(activeId) ?? null) : null
@@ -382,6 +384,19 @@ export default function App() {
 
   const showPreview = !!active && !detailOpen && nearby.length > 0
 
+  // Feedback-Knopf des Hubs (#4) über die untere Leiste bzw. das offene Bottom-Sheet rücken.
+  const sheetOpen = !isDesktop && detailOpen
+  useEffect(() => {
+    const root = document.documentElement
+    const el = bottomBarRef.current
+    const apply = () => root.style.setProperty('--hub-feedback-bottom', feedbackBottom({ sheetOpen, barHeight: el?.offsetHeight ?? 0, overhang: showPreview ? PREVIEW_OVERHANG_PX : 0 }))
+    apply()
+    if (!el || sheetOpen) return
+    const observer = new ResizeObserver(apply)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [sheetOpen, showPreview])
+
   return (
     <div className="flex h-dvh flex-col bg-background text-foreground">
       <header className="z-10 flex flex-col gap-2 border-b px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 md:flex-row md:items-center md:px-3">
@@ -463,17 +478,17 @@ export default function App() {
             </div>
           )}
 
-          {(tiles.loading || (outsideBerlin && !filter.wellpass)) && !error && !message && (
+          {(tiles.loading || (outsideUsc && !filter.wellpass)) && !error && !message && (
             <div className="pointer-events-none absolute top-2 left-1/2 z-[1050] flex w-[min(92%,30rem)] -translate-x-1/2 flex-col items-center gap-1.5">
               {tiles.loading && (
                 <span className="flex items-center gap-1.5 rounded-full border bg-background/95 px-3 py-1 text-xs shadow">
                   <Loader2 className="size-3.5 animate-spin" /> Lade Wellpass-Studios …
                 </span>
               )}
-              {outsideBerlin && !filter.wellpass && (
+              {outsideUsc && !filter.wellpass && (
                 <div className="pointer-events-auto flex items-start gap-2 rounded-lg border bg-background p-2.5 text-sm shadow-lg">
                   <span className="flex-1">
-                    Außerhalb Berlins gibt es nur Wellpass-Daten (Urban Sports Club wird nur für Berlin geladen). Diese Studios sind „Nur Wellpass“ –
+                    Außerhalb von Berlin und Brandenburg gibt es nur Wellpass-Daten (Urban Sports Club wird nur dort geladen). Diese Studios sind „Nur Wellpass“ –
                     der Filter blendet sie gerade aus.
                   </span>
                   <Button size="xs" onClick={() => setFilter({ ...filter, wellpass: true })}>
@@ -500,7 +515,7 @@ export default function App() {
           {isDesktop && detail && <div className="absolute top-3 bottom-3 left-3 z-[1000] flex w-[26rem]">{detail}</div>}
 
           {/* Unten: Vorschaukarten bzw. Bedienknöpfe */}
-          <div className={cn('pointer-events-none absolute inset-x-0 bottom-0 z-[1000] pb-[max(0.75rem,env(safe-area-inset-bottom))]', !isDesktop && detailOpen && 'hidden')}>
+          <div ref={bottomBarRef} className={cn('pointer-events-none absolute inset-x-0 bottom-0 z-[1000] pb-[max(0.75rem,env(safe-area-inset-bottom))]', !isDesktop && detailOpen && 'hidden')}>
             <div className="pointer-events-none mb-3 flex items-end justify-end gap-2 px-3">
               {!isDesktop && !showPreview && (
                 <Button size="lg" className="pointer-events-auto mx-auto h-11 translate-x-6 rounded-full px-5 shadow-lg" onClick={() => setListOpen(true)}>
