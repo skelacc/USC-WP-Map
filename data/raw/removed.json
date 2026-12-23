@@ -1,0 +1,642 @@
+[
+ {
+  "key": "urbanSportsClub:official:1214",
+  "name": "FHC Sportstudio",
+  "street": "An der Wuhlheide 236-238",
+  "city": "Berlin",
+  "latitude": 52.45547,
+  "longitude": 13.55392,
+  "providerUrl": "https://urbansportsclub.com/de/venues/fhc-sportstudio",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:14608",
+  "name": "StandUpClub Berlin Funkhaus - SUP Verleih",
+  "street": "Nalepastr.18",
+  "city": "Berlin",
+  "latitude": 52.4776137,
+  "longitude": 13.4985125,
+  "providerUrl": "https://urbansportsclub.com/de/venues/standupclub-berlin-funkhaus-verleih",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:15202",
+  "name": "Yoga in Person @ HOME STUDIO",
+  "street": "Innsbrucker Str. 21",
+  "city": "Berlin",
+  "latitude": 52.4812991,
+  "longitude": 13.3423573,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yoga-in-person-yogaraum-schoneberg",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:18474",
+  "name": "InOutFit-Berlin - Mariendorf",
+  "street": "Komturstraße 20",
+  "city": "Berlin",
+  "latitude": 52.4613496,
+  "longitude": 13.3982489,
+  "providerUrl": "https://urbansportsclub.com/de/venues/inoutfit-berlin-volkspark-mariendorf",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:19136",
+  "name": "Club Athleten ☀️ MAAYA",
+  "street": "Revaler Straße 99",
+  "city": "Berlin",
+  "latitude": 52.5075685,
+  "longitude": 13.4520023,
+  "providerUrl": "https://urbansportsclub.com/de/venues/club-athleten-x-haubentaucher",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:19878",
+  "name": "Honigseele",
+  "street": "Hornstraße 1",
+  "city": "Berlin",
+  "latitude": 52.4941419,
+  "longitude": 13.3830039,
+  "providerUrl": "https://urbansportsclub.com/de/venues/honigseele",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:20228",
+  "name": "Inferno Hot Pilates (at Sunyoga)",
+  "street": "Mehringdamm 33",
+  "city": "Berlin",
+  "latitude": 52.4933802,
+  "longitude": 13.3888555,
+  "providerUrl": "https://urbansportsclub.com/de/venues/veronica-kalden-inferno-hot-pilates",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:20758",
+  "name": "Musical Theatre Berlin",
+  "street": "Oudenarder Str. 16-20",
+  "city": "Berlin",
+  "latitude": 52.5532854,
+  "longitude": 13.3603022,
+  "providerUrl": "https://urbansportsclub.com/de/venues/musical-theatre-berlin",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:20918",
+  "name": "YOGA at Lobe — PLANETARIUM",
+  "street": "Prenzlauer Allee 138",
+  "city": "Berlin",
+  "latitude": 52.55077,
+  "longitude": 13.42949,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yoga-at-lobe-planetarium",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:20995",
+  "name": "Bodywork at OMA OM /sako.sense",
+  "street": "Richardstrasse 43",
+  "city": "Berlin",
+  "latitude": 52.4734503,
+  "longitude": 13.445265,
+  "providerUrl": "https://urbansportsclub.com/de/venues/oma-om",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:21309",
+  "name": "Heilpraxis Patricia Wilhelm oder als Hausbesuch",
+  "street": "Weichselplatz 3",
+  "city": "Berlin",
+  "latitude": 52.4875343,
+  "longitude": 13.4386177,
+  "providerUrl": "https://urbansportsclub.com/de/venues/patricia-wilhelm-naturheilpraxis-massage-1",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:21413",
+  "name": "Weserstr Wellness 1-1",
+  "street": "Weserstraße 200",
+  "city": "Berlin",
+  "latitude": 52.4874016,
+  "longitude": 13.4323066,
+  "providerUrl": "https://urbansportsclub.com/de/venues/zenchaosrituals-weserstr-wellness",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:21835",
+  "name": "Osteo Massage",
+  "street": "Thiemannstr. 1, Tor 4",
+  "city": "Berlin",
+  "latitude": 52.4790907,
+  "longitude": 13.4519111,
+  "providerUrl": "https://urbansportsclub.com/de/venues/osteo-massage-2",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:23611",
+  "name": "Your Workout | Berlin",
+  "street": "Köpenicker Landstraße 277",
+  "city": "Berlin",
+  "latitude": 52.467949,
+  "longitude": 13.4942875,
+  "providerUrl": "https://urbansportsclub.com/de/venues/your-workout-berlin",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:23842",
+  "name": "Katharina Dodel – Yoga & Movement @wampediboo",
+  "street": "Schwedenstrasse 16",
+  "city": "Berlin",
+  "latitude": 52.5548978,
+  "longitude": 13.3752424,
+  "providerUrl": "https://urbansportsclub.com/de/venues/wampediboo-schwedenstrae-16",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:23996",
+  "name": "YEAH STUDIO® KRZBERG",
+  "street": "Skalitzer Straße 104",
+  "city": "Berlin",
+  "latitude": 52.4994136,
+  "longitude": 13.4276139,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yeah-studio-krzberg",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:27175",
+  "name": "Bachata Charlottenburg",
+  "street": "Kaiser-Friedrich-Straße 37A",
+  "city": "Berlin",
+  "latitude": 52.5100212,
+  "longitude": 13.3013959,
+  "providerUrl": "https://urbansportsclub.com/de/venues/flowdance-kaiser-friedrich-strae",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:27323",
+  "name": "Stephy Moves @ Dharana Yoga",
+  "street": "Maximilianstraße 17",
+  "city": "Berlin",
+  "latitude": 52.5037325,
+  "longitude": 13.4915664,
+  "providerUrl": "https://urbansportsclub.com/de/venues/stephy-moves-inner-self-studio",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:27555",
+  "name": "LosGefühlt Breathwork mit F. vd Weide @ORA Health",
+  "street": "Rudi-Dutschke-Straße 23",
+  "city": "Berlin",
+  "latitude": 52.5065973,
+  "longitude": 13.3916138,
+  "providerUrl": "https://urbansportsclub.com/de/venues/franziska-van-der-weide-praxis-therapiezentrum",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:27689",
+  "name": "Tanzraum Wedding",
+  "street": "Oudenarder Straße 16",
+  "city": "Berlin",
+  "latitude": 52.5527461,
+  "longitude": 13.3606608,
+  "providerUrl": "https://urbansportsclub.com/de/venues/tanzraum-wedding-2",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:27879",
+  "name": "INNER EYE @Treptowerpark",
+  "street": "Alt Treptow 15-17, 12435 Berlin",
+  "city": "Berlin",
+  "latitude": 52.487075,
+  "longitude": 13.477552,
+  "providerUrl": "https://urbansportsclub.com/de/venues/inner-eye-zbk-studio",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:29095",
+  "name": "Lichtkosmos",
+  "street": "Detmolder Straße 59",
+  "city": "Berlin",
+  "latitude": 52.4785333,
+  "longitude": 13.3246584,
+  "providerUrl": "https://urbansportsclub.com/de/venues/lichtkosmos",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:29553",
+  "name": "Bewegte Meditation @ Raum für Raum",
+  "street": "Krüllsstraße 18",
+  "city": "Berlin",
+  "latitude": 52.4914664,
+  "longitude": 13.4462702,
+  "providerUrl": "https://urbansportsclub.com/de/venues/bewegte-meditation-raum-fr-raum",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:29798",
+  "name": "Resonance Room x The Space",
+  "street": "Hornstraße 15",
+  "city": "Berlin",
+  "latitude": 52.4939581,
+  "longitude": 13.3801911,
+  "providerUrl": "https://urbansportsclub.com/de/venues/resonance-room-x-the-space",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:29799",
+  "name": "Resonance Room x The Space - Massage",
+  "street": "Hornstraße 15",
+  "city": "Berlin",
+  "latitude": 52.4939581,
+  "longitude": 13.3801911,
+  "providerUrl": "https://urbansportsclub.com/de/venues/resonance-room-x-the-space-massage",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:30198",
+  "name": "Berlin Mitte - Outdoor (Subway Salsa)",
+  "street": "Klosterstraße 44",
+  "city": "Berlin",
+  "latitude": 52.51814,
+  "longitude": 13.4115774,
+  "providerUrl": "https://urbansportsclub.com/de/venues/berlin-mitte-outdoor",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:30576",
+  "name": "Latin Fusion | MAAYA Berlin",
+  "street": "Revaler Straße 99",
+  "city": "Berlin",
+  "latitude": 52.5079904,
+  "longitude": 13.4513989,
+  "providerUrl": "https://urbansportsclub.com/de/venues/latin-fusion-dance-dstrkt-berlin",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:30955",
+  "name": "club citeroni·co",
+  "street": "Leuschnerdamm 13",
+  "city": "Berlin",
+  "latitude": 52.5049824,
+  "longitude": 13.4187607,
+  "providerUrl": "https://urbansportsclub.com/de/venues/club-citeronico",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:31128",
+  "name": "Subway Salsa | U Klosterstr.",
+  "street": "Klosterstraße 44",
+  "city": "Berlin",
+  "latitude": 52.5180617,
+  "longitude": 13.4118778,
+  "providerUrl": "https://urbansportsclub.com/de/venues/the-dance-club-hamburg-studio-3",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:31131",
+  "name": "Kike Cali Club | Salsa Caleña 🥁 | Mitte",
+  "street": "Klosterstraße 44",
+  "city": "Berlin",
+  "latitude": 52.518084,
+  "longitude": 13.4116143,
+  "providerUrl": "https://urbansportsclub.com/de/venues/the-dance-club-berlin-studio-3",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:32517",
+  "name": "ALEA STUDIOS POP-UP",
+  "street": "Böttgerstraße 16",
+  "city": "Berlin",
+  "latitude": 52.548784,
+  "longitude": 13.3809409,
+  "providerUrl": "https://urbansportsclub.com/de/venues/ala-studios-pop-up",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:32716",
+  "name": "RaqsDreams Tanzraum",
+  "street": "Oudenarder Straße 16-20",
+  "city": "Berlin",
+  "latitude": 52.5527461,
+  "longitude": 13.3606608,
+  "providerUrl": "https://urbansportsclub.com/de/venues/raqsdreams-tanzraum",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:32920",
+  "name": "Somana | Am Gendarmenmarkt",
+  "street": "Französische Straße 24",
+  "city": "Berlin",
+  "latitude": 52.5146348,
+  "longitude": 13.3905347,
+  "providerUrl": "https://urbansportsclub.com/de/venues/somana-am-gendarmenmarkt",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:33032",
+  "name": "Lilium Beauty & Wellness",
+  "street": "Hauptstraße 83",
+  "city": "Berlin",
+  "latitude": 52.4733047,
+  "longitude": 13.3378637,
+  "providerUrl": "https://urbansportsclub.com/de/venues/lilium-beauty-wellness",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:33072",
+  "name": "Jessica Klimach FLEX&FLOW® at adidas Sports Base",
+  "street": "Schleusenufer 4",
+  "city": "Berlin",
+  "latitude": 52.497905,
+  "longitude": 13.4502181,
+  "providerUrl": "https://urbansportsclub.com/de/venues/jessica-klimach",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:33925",
+  "name": "Outdoor Fitness - Treptower Park/Plänterwald",
+  "street": "52.493585385826215, 13.46436131184996",
+  "city": "Berlin",
+  "latitude": 52.4937789,
+  "longitude": 13.4638513,
+  "providerUrl": "https://urbansportsclub.com/de/venues/outdoor-welten-treptower-park-plnterwald",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:34161",
+  "name": "Kundalini Yoga mit Maya I AERA Rooftop",
+  "street": "Darwinstraße 5",
+  "city": "Berlin",
+  "latitude": 52.5210673,
+  "longitude": 13.3143049,
+  "providerUrl": "https://urbansportsclub.com/de/venues/maya-yoga-i-aera",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35090",
+  "name": "Para Ti Dance - The Breakfast Story",
+  "street": "Sredzkistraße 26",
+  "city": "Berlin",
+  "latitude": 52.5382204,
+  "longitude": 13.4163895,
+  "providerUrl": "https://urbansportsclub.com/de/venues/para-ti-dance-the-breakfast-story",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35136",
+  "name": "uniquEmotions Dance Class with Yannis Mitsos",
+  "street": "Boxhagener Str. 18/2. HH",
+  "city": "Berlin",
+  "latitude": 52.5134811,
+  "longitude": 13.4551728,
+  "providerUrl": "https://urbansportsclub.com/de/venues/uniquemotions-dance-class-with-yannis-mitsos-1",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35268",
+  "name": "Elisa Tzou x Studio SoniC",
+  "street": "Reichenberger Straße 124, Haus C",
+  "city": "Berlin",
+  "latitude": 52.4962379,
+  "longitude": 13.4328197,
+  "providerUrl": "https://urbansportsclub.com/de/venues/elisa-tzouvaras-x-studio-sonic",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35399",
+  "name": "Harissa Fit Club",
+  "street": "Charlottenstraße 18",
+  "city": "Berlin",
+  "latitude": 52.5085013,
+  "longitude": 13.3923909,
+  "providerUrl": "https://urbansportsclub.com/de/venues/harissa-fit-club",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35439",
+  "name": "Pilates in Moabit with Selcan",
+  "street": "Bandelstraße 22",
+  "city": "Berlin",
+  "latitude": 52.5297185,
+  "longitude": 13.3495165,
+  "providerUrl": "https://urbansportsclub.com/de/venues/pilates-in-moabit-with-sel",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:35630",
+  "name": "RUNNINK - Performance Workout",
+  "street": "Storkower Straße 105",
+  "city": "Berlin",
+  "latitude": 52.5365165,
+  "longitude": 13.4510837,
+  "providerUrl": "https://urbansportsclub.com/de/venues/runnink-long-slow-distance-run-lsd",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:36296",
+  "name": "RaqsDreams Prenzlauer Berg",
+  "street": "Esmarchstraße 5",
+  "city": "Berlin",
+  "latitude": 52.5317744,
+  "longitude": 13.4315801,
+  "providerUrl": "https://urbansportsclub.com/de/venues/raqsdreams-prenzlauer-berg",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:36325",
+  "name": "Percussionstudio Beat-Etage | Treptower Park",
+  "street": "Puschkinallee 16A",
+  "city": "Berlin",
+  "latitude": 52.4915545,
+  "longitude": 13.4678117,
+  "providerUrl": "https://urbansportsclub.com/de/venues/percussionstudio-beat-etage-treptower-park",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:36785",
+  "name": "yumaYOGA @Studio Colibri Körperarbeit",
+  "street": "Karl-Marx-Straße 149",
+  "city": "Berlin",
+  "latitude": 52.4765377,
+  "longitude": 13.4400067,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yumayoga-studio-colibri-krperarbeit",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:36799",
+  "name": "artasana - HOTO Galerie",
+  "street": "Potsdamer Straße 75",
+  "city": "Berlin",
+  "latitude": 52.5025663,
+  "longitude": 13.365611,
+  "providerUrl": "https://urbansportsclub.com/de/venues/artasana-hoto-galerie",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:36824",
+  "name": "Breath & Beyond @ Humboldthain",
+  "street": "Gustav-Meyer-Allee 17",
+  "city": "Berlin",
+  "latitude": 52.54329,
+  "longitude": 13.3838535,
+  "providerUrl": "https://urbansportsclub.com/de/venues/breath-beyond-humboldthain",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:37131",
+  "name": "Kalaripayattu - Indian Martial Art",
+  "street": "Elsenstraße 87",
+  "city": "Berlin",
+  "latitude": 52.4871989,
+  "longitude": 13.4518768,
+  "providerUrl": "https://urbansportsclub.com/de/venues/hotel-continental-art-space-in-exile",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:37702",
+  "name": "Kundalini Yoga with Olympia (Taborstraße)",
+  "street": "Taborstraße 17",
+  "city": "Berlin",
+  "latitude": 52.4967703,
+  "longitude": 13.4461739,
+  "providerUrl": "https://urbansportsclub.com/de/venues/kundalini-yoga-with-olympia-taborstrae",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:38161",
+  "name": "Sinnergie",
+  "street": "Schulzestraße 1",
+  "city": "Berlin",
+  "latitude": 52.5654679,
+  "longitude": 13.3940453,
+  "providerUrl": "https://urbansportsclub.com/de/venues/sinnergie",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:38441",
+  "name": "Yoga with Reka - Art.OM",
+  "street": "Wrangelstraße 54",
+  "city": "Berlin",
+  "latitude": 52.4982833,
+  "longitude": 13.4424341,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yoga-with-reka-yoga-now",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:38442",
+  "name": "Yoga with Reka - SoniC",
+  "street": "Reichenberger Straße 124",
+  "city": "Berlin",
+  "latitude": 52.4962563,
+  "longitude": 13.4326604,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yoga-with-reka-soma",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:38741",
+  "name": "Spielraum English",
+  "street": "Marchlewskistraße 33",
+  "city": "Berlin",
+  "latitude": 52.5142989,
+  "longitude": 13.4445459,
+  "providerUrl": "https://urbansportsclub.com/de/venues/spielraum-english",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:38744",
+  "name": "Conscious Breathwork mit Tanya @ ZBK",
+  "street": "Weichselstraße 34",
+  "city": "Berlin",
+  "latitude": 52.4889259,
+  "longitude": 13.4387527,
+  "providerUrl": "https://urbansportsclub.com/de/venues/zentrum-fr-bewegung-und-kommunikation-1",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:41153",
+  "name": "NOWHERE Space",
+  "street": "Leuschnerdamm 19",
+  "city": "Berlin",
+  "latitude": 52.5046023,
+  "longitude": 13.418156,
+  "providerUrl": "https://urbansportsclub.com/de/venues/nowhere-space",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:41462",
+  "name": "Sk8ingfairy @Parkour Park - Tempelhofer Feld",
+  "street": "Oderstraße 22",
+  "city": "Berlin",
+  "latitude": 52.4719362,
+  "longitude": 13.4149049,
+  "providerUrl": "https://urbansportsclub.com/de/venues/sk8ingfairy-parkour-park-tempelhofer-feld",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:41463",
+  "name": "Sk8ingfairy @Kiezspinne Skatepark",
+  "street": "Schulze-Boysen-Straße 38",
+  "city": "Berlin",
+  "latitude": 52.5082508,
+  "longitude": 13.4790505,
+  "providerUrl": "https://urbansportsclub.com/de/venues/sk8ingfairy-kiezspinne-skatepark",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:42113",
+  "name": "Camilo & Tabea Classes",
+  "street": "Klosterstraße 45",
+  "city": "Berlin",
+  "latitude": 52.5160151,
+  "longitude": 13.4123906,
+  "providerUrl": "https://urbansportsclub.com/de/venues/kike-cali-club-mitte-2",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:42115",
+  "name": "Kike Cali Club - Kohlenquelle",
+  "street": "Milastraße 4",
+  "city": "Berlin",
+  "latitude": 52.545551,
+  "longitude": 13.4108031,
+  "providerUrl": "https://urbansportsclub.com/de/venues/kike-cali-club-kohlenquelle",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:42117",
+  "name": "Kike Cali Club - Weißensee",
+  "street": "Langhansstraße 127",
+  "city": "Berlin",
+  "latitude": 52.5504154,
+  "longitude": 13.4436039,
+  "providerUrl": "https://urbansportsclub.com/de/venues/kike-cali-club-weiensee",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:5728",
+  "name": "Yogaschatz - Kinderwelt am Feld",
+  "street": "Kinderwelt am Feld Oderstraße 174",
+  "city": "Berlin",
+  "latitude": 52.4701682,
+  "longitude": 13.41772,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yogaschatz-kinderwelt-am-feld",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:5785",
+  "name": "Yogaschatz - Greafekiezyoga",
+  "street": "Grimmstraße 19",
+  "city": "Berlin",
+  "latitude": 52.492722,
+  "longitude": 13.4143105,
+  "providerUrl": "https://urbansportsclub.com/de/venues/yogaschatz-greafekiezyoga",
+  "removedAt": "2026-12-22"
+ },
+ {
+  "key": "urbanSportsClub:official:5900",
+  "name": "InOutFit-Berlin - Lichtenrade",
+  "street": "Rangsdorfer Str. / Wolziger Zeile",
+  "city": "Berlin",
+  "latitude": 52.3821988,
+  "longitude": 13.3900465,
+  "providerUrl": "https://urbansportsclub.com/de/venues/zappelfit-lichtenrade",
+  "removedAt": "2026-12-22"
+ }
+]

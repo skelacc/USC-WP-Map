@@ -28,6 +28,7 @@ from .http import FetchError, PoliteClient
 from .io import emit, now_iso, read_json, write_json_atomic
 from .merge import merge
 from .records import SourceRecord, validate_record
+from .removed import rejoin_aliases, update_removed
 from .sources import manual, usc, usc_cities, usc_details, wellpass_egym, wellpass_fff
 from .supplement import link_fair_for_fitness
 
@@ -36,6 +37,7 @@ USC_DETAILS = paths.RAW / "usc_details.json"
 USC_CITIES = paths.RAW / "usc_cities.json"  # USC-Städte mit Mittelpunkt und Bundesland, Zwischenspeicher
 WELLPASS_FFF = paths.RAW / "wellpass_fff.json"  # frühere Fair-for-Fitness-Daten: Adressen + alte Schlüssel
 OSM_ADDRESSES = paths.RAW / "osm_addresses.json"  # fehlende Adressangaben per Rückwärtssuche (OSM), Zwischenspeicher
+REMOVED = "removed.json"  # nicht mehr gelistete Einträge (in data/raw, beim Import zuerst im Staging)
 WELLPASS_EXPORTS = paths.DATA / "WP-network"  # Browser-Exporte des Gym-Finders (HAR/JSON, nicht versioniert)
 
 SOURCES: dict[str, dict[str, Any]] = {
@@ -206,12 +208,15 @@ def apply_usc_details(r: SourceRecord, det: dict) -> None:
         r.plans = [p for p in usc.PLAN_TYPES.values() if any(l.get("plan") == p and l.get("included") for l in det["limits"])]
 
 
-def _published_dataset(records_by_source: dict[str, tuple[list[SourceRecord], dict]]) -> dict:
+def _published_dataset(records_by_source: dict[str, tuple[list[SourceRecord], dict]], removed: list[dict] | None = None) -> dict:
     all_records: list[SourceRecord] = []
     for recs, _ in records_by_source.values():
         all_records.extend(recs)
     official_wp = [r for r in all_records if r.provider == "wellpass" and r.source == "official"]
     aliases = link_fair_for_fitness(official_wp, _fff_supplement()) if official_wp else {}
+    if removed is None:
+        removed = read_json(paths.RAW / REMOVED, [])
+    aliases |= rejoin_aliases(removed, all_records)
     _attach_usc_details(all_records)
     decisions = read_json(paths.DECISIONS, [])
     osm = addresses.load_cache(OSM_ADDRESSES)
@@ -284,7 +289,15 @@ def cmd_fetch(source_names: list[str], geocode: bool = False, wellpass_official:
         return 130
 
     emit("progress", "Führe Anbieterlisten zusammen und erkenne Dubletten …")
-    dataset = _published_dataset(records_by_source)
+    removed = read_json(paths.RAW / REMOVED, [])
+    for name, (records, _) in records_by_source.items():
+        if report["sources"].get(name, {}).get("status") == "ok" and name != "manual":
+            old, _ = _load_raw(paths.RAW / f"{name}.json")
+            # Wechselt die Quelle (Fair for Fitness → offiziell), sind die alten Einträge nicht entfernt
+            kinds = {r.source for r in records}
+            removed = update_removed(removed, [r for r in old if r.source in kinds], records, now_iso()[:10])
+    write_json_atomic(STAGING_RAW / REMOVED, removed)
+    dataset = _published_dataset(records_by_source, removed)
     published = publish.read_published()
     d = diff(published, dataset)
     report.update({
