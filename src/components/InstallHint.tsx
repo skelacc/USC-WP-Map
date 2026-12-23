@@ -67,8 +67,15 @@ export function InstallButton() {
   if (!show) return null
   return (
     <>
-      <Button variant="outline" size="sm" onClick={() => (available ? void install() : setOpen(true))}>
-        <Download /> Zum Startbildschirm
+      {/* hub-530: am Handy nur das Symbol, sonst passt der Kopf mit „Teilen“ nicht in eine Zeile */}
+      <Button
+        variant="ghost"
+        className="h-11 min-w-11"
+        aria-label="Zum Startbildschirm"
+        title="Zum Startbildschirm"
+        onClick={() => (available ? void install() : setOpen(true))}
+      >
+        <Download /> <span className="hidden sm:inline">Zum Startbildschirm</span>
       </Button>
       <InstallDialog open={open} onClose={() => setOpen(false)} />
     </>

@@ -3,6 +3,7 @@ import { usePersistentState } from '@/hooks/usePersistentState'
 import { loadSetting, saveSetting } from '@/lib/storage'
 import { Settings } from 'lucide-react'
 import { InstallButton } from '@/components/InstallHint'
+import { ShareButton } from '@/components/ShareButton'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -82,10 +83,13 @@ export function DataDialog(props: Props) {
         </Button>
       </DialogTrigger>
       <DialogContent className="flex max-h-[90dvh] flex-col gap-3 sm:max-w-xl" onOpenAutoFocus={(e) => e.preventDefault()}>
-        <DialogHeader className="flex-row items-center justify-between gap-2 pr-8">
+        <DialogHeader className="-mt-4 flex-row items-center justify-between gap-2 pr-8">
           <DialogTitle>Einstellungen & Info</DialogTitle>
           {/* Fest im Kopf, damit der Eintrag in jedem Tab zu finden ist; ohne Browser-Dialog mit Anleitung (hub-925) */}
-          <InstallButton />
+          <div className="flex shrink-0 gap-1">
+            <InstallButton />
+            <ShareButton />
+          </div>
           <DialogDescription className="sr-only">Hinweise, Synchronisation, Zuordnungen und Datenbestand.</DialogDescription>
         </DialogHeader>
         <Tabs value={tab} onValueChange={setTab} className="min-h-0 flex-1">
