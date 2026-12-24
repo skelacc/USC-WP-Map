@@ -7,6 +7,7 @@ import { InstallNudge } from '@/components/InstallHint'
 import { MergeDialog } from '@/components/detail/MergeDialog'
 import { StudioDetail } from '@/components/detail/StudioDetail'
 import { ActivityFilter, PlusToggle } from '@/components/filters/ActivityFilter'
+import { FilterBar } from '@/components/filters/FilterBar'
 import { PlanSelect } from '@/components/filters/PlanSelect'
 import { ProviderFilter } from '@/components/filters/ProviderFilter'
 import { SearchBox } from '@/components/filters/SearchBox'
@@ -399,16 +400,17 @@ export default function App() {
 
   return (
     <div className="flex h-dvh flex-col bg-background text-foreground">
-      <header className="z-10 flex flex-col gap-2 border-b px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 md:flex-row md:items-center md:px-3">
-        <div className="flex items-center gap-2 md:contents">
-          <h1 className="flex shrink-0 items-center gap-1.5 text-sm font-semibold md:w-77">
+      {/* Erst ab xl alles in einer Zeile: darunter blieben den Filtern neben Titel und Suche nur 150 bis 350 px (#17) */}
+      <header className="z-10 flex flex-col gap-2 border-b px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 xl:flex-row xl:items-center xl:px-3">
+        <div className="flex items-center gap-2 xl:contents">
+          <h1 className="flex shrink-0 items-center gap-1.5 text-sm font-semibold xl:w-77">
             <Dumbbell className="size-4" aria-hidden />
             <span className="hidden sm:inline">Studio Map Berlin</span>
           </h1>
-          <div className="min-w-0 flex-1 md:max-w-sm md:min-w-52">
+          <div className="min-w-0 flex-1 xl:max-w-sm xl:min-w-52">
             <SearchBox value={query} onChange={onQueryChange} onSubmit={() => setFit({ nonce: Date.now() })} />
           </div>
-          <div className="md:order-last md:ml-auto">
+          <div className="xl:order-last xl:ml-auto">
             <DataDialog
               dataset={dataset}
               api={api}
@@ -443,14 +445,16 @@ export default function App() {
             />
           </div>
         </div>
-        <div className="-mx-2 flex gap-1.5 overflow-x-auto px-2 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
-          <PlanSelect value={plan} onChange={setPlan} />
-          <ActivityFilter value={activities} onChange={setActivities} counts={actCounts} planLabel={planLabel(plan)} />
-          <PlusToggle value={showPlus} onChange={setShowPlus} />
-          <RatingFilterSelect value={ratingFilter} onChange={setRatingFilter} />
-          <span className="mx-0.5 w-px shrink-0 self-stretch bg-border" aria-hidden />
-          <ProviderFilter value={filter} counts={counts} onChange={setFilter} />
-        </div>
+        <FilterBar providers={(compact) => <ProviderFilter value={filter} counts={counts} onChange={setFilter} compact={compact} />}>
+          {(compact) => (
+            <>
+              <PlanSelect value={plan} onChange={setPlan} />
+              <ActivityFilter value={activities} onChange={setActivities} counts={actCounts} planLabel={planLabel(plan)} />
+              <PlusToggle value={showPlus} onChange={setShowPlus} />
+              <RatingFilterSelect value={ratingFilter} onChange={setRatingFilter} compact={compact} />
+            </>
+          )}
+        </FilterBar>
       </header>
 
       <main className="relative flex min-h-0 flex-1">

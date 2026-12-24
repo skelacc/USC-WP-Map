@@ -3,8 +3,8 @@ import type { Category, Studio } from '@/types/studio'
 export const CATEGORIES: Category[] = ['both', 'usc', 'wellpass']
 
 export const CATEGORY_META: Record<Category, { label: string; short: string; color: string }> = {
-  usc: { label: 'Nur Urban Sports Club', short: 'Nur USC', color: '#2563eb' },
-  wellpass: { label: 'Nur Wellpass', short: 'Nur Wellpass', color: '#ea580c' },
+  usc: { label: 'Nur Urban Sports Club', short: 'USC', color: '#2563eb' },
+  wellpass: { label: 'Nur Wellpass', short: 'Wellpass', color: '#ea580c' },
   both: { label: 'Beide Anbieter', short: 'Beide', color: '#059669' },
 }
 
