@@ -3,9 +3,11 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { initInstallPrompt } from './lib/install'
+import { initTheme } from './lib/theme'
 
 // früh lauschen: Chrome meldet das Installieren-Angebot oft vor dem ersten Rendern
 initInstallPrompt(window)
+initTheme()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

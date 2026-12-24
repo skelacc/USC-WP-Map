@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react'
-import { AlertTriangle, ArrowLeft, ExternalLink, Globe, Link2, MapPin, Pencil, Phone, Plus, Star, Unlink } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Globe, Link2, MapPin, Pencil, Phone, Plus, Star, Unlink } from 'lucide-react'
+import { Notice } from '@/components/Notice'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { CATEGORY_META, SOURCE_LABEL, categoryOf } from '@/lib/categories'
 import { distanceM, formatDistance, type LatLng } from '@/lib/geo'
 import { memberKey, membersOf } from '@/lib/merges'
 import { USC_PLANS, formatLimit, minActivityPlan, minUscPlan, planLabel, planSize, type UscPlan, type ViewStudio } from '@/lib/plans'
+import { HIGHLIGHT_ROW, TEXT_TONE, WARN_CARD } from '@/lib/tones'
 import { cn } from '@/lib/utils'
 import type { Activity, Address, MatchCandidate, Member, ProviderDetail, ProviderKey, Studio } from '@/types/studio'
 import { ProviderBadges } from '../ProviderBadges'
@@ -168,14 +170,14 @@ function CombinedActivities({ s, plan, highlight }: { s: Studio; plan: UscPlan; 
       <h4 className="mb-1 text-xs font-semibold text-muted-foreground uppercase">Aktivitäten (alle Anbieter)</h4>
       <ul className="divide-y rounded-lg border bg-background text-xs">
         {list.map(([name, r]) => (
-          <li key={name} className={cn('flex items-center gap-2 px-2 py-1.5', highlight.includes(name) && 'bg-amber-50 font-medium')}>
+          <li key={name} className={cn('flex items-center gap-2 px-2 py-1.5', highlight.includes(name) && HIGHLIGHT_ROW)}>
             <span className="flex-1">{name}</span>
             {r.usc !== undefined && (
-              <span className={cn('rounded px-1', r.usc === 0 ? 'text-muted-foreground line-through' : 'bg-blue-50 text-blue-800')}>
+              <span className={cn('rounded px-1', r.usc === 0 ? 'text-muted-foreground line-through' : 'bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200')}>
                 USC{size && r.usc !== null && r.usc !== undefined ? ` ${size}: ${r.usc === 0 ? 'nein' : r.usc < 0 ? '∞' : `${r.usc}×`}` : ''}
               </span>
             )}
-            {r.wp && <span className="rounded bg-orange-50 px-1 text-orange-800">WP</span>}
+            {r.wp && <span className="rounded bg-orange-50 px-1 text-orange-800 dark:bg-orange-950 dark:text-orange-200">WP</span>}
           </li>
         ))}
       </ul>
@@ -234,14 +236,10 @@ function Overview(props: Props) {
         </div>
       </div>
       {!s.coordinates && (
-        <p className="flex gap-2 rounded-md bg-amber-50 p-2 text-xs text-amber-900">
-          <AlertTriangle className="size-4 shrink-0" /> Keine Koordinaten – das Studio erscheint nur in der Liste.
-        </p>
+        <Notice>Keine Koordinaten – das Studio erscheint nur in der Liste.</Notice>
       )}
       {s.coordinates?.precision === 'geocoded' && (
-        <p className="flex gap-2 rounded-md bg-amber-50 p-2 text-xs text-amber-900">
-          <AlertTriangle className="size-4 shrink-0" /> Position ungefähr (per Adresssuche ermittelt).
-        </p>
+        <Notice>Position ungefähr (per Adresssuche ermittelt).</Notice>
       )}
       <Contact website={s.website} phone={s.phone} />
       </div>
@@ -294,7 +292,7 @@ function Overview(props: Props) {
             const otherIsWp = c.urbanSportsClub.studioId === s.id
             const other = otherIsWp ? c.wellpass : c.urbanSportsClub
             return (
-              <div key={c.id} className="rounded-md border border-amber-300 bg-amber-50/60 p-2 text-xs">
+              <div key={c.id} className={cn('rounded-md border p-2 text-xs', WARN_CARD)}>
                 <p className="font-medium">
                   Ähnlich wie „{other.name}“ ({otherIsWp ? 'Wellpass' : 'USC'}) – dasselbe Studio?
                 </p>
@@ -368,7 +366,7 @@ function ProviderSection({
   return (
     <div className="m-3 space-y-3 rounded-lg border bg-background p-3 text-sm">
       <div className="flex items-center gap-2">
-        <span className="font-semibold" style={{ color: CATEGORY_META[provider === 'urbanSportsClub' ? 'usc' : 'wellpass'].color }}>
+        <span className={cn('font-semibold', TEXT_TONE[provider === 'urbanSportsClub' ? 'usc' : 'wellpass'])}>
           {PROVIDER_NAME[provider]}
         </span>
         {d.plus && <span className="rounded border px-1.5 py-0.5 text-[11px] font-semibold">Plus</span>}
@@ -448,10 +446,10 @@ function ProviderSection({
               const value = a.limits && size ? a.limits[size] : null
               const min = minActivityPlan(a)
               return (
-                <li key={a.name} className={cn('flex items-center gap-2 px-2 py-1.5', highlight.includes(a.name) && 'bg-amber-50 font-medium')}>
+                <li key={a.name} className={cn('flex items-center gap-2 px-2 py-1.5', highlight.includes(a.name) && HIGHLIGHT_ROW)}>
                   <span className="flex-1">{a.name}</span>
                   {provider === 'urbanSportsClub' && a.limits && (
-                    <span className={cn('text-right', value === 0 ? 'text-muted-foreground' : 'text-emerald-700')}>
+                    <span className={cn('text-right', value === 0 ? 'text-muted-foreground' : TEXT_TONE.ok)}>
                       {size ? (value === 0 ? (min ? `erst ab ${min.size}` : 'nicht buchbar') : `${size}: ${formatLimit(value)}`) : min ? `ab ${min.size}` : 'nicht buchbar'}
                     </span>
                   )}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CheckCircle2, XCircle } from 'lucide-react'
 import { uploadImportFile } from '@/lib/importApi'
+import { NOTICE_TONE } from '@/lib/tones'
 
 const TEMPLATE = `provider,name,street,postalCode,city,district,latitude,longitude,website,sourceId,categories,sourceNote
 wellpass,Beispielstudio,Musterstraße 1,10115,Berlin,Mitte,52.5321,13.3889,https://example.org,beispiel-1,Fitness|Yoga,"Wellpass Gym-Finder, 03.11.2026"
@@ -64,7 +65,7 @@ export function FileImport({ apiAvailable }: { apiAvailable: boolean }) {
         </p>
       )}
       {result && (
-        <div className={`rounded-md p-2 text-xs ${result.ok ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900'}`}>
+        <div className={`rounded-md p-2 text-xs ${NOTICE_TONE[result.ok ? 'ok' : 'error']}`}>
           <p className="flex gap-2">
             {result.ok ? <CheckCircle2 className="size-4 shrink-0" /> : <XCircle className="size-4 shrink-0" />}
             {result.message}

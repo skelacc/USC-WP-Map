@@ -7,6 +7,7 @@ import { ShareButton } from '@/components/ShareButton'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { TEXT_TONE } from '@/lib/tones'
 import { getStatus, type ApiStatus } from '@/lib/importApi'
 import type { Decision } from '@/lib/merges'
 import type { LoadMode } from '@/lib/filter'
@@ -200,7 +201,7 @@ function LoadModeSetting({ value, onChange, tiles }: { value: LoadMode; onChange
       {opt('all', 'Alles beim Start', `Alle ${total.toLocaleString('de-DE')} Studios sofort (ca. 0,6 MB zusätzlich). Praktisch für die Suche in ganz Deutschland.`)}
       <p className="text-xs text-muted-foreground">
         Geladen: {tiles.loadedCells} von {cells} Kacheln ({tiles.loadedStudios.toLocaleString('de-DE')} Studios).
-        {tiles.error && <span className="text-red-700"> {tiles.error}</span>} Der Bereich „Alle“ in der Liste lädt ebenfalls alles.
+        {tiles.error && <span className={TEXT_TONE.error}> {tiles.error}</span>} Der Bereich „Alle“ in der Liste lädt ebenfalls alles.
       </p>
     </fieldset>
   )

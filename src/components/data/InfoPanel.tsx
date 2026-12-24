@@ -1,6 +1,8 @@
 import { AlertTriangle, Info } from 'lucide-react'
+import { WARN_CARD } from '@/lib/tones'
 import type { TileState } from '@/hooks/useDataset'
 import type { Dataset } from '@/types/studio'
+import { ThemeSetting } from './ThemeSetting'
 
 function fmt(iso?: string) {
   if (!iso) return 'unbekannt'
@@ -10,7 +12,7 @@ function fmt(iso?: string) {
 
 function Note({ warn, title, children }: { warn?: boolean; title: string; children: React.ReactNode }) {
   return (
-    <li className={`flex gap-2 rounded-md border p-2.5 ${warn ? 'border-amber-300 bg-amber-50/60' : ''}`}>
+    <li className={`flex gap-2 rounded-md border p-2.5 ${warn ? WARN_CARD : ''}`}>
       {warn ? <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" /> : <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />}
       <div>
         <p className="font-medium">{title}</p>
@@ -31,6 +33,7 @@ export function InfoPanel({ dataset, tiles }: { dataset: Dataset | null; tiles?:
 
   return (
     <div className="space-y-3 text-sm">
+      <ThemeSetting />
       <p className="text-xs text-muted-foreground">
         Privates Projekt, alle Angaben ohne Gewähr. Vor einem Besuch bitte in der App des Anbieters prüfen.
       </p>

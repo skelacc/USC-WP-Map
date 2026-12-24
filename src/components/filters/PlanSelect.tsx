@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react'
 import { USC_PLANS, type UscPlan } from '@/lib/plans'
-import { CATEGORY_META } from '@/lib/categories'
+import { CHIP_ON, TEXT_TONE } from '@/lib/tones'
+import { cn } from '@/lib/utils'
 
 interface Props {
   value: UscPlan
@@ -11,10 +12,10 @@ interface Props {
 export function PlanSelect({ value, onChange }: Props) {
   return (
     <label
-      className="relative inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-foreground/20 bg-background pr-7 pl-2.5 text-xs font-medium shadow-xs"
+      className={cn('relative inline-flex h-8 shrink-0 items-center gap-1 rounded-full border pr-7 pl-2.5 text-xs font-medium', CHIP_ON)}
       title="Deine Urban-Sports-Club-Mitgliedschaft: Studios, die erst in höheren Stufen enthalten sind, zählen nicht als USC-Studio."
     >
-      <span className="font-semibold" style={{ color: CATEGORY_META.usc.color }}>
+      <span className={cn('font-semibold', TEXT_TONE.usc)}>
         USC
       </span>
       <select

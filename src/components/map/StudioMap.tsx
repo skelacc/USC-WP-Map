@@ -195,6 +195,27 @@ function FlyTo({ flyTo }: Pick<Props, 'flyTo'>) {
   return null
 }
 
+/**
+ * Leaflet merkt nur, wenn sich das Fenster ändert. Hier zählt das Kartenfeld selbst, z. B. wenn die Filterzeile
+ * aufklappt (#17). Die Mitte bleibt; höchstens einmal je Bild, der neue Ausschnitt wird erst am Ende gemeldet.
+ */
+function FollowSize() {
+  const map = useMap()
+  useEffect(() => {
+    let frame = 0
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => map.invalidateSize({ animate: false, debounceMoveend: true }))
+    })
+    observer.observe(map.getContainer())
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
+  }, [map])
+  return null
+}
+
 function MapEvents({ onMapClick, onViewChange }: Pick<Props, 'onMapClick' | 'onViewChange'>) {
   const report = (m: L.Map) => {
     const c = m.getCenter()
@@ -232,6 +253,7 @@ export function StudioMap(props: Props) {
       <ClusterLayer studios={studios} fitStudios={fitStudios} onMarkerClick={onMarkerClick} focus={focus} fit={fit} bottomInset={bottomInset} />
       <KeepVisible active={active} bottomInset={bottomInset} />
       <FlyTo flyTo={flyTo} />
+      <FollowSize />
       <MapEvents onMapClick={onMapClick} onViewChange={onViewChange} />
       {active?.coordinates && (
         <Marker position={[active.coordinates.latitude, active.coordinates.longitude]} icon={selectedIcon} interactive={false} zIndexOffset={1000} />

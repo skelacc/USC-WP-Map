@@ -67,6 +67,44 @@
   font-weight: 600;
 }
 
+/* Dunkel (#18): nur die Kartenbilder werden im Browser umgefärbt, Pins und Gruppen behalten ihre Farben */
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+}
+.dark .leaflet-container {
+  background: #1c1f22;
+}
+.dark .leaflet-container .leaflet-control-attribution {
+  background: rgb(10 10 10 / 0.8);
+  color: #d4d4d4;
+}
+.dark .leaflet-container .leaflet-control-attribution a {
+  color: #7dd3fc;
+}
+.dark .leaflet-touch .leaflet-bar {
+  border-color: rgb(255 255 255 / 0.35);
+}
+.dark .leaflet-bar a {
+  background-color: var(--background);
+  border-color: rgb(255 255 255 / 0.2);
+  color: var(--foreground);
+}
+.dark .leaflet-bar a:hover,
+.dark .leaflet-bar a:focus-visible {
+  background-color: var(--muted);
+}
+.dark .leaflet-bar a.leaflet-disabled {
+  color: var(--muted-foreground);
+}
+.dark .leaflet-tooltip {
+  background-color: var(--popover);
+  border-color: var(--popover);
+  color: var(--popover-foreground);
+}
+.dark .leaflet-tooltip-top::before {
+  border-top-color: var(--popover);
+}
+
 /* Abstand der Leaflet-Bedienelemente auf kleinen Bildschirmen */
 @media (max-width: 767px) {
   .leaflet-top.leaflet-right {
