@@ -5,6 +5,7 @@ import { ConfirmButton } from '@/components/ui/confirm-button'
 import { Input } from '@/components/ui/input'
 import type { Decision } from '@/lib/merges'
 import { issueBody, mergeDecisionLists, parseIssueBody, saveSyncConfig, type SyncConfig, type SyncPayload } from '@/lib/sync'
+import { TEXT_TONE } from '@/lib/tones'
 import { mergeUserData, type UserData } from '@/lib/userdata'
 
 interface Props {
@@ -134,7 +135,7 @@ export function SyncPanel({ profile, onProfileChange, config, onConfigChange, de
           )}
         </div>
         {status.message && (
-          <p className={`flex items-start gap-1.5 text-xs ${status.state === 'error' ? 'text-red-700' : status.state === 'idle' ? 'text-muted-foreground' : 'text-emerald-700'}`}>
+          <p className={`flex items-start gap-1.5 text-xs ${status.state === 'error' ? TEXT_TONE.error : status.state === 'idle' ? 'text-muted-foreground' : TEXT_TONE.ok}`}>
             {status.state === 'error' ? <XCircle className="mt-px size-3.5 shrink-0" /> : <CheckCircle2 className="mt-px size-3.5 shrink-0" />}
             <span>
               {status.message}

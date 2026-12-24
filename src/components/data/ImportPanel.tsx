@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertTriangle, CheckCircle2, Loader2, Trash2, XCircle } from 'lucide-react'
+import { Loader2, Trash2 } from 'lucide-react'
+import { Notice } from '@/components/Notice'
 import { Button } from '@/components/ui/button'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { applyImport, discardImport, runImport, type ImportEvent, type ImportReport } from '@/lib/importApi'
+import { TEXT_TONE } from '@/lib/tones'
 import { cn } from '@/lib/utils'
 
 const SOURCE_OPTIONS = [
@@ -152,15 +154,15 @@ npm run data:discard  # oder verwerfen`}</pre>
         )}
       </div>
 
-      {notice && <p className="flex items-center gap-2 rounded-md bg-emerald-50 p-2 text-emerald-900"><CheckCircle2 className="size-4" />{notice}</p>}
-      {error && <p className="flex items-start gap-2 rounded-md bg-red-50 p-2 text-red-900"><XCircle className="mt-0.5 size-4 shrink-0" />{error}</p>}
+      {notice && <Notice tone="ok" className="text-sm">{notice}</Notice>}
+      {error && <Notice tone="error" className="text-sm">{error}</Notice>}
 
       {log.length > 0 && (
         <ol ref={logRef} className="max-h-40 overflow-y-auto rounded-md border bg-muted/40 p-2 font-mono text-[11px] leading-relaxed" aria-live="polite">
           {log.map((e, i) => (
-            <li key={i} className={cn(e.type === 'error' && 'text-red-700', e.type === 'done' && 'text-emerald-700')}>
+            <li key={i} className={cn(e.type === 'error' && TEXT_TONE.error, e.type === 'done' && TEXT_TONE.ok)}>
               {e.message}
-              {e.detail && <pre className="whitespace-pre-wrap text-red-700">{e.detail}</pre>}
+              {e.detail && <pre className={cn('whitespace-pre-wrap', TEXT_TONE.error)}>{e.detail}</pre>}
             </li>
           ))}
         </ol>
@@ -194,13 +196,11 @@ function ReportView({ report }: { report: ImportReport }) {
     <div className="space-y-2 rounded-md border p-3">
       <h3 className="font-semibold">Ergebnis – noch nicht übernommen</h3>
       {report.warnings?.map((w) => (
-        <p key={w} className="flex gap-2 rounded bg-amber-50 p-2 text-xs text-amber-900">
-          <AlertTriangle className="size-4 shrink-0" /> {w}
-        </p>
+        <Notice key={w}>{w}</Notice>
       ))}
       <ul className="space-y-0.5 text-xs">
         {Object.entries(report.sources).map(([k, s]) => (
-          <li key={k} className={s.status === 'failed' ? 'text-red-700' : ''}>
+          <li key={k} className={s.status === 'failed' ? TEXT_TONE.error : ''}>
             <b>{k}</b>:{' '}
             {s.status === 'failed'
               ? `fehlgeschlagen – ${s.error}. Bisheriger Stand (${s.keptPrevious} Datensätze) wird beibehalten.`

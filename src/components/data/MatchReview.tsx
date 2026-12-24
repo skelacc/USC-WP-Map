@@ -1,6 +1,8 @@
 import { Link2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { Decision } from '@/lib/merges'
+import { TEXT_TONE } from '@/lib/tones'
+import { cn } from '@/lib/utils'
 import type { MatchCandidate } from '@/types/studio'
 
 interface Props {
@@ -32,12 +34,12 @@ export function MatchReview({ candidates, decisions, onMerge, onReject, onShow }
               <li key={c.id} className="rounded-md border p-2">
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <button type="button" className="text-left hover:underline" onClick={() => c.urbanSportsClub.studioId && onShow(c.urbanSportsClub.studioId)}>
-                    <span className="block font-semibold text-blue-700">USC</span>
+                    <span className={cn('block font-semibold', TEXT_TONE.usc)}>USC</span>
                     {c.urbanSportsClub.name}
                     <span className="block text-muted-foreground">{c.urbanSportsClub.street ?? '–'}</span>
                   </button>
                   <button type="button" className="text-left hover:underline" onClick={() => c.wellpass.studioId && onShow(c.wellpass.studioId)}>
-                    <span className="block font-semibold text-orange-700">Wellpass</span>
+                    <span className={cn('block font-semibold', TEXT_TONE.wellpass)}>Wellpass</span>
                     {c.wellpass.name}
                     <span className="block text-muted-foreground">{[c.wellpass.street && c.wellpass.approximate ? `ca. ${c.wellpass.street}` : c.wellpass.street, c.wellpass.postalCode].filter(Boolean).join(', ') || '–'}</span>
                   </button>

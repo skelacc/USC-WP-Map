@@ -1,4 +1,5 @@
 import { ChevronDown, Heart } from 'lucide-react'
+import { CHIP_ON } from '@/lib/tones'
 import { cn } from '@/lib/utils'
 
 export type RatingFilter = 'hideDisliked' | 'favorites' | 'all'
@@ -16,7 +17,7 @@ export function RatingFilterSelect({ value, onChange, compact }: { value: Rating
       className={cn(
         'relative inline-flex h-8 shrink-0 items-center gap-1 rounded-full border pr-7 pl-2.5 text-xs font-medium shadow-xs',
         compact && 'max-sm:w-8 max-sm:justify-center max-sm:px-0',
-        value === 'favorites' ? 'border-rose-300 bg-rose-50 text-rose-800' : 'border-foreground/20 bg-background',
+        value === 'favorites' ? 'border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950 dark:text-rose-200' : CHIP_ON,
       )}
       title={`Nach eigener Bewertung filtern: ${LABEL[value].long}`}
     >

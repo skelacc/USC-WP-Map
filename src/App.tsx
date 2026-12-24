@@ -529,7 +529,7 @@ export default function App() {
               {!showPreview && (
                 <Button
                   variant="outline"
-                  className="pointer-events-auto size-11 rounded-full bg-background p-0 shadow-lg"
+                  className="pointer-events-auto size-11 rounded-full bg-background p-0 shadow-lg dark:bg-background"
                   onClick={() => locate(true)}
                   disabled={locating}
                   aria-label="Zu meinem Standort"

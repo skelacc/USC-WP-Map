@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { AlertTriangle, ArrowUp, Check, Heart, Pencil, ThumbsDown, Trash2, X } from 'lucide-react'
+import { ArrowUp, Check, Heart, Pencil, ThumbsDown, Trash2, X } from 'lucide-react'
+import { Notice } from '@/components/Notice'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -15,7 +16,7 @@ export function RatingButtons({ value, onChange, compact }: { value: Rating | nu
         variant="outline"
         aria-pressed={value === 'like'}
         onClick={() => onChange(value === 'like' ? null : 'like')}
-        className={cn(value === 'like' && 'border-rose-300 bg-rose-50 text-rose-700')}
+        className={cn(value === 'like' && 'border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-500 dark:bg-rose-950 dark:text-rose-200')}
         title="Favorit"
       >
         <Heart className={cn(value === 'like' && 'fill-rose-500 text-rose-500')} />
@@ -26,7 +27,7 @@ export function RatingButtons({ value, onChange, compact }: { value: Rating | nu
         variant="outline"
         aria-pressed={value === 'dislike'}
         onClick={() => onChange(value === 'dislike' ? null : 'dislike')}
-        className={cn(value === 'dislike' && 'border-slate-400 bg-slate-100 text-slate-800')}
+        className={cn(value === 'dislike' && 'border-slate-400 bg-slate-100 text-slate-800 dark:border-slate-400 dark:bg-slate-800 dark:text-slate-100')}
         title="Nicht interessant – wird ausgeblendet"
       >
         <ThumbsDown className={cn(value === 'dislike' && 'fill-slate-500')} />
@@ -39,12 +40,11 @@ export function RatingButtons({ value, onChange, compact }: { value: Rating | nu
 export function UserHint({ hint }: { hint?: string }) {
   if (!hint) return null
   return (
-    <p className="flex gap-2 rounded-md border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900">
-      <AlertTriangle className="size-4 shrink-0" />
+    <Notice className="border">
       <span className="whitespace-pre-line">
         <b>Eigener Hinweis:</b> {hint}
       </span>
-    </p>
+    </Notice>
   )
 }
 
@@ -136,7 +136,7 @@ export function NotesSection({ notes, profile, onAdd, onDelete }: NotesProps) {
                     aria-pressed={on}
                     onClick={() => setSelected((sel) => (on ? sel.filter((x) => x !== n.id) : [...sel, n.id]))}
                   >
-                    <span className={cn('flex size-4 shrink-0 items-center justify-center rounded-full border', on && 'border-destructive bg-destructive text-white')}>
+                    <span className={cn('flex size-4 shrink-0 items-center justify-center rounded-full border dark:border-foreground/45', on && 'border-destructive bg-destructive text-white')}>
                       {on && <Check className="size-3" />}
                     </span>
                     {bubble}

@@ -1,6 +1,7 @@
 import { CATEGORIES, CATEGORY_META } from '@/lib/categories'
 import type { CategoryFilter } from '@/lib/filter'
 import type { Category } from '@/types/studio'
+import { CHIP_OFF, CHIP_ON } from '@/lib/tones'
 import { cn } from '@/lib/utils'
 import { CategorySwatch } from '../ProviderBadges'
 
@@ -28,10 +29,10 @@ export function ProviderFilter({ value, counts, onChange, compact }: Props) {
             title={`${CATEGORY_META[c].label} ein-/ausblenden (Doppelklick: nur diese Kategorie)`}
             className={cn(
               'relative inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2 text-xs sm:px-2.5 font-medium transition-colors select-none',
-              active ? 'border-foreground/20 bg-background text-foreground shadow-xs' : 'border-dashed border-border bg-muted/60 text-muted-foreground opacity-70',
+              active ? CHIP_ON : CHIP_OFF,
             )}
           >
-            <CategorySwatch category={c} className={active ? '' : 'grayscale'} />
+            <CategorySwatch category={c} className={active ? '' : 'opacity-70 grayscale'} />
             <span className="sm:hidden">
               {c !== 'both' && <span className={cn(compact && 'sr-only')}>Nur </span>}
               {CATEGORY_META[c].short}

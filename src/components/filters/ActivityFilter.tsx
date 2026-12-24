@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { foldText } from '@/lib/search'
+import { CHIP_OFF, CHIP_ON } from '@/lib/tones'
 import { cn } from '@/lib/utils'
 
 const chip = 'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium select-none'
@@ -33,7 +34,7 @@ export function ActivityFilter({ value, onChange, counts, planLabel }: Props) {
         <DialogTrigger asChild>
           <button
             type="button"
-            className={cn(chip, value.length ? 'border-foreground bg-foreground text-background' : 'border-foreground/20 bg-background shadow-xs', value.length && 'rounded-r-none pr-2')}
+            className={cn(chip, value.length ? 'border-foreground bg-foreground text-background' : CHIP_ON, value.length && 'rounded-r-none pr-2')}
           >
             {label}
             {!value.length && <ChevronDown className="size-3.5 text-muted-foreground" />}
@@ -60,7 +61,7 @@ export function ActivityFilter({ value, onChange, counts, planLabel }: Props) {
             return (
               <li key={a}>
                 <button type="button" onClick={() => toggle(a)} className={cn('flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm hover:bg-muted', n === 0 && !on && 'text-muted-foreground')}>
-                  <span className={cn('flex size-4 items-center justify-center rounded border', on && 'border-foreground bg-foreground text-background')}>{on && <Check className="size-3" />}</span>
+                  <span className={cn('flex size-4 items-center justify-center rounded border dark:border-foreground/45', on && 'border-foreground bg-foreground text-background')}>{on && <Check className="size-3" />}</span>
                   <span className="flex-1">{a}</span>
                   <span className="text-xs text-muted-foreground tabular-nums">{n}</span>
                 </button>
@@ -87,7 +88,7 @@ export function PlusToggle({ value, onChange }: { value: boolean; onChange: (v: 
       aria-pressed={value}
       onClick={() => onChange(!value)}
       title="USC-Plus-Angebote (nur mit Plus-Check-in) anzeigen"
-      className={cn(chip, value ? 'border-foreground/20 bg-background shadow-xs' : 'border-dashed bg-muted/60 text-muted-foreground')}
+      className={cn(chip, value ? CHIP_ON : CHIP_OFF)}
     >
       <CirclePlus className="size-3.5" />
       Plus {value ? 'an' : 'aus'}

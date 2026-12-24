@@ -85,7 +85,7 @@ export function MergeDialog({ base, all, initialPartnerIds, editOnly, onConfirm,
                 return (
                   <li key={s.id}>
                     <button type="button" onClick={() => toggle(s.id)} className={cn('flex w-full items-start gap-2.5 px-3 py-2 text-left hover:bg-muted', on && 'bg-muted')}>
-                      <span className={cn('mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border', on && 'border-foreground bg-foreground text-background')}>
+                      <span className={cn('mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border dark:border-foreground/45', on && 'border-foreground bg-foreground text-background')}>
                         {on && <Check className="size-3" />}
                       </span>
                       <CategorySwatch category={categoryOf(s)} className="mt-1" />
