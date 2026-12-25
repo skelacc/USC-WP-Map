@@ -134,3 +134,9 @@ html,
 body {
   overscroll-behavior-y: none;
 }
+
+/* Ein offener Dialog sperrt den body (`pointer-events: none`); der Feedback-Knopf des Hubs bleibt bedienbar (#20) */
+hub-feedback,
+[data-hub-annotate] {
+  pointer-events: auto;
+}
