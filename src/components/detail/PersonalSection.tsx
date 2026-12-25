@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ArrowUp, Check, Heart, Pencil, ThumbsDown, Trash2, X } from 'lucide-react'
+import { ArrowUp, EllipsisVertical, Heart, Pencil, ThumbsDown, Trash2 } from 'lucide-react'
 import { Notice } from '@/components/Notice'
 import { Button } from '@/components/ui/button'
+import { ConfirmButton } from '@/components/ui/confirm-button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import type { EditField, Note, Rating } from '@/lib/userdata'
@@ -48,132 +49,137 @@ export function UserHint({ hint }: { hint?: string }) {
   )
 }
 
+const noteDate = (iso: string) => new Date(iso).toLocaleDateString('de-DE')
+
+/** Eigene Notiz: ⋮ klappt „Bearbeiten“ und „Löschen“ (zweistufig) auf (#5). */
+function OwnNote({ note, onEdit, onDelete }: { note: Note; onEdit: (text: string) => void; onDelete: () => void }) {
+  const [mode, setMode] = useState<'view' | 'menu' | 'edit'>('view')
+  const [text, setText] = useState(note.text)
+  const save = () => {
+    if (!text.trim()) return
+    onEdit(text)
+    setMode('view')
+  }
+  if (mode === 'edit') {
+    return (
+      <li className="space-y-1.5">
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) save()
+          }}
+          rows={Math.min(8, Math.max(3, text.split('\n').length))}
+          className="block w-full resize-y rounded-2xl border border-foreground/45 bg-background px-3 py-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          aria-label="Notiz bearbeiten"
+        />
+        <div className="flex justify-end gap-2">
+          <Button variant="ghost" className="h-11" onClick={() => setMode('view')}>
+            Abbrechen
+          </Button>
+          <Button className="h-11" disabled={!text.trim()} onClick={save}>
+            Speichern
+          </Button>
+        </div>
+      </li>
+    )
+  }
+  return (
+    <li className="flex flex-col items-end gap-1.5">
+      <div className="flex max-w-full items-center justify-end">
+        <Button size="icon" variant="ghost" className="size-11" aria-label="Notiz-Aktionen" title="Notiz-Aktionen" aria-expanded={mode === 'menu'} onClick={() => setMode(mode === 'menu' ? 'view' : 'menu')}>
+          <EllipsisVertical />
+        </Button>
+        <div className="min-w-0 rounded-2xl rounded-br-sm bg-primary px-3 py-1.5 text-sm text-primary-foreground">
+          <p className="break-words whitespace-pre-line">{note.text}</p>
+          <p className="mt-0.5 text-[11px] text-primary-foreground/70">
+            {noteDate(note.at)}
+            {note.editedAt && ` · bearbeitet am ${noteDate(note.editedAt)}`}
+          </p>
+        </div>
+      </div>
+      {mode === 'menu' && (
+        <div className="flex flex-wrap justify-end gap-2" role="group" aria-label="Notiz-Aktionen">
+          <Button
+            variant="outline"
+            className="h-11"
+            onClick={() => {
+              setText(note.text)
+              setMode('edit')
+            }}
+          >
+            <Pencil /> Bearbeiten
+          </Button>
+          <ConfirmButton icon={<Trash2 />} label="Notiz löschen" confirmText="Löschen" onConfirm={onDelete} className="h-11 [&_button]:h-11 [&_button]:min-w-11">
+            Löschen
+          </ConfirmButton>
+        </div>
+      )}
+    </li>
+  )
+}
+
 interface NotesProps {
   notes: Note[]
   profile: string
   onAdd: (text: string) => void
+  onEdit: (id: string, text: string) => void
   onDelete: (id: string) => void
 }
 
-/**
- * Notizen als Verlauf: eigene rechts, andere links (mit Autor). Senden über
- * den Pfeil. Löschen zweistufig: Mülleimer im Kopf → eigene Notizen
- * auswählen → „Löschen“ bestätigen.
- */
-export function NotesSection({ notes, profile, onAdd, onDelete }: NotesProps) {
+/** Notizen als Verlauf: eigene rechts mit ⋮-Menü, andere links (mit Autor). Senden über den Pfeil. */
+export function NotesSection({ notes, profile, onAdd, onEdit, onDelete }: NotesProps) {
   const [text, setText] = useState('')
-  const [selecting, setSelecting] = useState(false)
-  const [selected, setSelected] = useState<string[]>([])
-  const own = notes.filter((n) => n.author === profile)
   const send = () => {
     if (!text.trim()) return
     onAdd(text)
     setText('')
   }
-  const stopSelecting = () => {
-    setSelecting(false)
-    setSelected([])
-  }
   return (
     <section className="rounded-lg border bg-background p-3" aria-label="Notizen">
-      <div className="mb-2 flex min-h-7 items-center gap-2">
-        <h4 className="text-xs font-semibold text-muted-foreground uppercase">Notizen</h4>
-        <span className="ml-auto flex items-center gap-1">
-          {selecting ? (
-            <>
-              <span className="text-xs text-muted-foreground">{selected.length} ausgewählt</span>
-              <Button
-                size="sm"
-                variant="destructive"
-                disabled={!selected.length}
-                onClick={() => {
-                  selected.forEach(onDelete)
-                  stopSelecting()
-                }}
-              >
-                <Trash2 /> Löschen
-              </Button>
-              <Button size="icon-sm" variant="ghost" aria-label="Abbrechen" title="Abbrechen" onClick={stopSelecting}>
-                <X />
-              </Button>
-            </>
-          ) : (
-            own.length > 0 && (
-              <Button size="icon-sm" variant="ghost" aria-label="Notizen zum Löschen auswählen" title="Notizen löschen" onClick={() => setSelecting(true)}>
-                <Trash2 />
-              </Button>
-            )
-          )}
-        </span>
-      </div>
+      <h4 className="mb-2 text-xs font-semibold text-muted-foreground uppercase">Notizen</h4>
       {notes.length > 0 && (
         <ul className="mb-2 flex flex-col gap-1.5">
-          {notes.map((n) => {
-            const mine = n.author === profile
-            const on = selected.includes(n.id)
-            const bubble = (
-              <div
-                className={cn(
-                  'max-w-[85%] rounded-2xl px-3 py-1.5 text-sm',
-                  mine ? 'rounded-br-sm bg-primary text-primary-foreground' : 'rounded-bl-sm bg-muted',
-                  selecting && mine && on && 'ring-2 ring-destructive ring-offset-1',
-                  selecting && !mine && 'opacity-50',
-                )}
-              >
-                <p className="whitespace-pre-line">{n.text}</p>
-                <p className={cn('mt-0.5 text-[11px]', mine ? 'text-primary-foreground/70' : 'text-muted-foreground')}>
-                  {!mine && `${n.author} · `}
-                  {new Date(n.at).toLocaleDateString('de-DE')}
-                </p>
-              </div>
-            )
-            return (
-              <li key={n.id} className={cn('flex', mine ? 'justify-end' : 'justify-start')}>
-                {selecting && mine ? (
-                  <button
-                    type="button"
-                    className="flex max-w-full items-center justify-end gap-2 text-left"
-                    aria-pressed={on}
-                    onClick={() => setSelected((sel) => (on ? sel.filter((x) => x !== n.id) : [...sel, n.id]))}
-                  >
-                    <span className={cn('flex size-4 shrink-0 items-center justify-center rounded-full border dark:border-foreground/45', on && 'border-destructive bg-destructive text-white')}>
-                      {on && <Check className="size-3" />}
-                    </span>
-                    {bubble}
-                  </button>
-                ) : (
-                  bubble
-                )}
+          {notes.map((n) =>
+            n.author === profile ? (
+              <OwnNote key={n.id} note={n} onEdit={(t) => onEdit(n.id, t)} onDelete={() => onDelete(n.id)} />
+            ) : (
+              <li key={n.id} className="flex justify-start">
+                <div className="max-w-[85%] rounded-2xl rounded-bl-sm bg-muted px-3 py-1.5 text-sm">
+                  <p className="break-words whitespace-pre-line">{n.text}</p>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    {n.author} · {noteDate(n.at)}
+                    {n.editedAt && ` · bearbeitet am ${noteDate(n.editedAt)}`}
+                  </p>
+                </div>
               </li>
-            )
-          })}
+            ),
+          )}
         </ul>
       )}
-      {!selecting && (
-        <div className="relative">
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) send()
-            }}
-            rows={Math.min(4, Math.max(1, text.split('\n').length))}
-            placeholder={notes.length ? 'Notiz hinzufügen' : 'z. B. „Massage nur mit 20 € Zuzahlung“'}
-            className="block w-full resize-none rounded-2xl border bg-background py-2 pr-11 pl-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-            aria-label="Neue Notiz"
-          />
-          <Button
-            size="icon-sm"
-            className="absolute right-1.5 bottom-1.5 rounded-full"
-            disabled={!text.trim()}
-            onClick={send}
-            aria-label="Notiz speichern"
-            title="Notiz speichern"
-          >
-            <ArrowUp />
-          </Button>
-        </div>
-      )}
+      <div className="relative">
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) send()
+          }}
+          rows={Math.min(4, Math.max(1, text.split('\n').length))}
+          placeholder={notes.length ? 'Notiz hinzufügen' : 'z. B. „Massage nur mit 20 € Zuzahlung“'}
+          className="block w-full resize-none rounded-2xl border bg-background py-2 pr-11 pl-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          aria-label="Neue Notiz"
+        />
+        <Button
+          size="icon-sm"
+          className="absolute right-1.5 bottom-1.5 rounded-full"
+          disabled={!text.trim()}
+          onClick={send}
+          aria-label="Notiz speichern"
+          title="Notiz speichern"
+        >
+          <ArrowUp />
+        </Button>
+      </div>
     </section>
   )
 }

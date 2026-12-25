@@ -27,7 +27,7 @@ import { decideMatch, getStatus, type ApiStatus } from '@/lib/importApi'
 import { applyDecisions, decisionFor, loadDecisions, memberKey, membersOf, saveDecisions, upsertDecision, type Decision } from '@/lib/merges'
 import { DEFAULT_USC_PLAN, activityCounts, applyView, planLabel, type UscPlan, type ViewStudio } from '@/lib/plans'
 import { SyncNotSetUp, loadSyncConfig, saveSyncConfig, syncNow, type SyncConfig } from '@/lib/sync'
-import { addNote, applyEdits, deleteNote, editOf, loadProfile, loadUserData, notesOf, ratingOf, saveProfile, saveUserData, setEdit, setRating, type UserData } from '@/lib/userdata'
+import { addNote, applyEdits, deleteNote, editNote, editOf, loadProfile, loadUserData, notesOf, ratingOf, saveProfile, saveUserData, setEdit, setRating, type UserData } from '@/lib/userdata'
 import { SwipeDownSheet } from '@/components/detail/SwipeDownSheet'
 import type { StudioTexts } from '@/components/detail/StudioDetail'
 import { cn } from '@/lib/utils'
@@ -375,6 +375,7 @@ export default function App() {
       notes={notesOf(userData, activeFull)}
       profile={profile}
       onAddNote={(t) => updateUserData((d) => addNote(d, activeFull, t, profile))}
+      onEditNote={(id, t) => updateUserData((d) => editNote(d, id, t, profile))}
       onDeleteNote={(id) => updateUserData((d) => deleteNote(d, id))}
       canEditEntries={!!syncConfig.token || api.available}
       editValues={editOf(userData, activeFull)}

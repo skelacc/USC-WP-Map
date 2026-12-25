@@ -52,6 +52,7 @@ interface Props {
   notes: Note[]
   profile: string
   onAddNote: (text: string) => void
+  onEditNote: (id: string, text: string) => void
   onDeleteNote: (id: string) => void
   /** Korrigieren erlaubt (Gerät mit Sync-Token) */
   canEditEntries: boolean
@@ -244,7 +245,7 @@ function Overview(props: Props) {
       <Contact website={s.website} phone={s.phone} />
       </div>
 
-      <NotesSection notes={props.notes} profile={props.profile} onAdd={props.onAddNote} onDelete={props.onDeleteNote} />
+      <NotesSection notes={props.notes} profile={props.profile} onAdd={props.onAddNote} onEdit={props.onEditNote} onDelete={props.onDeleteNote} />
       {props.canEditEntries ? (
         <Button size="sm" variant="outline" className="w-full bg-background" onClick={() => setEditing(true)}>
           <Pencil /> Angaben korrigieren
