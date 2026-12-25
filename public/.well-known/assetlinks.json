@@ -1,0 +1,6 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": { "namespace": "android_app", "package_name": "cc.skela.hub", "sha256_cert_fingerprints": ["12:75:FF:F0:F3:DE:89:DE:50:83:82:E3:29:6A:44:66:AC:C3:08:DB:32:0B:56:F7:7A:75:42:08:00:32:30:0C"] }
+  }
+]
