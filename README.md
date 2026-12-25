@@ -53,6 +53,8 @@ Farbe **und** Form unterscheiden die Kategorien, damit sie auch bei Farbsehschw�
   - **Per Datei:** Auf einem Gerät exportieren, auf dem anderen importieren (wird zusammengeführt, nichts geht verloren).
   - Unter `npm run dev` landen Entscheidungen zusätzlich in `data/manual/match_decisions.json`.
 
+**Notizen** (in den Details): Eigene Notizen stehen rechts. **⋮** daneben klappt **Bearbeiten** und **Löschen** (zweistufig) auf, geänderte Notizen zeigen „bearbeitet am …“. Fremde Notizen haben kein Menü. Beim Sync gewinnt je Notiz der neuere Stand.
+
 **Einstellungen & Info** (Zahnrad oben rechts; der zuletzt geöffnete Tab und die Scrollposition werden gemerkt, nach einem Zusammenführen aus den Einstellungen öffnen sie sich wieder):
 - **Info:** wichtige Hinweise zur Aussagekraft der Daten (Wellpass unvollständig, USC-Limits gelten für Privatmitgliedschaften, Plus, Lücken) und Datenstand.
 - **Sync:** wie oben beschrieben.

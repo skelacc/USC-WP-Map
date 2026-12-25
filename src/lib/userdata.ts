@@ -22,9 +22,15 @@ export interface Note {
   id: string
   text: string
   author: string
+  /** geschrieben am (bzw. gelöscht am) */
   at: string
+  /** zuletzt geändert am; fehlt, solange der Text der erste ist */
+  editedAt?: string
   deleted?: boolean
 }
+
+/** Zeitpunkt der letzten Änderung – beim Zusammenführen gewinnt der neuere Stand einer Notiz. */
+const changedAt = (n: Note) => (n.editedAt && n.editedAt > n.at ? n.editedAt : n.at)
 
 export const EDIT_FIELDS = ['name', 'street', 'postalCode', 'website', 'phone', 'hint'] as const
 export type EditField = (typeof EDIT_FIELDS)[number]
@@ -98,6 +104,15 @@ export function addNote(d: UserData, s: Studio, text: string, author: string): U
   return { ...d, notes: { ...d.notes, [k]: [...(d.notes[k] ?? []), note] } }
 }
 
+/** Text einer eigenen Notiz ändern (#5). Fremde, gelöschte, leere und unveränderte bleiben, wie sie sind. */
+export function editNote(d: UserData, id: string, text: string, author: string): UserData {
+  const next = text.trim()
+  const notes: UserData['notes'] = {}
+  for (const [k, list] of Object.entries(d.notes))
+    notes[k] = list.map((n) => (n.id === id && n.author === author && !n.deleted && next && next !== n.text ? { ...n, text: next, editedAt: now() } : n))
+  return { ...d, notes }
+}
+
 export function deleteNote(d: UserData, id: string): UserData {
   const notes: UserData['notes'] = {}
   for (const [k, list] of Object.entries(d.notes)) notes[k] = list.map((n) => (n.id === id ? { ...n, deleted: true, at: now() } : n))
@@ -164,7 +179,7 @@ export function mergeUserData(a: UserData, b: UserData): UserData {
     const byId = new Map<string, Note>()
     for (const n of [...(a.notes[k] ?? []), ...(b.notes[k] ?? [])]) {
       const prev = byId.get(n.id)
-      if (!prev || n.at > prev.at) byId.set(n.id, n)
+      if (!prev || changedAt(n) > changedAt(prev)) byId.set(n.id, n)
     }
     notes[k] = [...byId.values()].sort((x, y) => x.at.localeCompare(y.at))
   }

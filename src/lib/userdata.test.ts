@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { ProviderDetail } from '@/types/studio'
 import { buildStudio, singleFromDetail } from './merges'
 import { issueBody, parseIssueBody } from './sync'
-import { EMPTY_USERDATA, addNote, applyEdits, deleteNote, editOf, mergeUserData, notesOf, ratingOf, setEdit, setRating } from './userdata'
+import { EMPTY_USERDATA, addNote, applyEdits, deleteNote, editNote, editOf, mergeUserData, notesOf, ratingOf, setEdit, setRating } from './userdata'
 
 const det = (p: 'urbanSportsClub' | 'wellpass', id: string, name: string): ProviderDetail => ({
   sourceId: id, source: 'official', key: `${p}:official:${id}`, name, url: null,
@@ -26,6 +26,35 @@ describe('Bewertungen, Notizen, Korrekturen', () => {
     expect(notesOf(d, u).map((n) => n.text)).toEqual(['Massage kostet 20 € Zuzahlung'])
     d = deleteNote(d, notesOf(d, u)[0].id)
     expect(notesOf(d, u)).toHaveLength(0)
+  })
+  describe('eigene Notizen bearbeiten (#5)', () => {
+    const start = addNote(EMPTY_USERDATA, u, 'Zuzahlung 20 Eruo', 'Martin')
+    const [note] = notesOf(start, u)
+    /** Notiz mit festem Zeitpunkt, damit die Reihenfolge der Änderungen feststeht */
+    const at = (patch: Partial<typeof note>) => ({ ...EMPTY_USERDATA, notes: { 'urbanSportsClub:official:1': [{ ...note, at: '2026-12-01T10:00:00.000Z', ...patch }] } })
+
+    it('ändert den Text und merkt sich, wann', () => {
+      const [n] = notesOf(editNote(start, note.id, '  Zuzahlung 20 Euro ', 'Martin'), u)
+      expect(n).toMatchObject({ id: note.id, text: 'Zuzahlung 20 Euro', at: note.at, author: 'Martin' })
+      expect(n.editedAt).toBeTruthy()
+    })
+
+    it('lässt fremde, leere, unveränderte und gelöschte Notizen in Ruhe', () => {
+      expect(editNote(start, note.id, 'Anders', 'Anna')).toEqual(start)
+      expect(editNote(start, note.id, '  ', 'Martin')).toEqual(start)
+      expect(editNote(start, note.id, note.text, 'Martin')).toEqual(start)
+      const gone = deleteNote(start, note.id)
+      expect(editNote(gone, note.id, 'Anders', 'Martin')).toEqual(gone)
+    })
+
+    it('der neuere Stand gewinnt beim Sync, egal in welcher Richtung', () => {
+      const old = at({ text: 'alt' })
+      const edited = at({ text: 'neu', editedAt: '2026-12-02T10:00:00.000Z' })
+      const deleted = at({ at: '2026-12-03T10:00:00.000Z', text: 'neu', editedAt: '2026-12-02T10:00:00.000Z', deleted: true })
+      for (const m of [mergeUserData(old, edited), mergeUserData(edited, old)]) expect(notesOf(m, u)[0].text).toBe('neu')
+      for (const m of [mergeUserData(edited, deleted), mergeUserData(deleted, edited)]) expect(notesOf(m, u)).toEqual([])
+      expect(parseIssueBody(issueBody({ decisions: [], userdata: edited })).userdata).toEqual(edited)
+    })
   })
   it('Korrekturen werden angewendet und lassen sich zurücksetzen', () => {
     let d = setEdit(EMPTY_USERDATA, u, { name: 'Richtiger Name', hint: 'Nur mit Zuzahlung' }, 'Martin')
