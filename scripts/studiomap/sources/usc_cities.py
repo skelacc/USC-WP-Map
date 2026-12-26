@@ -26,7 +26,7 @@ from ..http import FetchError
 COUNTRY = "Deutschland"
 MAX_REGION_DISTANCE_KM = 25.0
 MAX_AGE_DAYS = 90
-# Grobes Rechteck je Bundesland, nur zur Vorauswahl (spart die Nachbarsuche für ganz Europa)
+# Grobes Rechteck je Bundesland, nur zur Vorauswahl (spart Nachbarsuchen; ohne Eintrag entfällt die Vorauswahl)
 REGION_BOUNDS = {
     "BE": (52.3, 52.7, 13.05, 13.8),
     "BB": (51.3, 53.6, 11.2, 14.8),
@@ -66,7 +66,7 @@ def _km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
 def _in_any(lat: float, lng: float, regions: Iterable[str]) -> bool:
     for r in regions:
         b = REGION_BOUNDS.get(r)
-        if b and b[0] <= lat <= b[1] and b[2] <= lng <= b[3]:
+        if b is None or b[0] <= lat <= b[1] and b[2] <= lng <= b[3]:
             return True
     return False
 

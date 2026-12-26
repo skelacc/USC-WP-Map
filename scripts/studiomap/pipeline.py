@@ -25,7 +25,7 @@ from . import addresses, paths, publish
 from .diff import diff, plausibility_warnings
 from .geocode import geocode_missing
 from .http import FetchError, PoliteClient
-from .io import emit, now_iso, read_json, write_json_atomic
+from .io import emit, now_iso, read_json, read_shards, write_json_atomic, write_shards
 from .merge import merge
 from .records import SourceRecord, validate_record
 from .removed import rejoin_aliases, update_removed
@@ -33,7 +33,9 @@ from .sources import manual, usc, usc_cities, usc_details, wellpass_egym, wellpa
 from .supplement import link_fair_for_fitness
 
 STAGING_RAW = paths.STAGING / "raw"
-USC_DETAILS = paths.RAW / "usc_details.json"
+USC_DETAILS = paths.RAW / "usc_details"  # Details je Studio, auf Teildateien verteilt (GitHub: höchstens 100 MB je Datei)
+USC_DETAIL_SHARDS = 64
+USC_LISTS = paths.STAGING / "usc_lists.jsonl"  # Ergebnislisten je Stadt eines noch laufenden Abrufs
 USC_CITIES = paths.RAW / "usc_cities.json"  # USC-Städte mit Mittelpunkt und Bundesland, Zwischenspeicher
 WELLPASS_FFF = paths.RAW / "wellpass_fff.json"  # frühere Fair-for-Fitness-Daten: Adressen + alte Schlüssel
 OSM_ADDRESSES = paths.RAW / "osm_addresses.json"  # fehlende Adressangaben per Rückwärtssuche (OSM), Zwischenspeicher
@@ -135,7 +137,10 @@ def _published_meta(name: str) -> dict:
 def fetch_source(name: str, client: PoliteClient, progress: Callable[[str], None], geocode: bool, wellpass_official: bool = False,
                  wellpass_file: str | None = None) -> tuple[list[SourceRecord], list[str]]:
     if name == "usc":
-        return usc.fetch(client, progress, should_stop, _usc_cities(client, progress)), []
+        lists = usc.ListCache(USC_LISTS)
+        records = usc.fetch(client, progress, should_stop, _usc_cities(client, progress), lists)
+        lists.clear()
+        return records, []
     if name == "wellpass":
         if wellpass_file:
             return wellpass_egym.import_file(Path(wellpass_file), progress), []
@@ -189,7 +194,7 @@ def _fff_supplement() -> list[SourceRecord]:
 
 def _attach_usc_details(records: list[SourceRecord]) -> None:
     """USC-Detailangaben (Plus, Limits je Stufe/Aktivität, PLZ …) anhängen."""
-    details = read_json(USC_DETAILS, {}) or {}
+    details = read_shards(USC_DETAILS)
     for r in records:
         if r.provider == "urbanSportsClub" and r.providerUrl:
             det = details.get(r.providerUrl.rsplit("/", 1)[1])
@@ -488,18 +493,18 @@ def cmd_enrich_addresses(everywhere: bool = False, limit: int | None = None) -> 
 def cmd_enrich_usc(max_age_days: int = 30, limit: int | None = None) -> int:
     """Lädt Detailangaben (Plus, Limits je Stufe/Aktivität, PLZ, Bewertung) für
     alle USC-Studios des veröffentlichten Stands. Zwischenspeicher:
-    data/raw/usc_details.json – abgebrochene Läufe setzen dort fort."""
+    data/raw/usc_details/ – abgebrochene Läufe setzen dort fort."""
     _install_signal_handlers()
     records, _ = _load_raw(paths.RAW / "usc.json")
     slugs = sorted({r.providerUrl.rsplit("/", 1)[1] for r in records if r.providerUrl})
     if limit:
         slugs = slugs[:limit]
-    cache = read_json(USC_DETAILS, {}) or {}
+    cache = read_shards(USC_DETAILS)
     client = PoliteClient(delay=1.0)
     try:
         cache, errors = usc_details.fetch_details(
             slugs, cache, client, lambda m: emit("progress", m), should_stop,
-            lambda c: write_json_atomic(USC_DETAILS, c, compact=True), max_age_days,
+            lambda c: write_shards(USC_DETAILS, c, USC_DETAIL_SHARDS), max_age_days,
         )
     except InterruptedError:
         emit("cancelled", "Abgebrochen – bisher geladene Details sind gespeichert.")

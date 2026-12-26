@@ -9,7 +9,7 @@ Ergänzt die Standortliste um Angaben, die nur dort stehen:
 
 Abgerufen wird die von der Seite selbst genutzte, schlanke Datenantwort
 (Header ``RSC: 1``, ~100 KB statt ~250 KB HTML). Ergebnisse werden in
-``data/raw/usc_details.json`` zwischengespeichert; ein erneuter Lauf holt nur
+``data/raw/usc_details/`` zwischengespeichert; ein erneuter Lauf holt nur
 fehlende oder ältere Einträge (Standard: älter als 30 Tage).
 """
 
@@ -80,6 +80,26 @@ def _json_after(text: str, key: str) -> Any:
 
 
 _STR = r'"((?:[^"\\]|\\.)*)"'
+
+
+_REF = re.compile(r"\$([0-9a-f]+)")
+
+
+def is_text_ref(value: Any) -> bool:
+    """Längere Texte lagert die Seite aus und nennt an der Stelle nur einen Verweis wie „$65“."""
+    return isinstance(value, str) and bool(_REF.fullmatch(value))
+
+
+def _resolve_ref(raw: str, value: str | None) -> str | None:
+    """Ersetzt einen Verweis durch seinen Text. Der steht in einer eigenen Zeile
+    ``65:T<Länge in Bytes, hexadezimal>,<Text>``. Fehlt sie, gilt die Angabe als nicht vorhanden."""
+    if not is_text_ref(value):
+        return value
+    data = raw.encode("utf-8")
+    m = re.search(rb"(?:^|\n)" + value[1:].encode() + rb":T([0-9a-f]+),", data)
+    if not m:
+        return None
+    return data[m.end() : m.end() + int(m.group(1), 16)].decode("utf-8", "replace").strip() or None
 
 
 def _text_after_heading(raw: str, heading: str) -> str | None:
@@ -213,17 +233,17 @@ def parse_venue_page(text: str) -> dict[str, Any]:
     m = re.search(r'"venueId":(\d+)', t)
     if m:
         out["venueId"] = int(m.group(1))
-    info = _text_after_heading(text, "Wichtige Infos")
+    info = _resolve_ref(text, _text_after_heading(text, "Wichtige Infos"))
     if info:
         out["importantInfo"] = info
-    hours = _text_after_heading(text, "Öffnungszeiten")
+    hours = _resolve_ref(text, _text_after_heading(text, "Öffnungszeiten"))
     if hours:
         out["openingHours"] = hours
     return out
 
 
 def _stale(entry: dict, max_age_days: int) -> bool:
-    if entry.get("schema", 1) < SCHEMA:
+    if entry.get("schema", 1) < SCHEMA or any(is_text_ref(v) for v in entry.values()):
         return True
     try:
         ts = datetime.fromisoformat(entry["fetchedAt"].replace("Z", "+00:00"))
@@ -260,7 +280,7 @@ def fetch_details(
             # Aussetzer), aus dem bisherigen Stand übernehmen statt verlieren
             prev = cache.get(slug) or {}
             for k, v in prev.items():
-                if k not in info and v not in (None, "", [], {}):
+                if k not in info and v not in (None, "", [], {}) and not is_text_ref(v):
                     info[k] = v
             cache[slug] = info
         except FetchError as e:

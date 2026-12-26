@@ -29,7 +29,7 @@ import { DEFAULT_USC_PLAN, activityCounts, applyView, planLabel, type UscPlan, t
 import { SyncNotSetUp, loadSyncConfig, saveSyncConfig, syncNow, type SyncConfig } from '@/lib/sync'
 import { addNote, applyEdits, deleteNote, editNote, editOf, loadProfile, loadUserData, notesOf, ratingOf, saveProfile, saveUserData, setEdit, setRating, type UserData } from '@/lib/userdata'
 import { SwipeDownSheet } from '@/components/detail/SwipeDownSheet'
-import type { StudioTexts } from '@/components/detail/StudioDetail'
+import { loadTexts, type StudioTexts } from '@/lib/texts'
 import { cn } from '@/lib/utils'
 import type { FieldChoices, Studio } from '@/types/studio'
 
@@ -94,15 +94,8 @@ export default function App() {
   const [bottomRef, bottomHeight] = useElementHeight<HTMLDivElement>()
   const bottomBarRef = useRef<HTMLDivElement>(null)
   const [texts, setTexts] = useState<StudioTexts | null>(null)
-
-  // Lange Texte (Beschreibung, Wichtige Infos, Öffnungszeiten) erst beim ersten Öffnen von Details laden
-  useEffect(() => {
-    if (!detailOpen || texts) return
-    fetch(`${import.meta.env.BASE_URL}data/texts.json`)
-      .then((r) => (r.ok ? r.json() : {}))
-      .then((t: StudioTexts) => setTexts(t ?? {}))
-      .catch(() => setTexts({}))
-  }, [detailOpen, texts])
+  /** Aktion, die auf Studios aus einer noch nicht geladenen Kachel wartet */
+  const [waiting, setWaiting] = useState<{ ids: string[]; run: () => void } | null>(null)
 
   useEffect(() => {
     void getStatus().then(setApi)
@@ -152,6 +145,37 @@ export default function App() {
 
   const active = activeId ? (byId.get(activeId) ?? null) : null
   const activeFull = activeId ? (allById.get(activeId) ?? null) : null
+
+  // Lange Texte (Beschreibung, Wichtige Infos, Öffnungszeiten) erst beim Öffnen der Details laden
+  const textKeys = detailOpen && activeFull ? membersOf(activeFull).map(memberKey).join('~') : ''
+  const generatedAt = dataset?.generatedAt ?? ''
+  useEffect(() => {
+    if (!textKeys) return
+    let current = true
+    void loadTexts(textKeys.split('~'), generatedAt).then((t) => current && setTexts(t))
+    return () => {
+      current = false
+    }
+  }, [textKeys, generatedAt])
+
+  // Vorschläge können Studios aus noch nicht geladenen Kacheln nennen: erst laden, dann ausführen
+  const whenLoaded = useCallback(
+    (ids: string[], run: () => void) => {
+      const cells = (dataset?.matchCandidates ?? [])
+        .flatMap((c) => [c.urbanSportsClub, c.wellpass])
+        .flatMap((x) => (x.cell && x.studioId && ids.includes(x.studioId) && !allById.has(x.studioId) ? [x.cell] : []))
+      if (!cells.length) return run()
+      ensureCells(cells)
+      setWaiting({ ids, run })
+    },
+    [dataset, allById, ensureCells],
+  )
+  useEffect(() => {
+    if (!waiting || tiles.loading) return
+    setWaiting(null)
+    if (waiting.ids.every((id) => allById.has(id))) waiting.run()
+    else setMessage('Studio konnte nicht geladen werden. Bitte erneut versuchen.')
+  }, [waiting, tiles.loading, allById])
 
   // Vorschaukarten: aktiver Pin + nächstgelegene sichtbare Studios (um den angetippten Pin)
   const nearby = useMemo(() => {
@@ -365,10 +389,10 @@ export default function App() {
       candidates={selectedCandidates}
       userLocation={userLocation}
       onClose={() => setDetailOpen(false)}
-      onMerge={(o) => setMergeFor({ baseId: activeFull.id, ...o })}
+      onMerge={(o) => whenLoaded(o.partnerIds ?? [], () => setMergeFor({ baseId: activeFull.id, ...o }))}
       onUnmerge={() => unmerge(activeFull)}
       onRejectCandidate={rejectPair}
-      onShowStudio={showStudio}
+      onShowStudio={(id) => whenLoaded([id], () => showStudio(id))}
       className="h-full w-full"
       rating={ratingOf(userData, profile, activeFull)}
       onRate={(r) => updateUserData((d) => setRating(d, profile, activeFull, r))}
@@ -437,12 +461,16 @@ export default function App() {
               open={settingsOpen}
               onOpenChange={setSettingsOpen}
               onMergeCandidate={(c) => {
-                if (!c.urbanSportsClub.studioId) return
-                setSettingsOpen(false)
-                setMergeFor({ baseId: c.urbanSportsClub.studioId, partnerIds: c.wellpass.studioId ? [c.wellpass.studioId] : undefined, fromSettings: true })
+                const baseId = c.urbanSportsClub.studioId
+                if (!baseId) return
+                const partnerIds = c.wellpass.studioId ? [c.wellpass.studioId] : undefined
+                whenLoaded([baseId, ...(partnerIds ?? [])], () => {
+                  setSettingsOpen(false)
+                  setMergeFor({ baseId, partnerIds, fromSettings: true })
+                })
               }}
               onRejectCandidate={rejectPair}
-              onShowStudio={showStudio}
+              onShowStudio={(id) => whenLoaded([id], () => showStudio(id))}
             />
           </div>
         </div>

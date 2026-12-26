@@ -24,7 +24,10 @@ und der bisherige Datenbestand bleibt erhalten.
 from __future__ import annotations
 
 import html
+import json
 import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Callable
 
 from ..http import FetchError, PoliteClient
@@ -34,7 +37,7 @@ from ..records import SOURCE_OFFICIAL, SourceRecord
 BASE = "https://urbansportsclub.com"
 BERLIN_CITY_ID = 1
 BERLIN = {str(BERLIN_CITY_ID): {"name": "Berlin", "country": "Deutschland", "region": "BE"}}
-# Bundesländer, deren USC-Städte geladen werden (Kürzel wie im Wellpass-Gym-Finder)
+# Bundesländer, deren USC-Städte geladen werden (Kürzel wie im Wellpass-Gym-Finder; alle: activities.REGION_DE)
 USC_REGIONS = ["BE", "BB"]
 PLAN_TYPES = {1: "Essential", 2: "Classic", 3: "Premium", 6: "Max"}
 XHR = {"X-Requested-With": "XMLHttpRequest", "Accept": "application/json"}
@@ -73,6 +76,39 @@ def parse_list_fragment(fragment: str) -> dict[str, dict]:
     return out
 
 
+class ListCache:
+    """Fertig geladene Ergebnislisten je Stadt, damit ein abgebrochener Abruf
+    dort weitermacht, wo er aufgehört hat. Je Stadt eine Zeile JSON, die sofort
+    angehängt wird; eine halb geschriebene letzte Zeile zählt nicht."""
+
+    MAX_AGE = timedelta(days=3)
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.lists: dict[str, dict[str, dict]] = {}
+        if not path.exists():
+            return
+        oldest = datetime.now(timezone.utc) - self.MAX_AGE
+        for line in path.read_text(encoding="utf-8", errors="replace").split("\n"):
+            try:
+                row = json.loads(line)
+                if datetime.fromisoformat(row["at"].replace("Z", "+00:00")) >= oldest:
+                    self.lists[row["city"]] = row["list"]
+            except (ValueError, KeyError, TypeError):
+                continue
+
+    def add(self, city_id: str, parsed: dict[str, dict]) -> None:
+        self.lists[city_id] = parsed
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a", encoding="utf-8") as f:
+            # führender Umbruch trennt von einer halben Zeile aus einem Abbruch
+            f.write("\n" + json.dumps({"city": city_id, "at": now_iso(), "list": parsed}, ensure_ascii=False))
+
+    def clear(self) -> None:
+        self.lists = {}
+        self.path.unlink(missing_ok=True)
+
+
 def _list_pages(client: PoliteClient, city_id: str, label: str, progress: Callable[[str], None],
                 should_stop: Callable[[], bool]) -> dict[str, dict]:
     details: dict[str, dict] = {}
@@ -91,8 +127,9 @@ def _list_pages(client: PoliteClient, city_id: str, label: str, progress: Callab
 
 
 def fetch(client: PoliteClient, progress: Callable[[str], None], should_stop: Callable[[], bool],
-          cities: dict[str, dict] | None = None) -> list[SourceRecord]:
-    """``cities``: Stadt-ID → {name, region} der zu ladenden Städte (Standard: nur Berlin)."""
+          cities: dict[str, dict] | None = None, lists: ListCache | None = None) -> list[SourceRecord]:
+    """``cities``: Stadt-ID → {name, region} der zu ladenden Städte (Standard: nur Berlin).
+    ``lists``: Zwischenspeicher, aus dem schon geladene Städte übernommen werden."""
     fetched_at = now_iso()
     cities = {**BERLIN, **(cities or {})}
 
@@ -118,10 +155,16 @@ def fetch(client: PoliteClient, progress: Callable[[str], None], should_stop: Ca
         raise FetchError("USC: keine Standorte erhalten")
 
     # 2) Adressen + Sportarten aus der Ergebnisliste je Stadt
+    if lists and lists.lists:
+        progress(f"USC: {len(lists.lists)} Städte aus dem abgebrochenen Abruf übernommen")
     details: dict[str, dict] = {}
     city_of: dict[str, str] = {}
     for cid in sorted(cities, key=lambda c: (c != str(BERLIN_CITY_ID), cities[c].get("name") or "")):
-        parsed = _list_pages(client, cid, cities[cid].get("name") or cid, progress, should_stop)
+        parsed = lists.lists.get(cid) if lists else None
+        if parsed is None:
+            parsed = _list_pages(client, cid, cities[cid].get("name") or cid, progress, should_stop)
+            if lists:
+                lists.add(cid, parsed)
         for aid, d in parsed.items():
             details.setdefault(aid, d)
             city_of.setdefault(aid, cid)

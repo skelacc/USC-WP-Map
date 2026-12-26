@@ -1,5 +1,5 @@
 /**
- * Wellpass-Studios außerhalb Berlins liegen kompakt in Kacheln (1° × 1°).
+ * Studios außerhalb von Berlin und Brandenburg liegen in Kacheln (1° × 1°).
  * Geladen werden nur die Kacheln im Kartenausschnitt – oder auf Wunsch alle.
  * Format: scripts/studiomap/publish.py
  */
@@ -25,6 +25,7 @@ export async function loadTile(index: TileIndex, id: string, signal?: AbortSigna
 export function expandTile(records: TileRecord[], index: TileIndex): Studio[] {
   const fetchedAt = index.fetchedAt
   return records.map((r) => {
+    if ('studio' in r) return r.studio
     const [latitude, longitude] = r.c
     const address = {
       street: r.st ?? null,

@@ -45,6 +45,40 @@ def write_json_atomic(path: Path, data: Any, compact: bool = False) -> None:
         raise
 
 
+def shard_of(key: str, count: int) -> str:
+    """Nummer der Teildatei zu einem Schlüssel (FNV-1a über UTF-8, hexadezimal).
+    Dieselbe Rechnung steht in ``src/lib/texts.ts`` – nur gemeinsam ändern."""
+    h = 0x811C9DC5
+    for b in key.encode("utf-8"):
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return f"{h % count:02x}"
+
+
+def read_shards(folder: Path) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for f in sorted(folder.glob("*.json")):
+        out.update(read_json(f, {}))
+    return out
+
+
+def write_shards(folder: Path, data: dict[str, Any], count: int) -> int:
+    """Verteilt ``data`` auf bis zu ``count`` Teildateien. Geschrieben wird nur,
+    was sich geändert hat, leere Teildateien entfallen. Rückgabe: Anzahl geschriebener Dateien."""
+    shards: dict[str, dict[str, Any]] = {}
+    for key in sorted(data):
+        shards.setdefault(shard_of(key, count), {})[key] = data[key]
+    written = 0
+    for name, content in shards.items():
+        path = folder / f"{name}.json"
+        if read_json(path, None) != content:
+            write_json_atomic(path, content, compact=True)
+            written += 1
+    for f in folder.glob("*.json"):
+        if f.stem not in shards:
+            f.unlink()
+    return written
+
+
 def emit(kind: str, message: str, **extra: Any) -> None:
     """Eine Zeile JSON auf stdout. Der Vite-Dev-Server reicht diese Zeilen
     als Live-Status an die Oberfläche weiter; auf der Konsole bleiben sie lesbar."""

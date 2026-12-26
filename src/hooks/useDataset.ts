@@ -14,7 +14,7 @@ export interface TileState {
 }
 
 /**
- * Kerndatei (Berlin, alle Anbieter) sofort; Wellpass außerhalb Berlins in
+ * Kerndatei (Berlin, alle Anbieter) sofort; der Rest Deutschlands in
  * Kacheln bei Bedarf (ensureCells / loadAll). Geladene Kacheln bleiben im Speicher.
  */
 export function useDataset() {
@@ -87,7 +87,7 @@ export function useDataset() {
     if (!tiles.size) return core
     const extra: Studio[] = []
     for (const s of tiles.values()) extra.push(...s)
-    return { ...core, studios: [...core.studios, ...extra] }
+    return { ...core, studios: [...core.studios, ...extra], loadedCells: new Set(tiles.keys()) }
   }, [core, tiles])
 
   const tileState = useMemo<TileState>(() => {

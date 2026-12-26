@@ -31,6 +31,12 @@ describe('Kacheln', () => {
     expect(d.activities).toEqual([{ name: 'Yoga', limits: null }, { name: 'Fitness', limits: null }])
     expect(s.lastVerified).toBe('2026-11-09')
   })
+  it('übernimmt ganze Studios (mit USC-Eintrag) unverändert', () => {
+    const [studio] = expandTile([{ i: '1', n: 'X', c: [48.1, 11.5], s: 'x' }], index)
+    const full = { ...studio, id: 'usc-1', providers: { urbanSportsClub: true, wellpass: true } }
+    expect(expandTile([{ studio: full }, { i: '2', n: 'Y', c: [48.1, 11.5], s: 'y' }], index).map((s) => s.id)).toEqual(['usc-1', 'wp-2'])
+    expect(expandTile([{ studio: full }], index)[0]).toBe(full)
+  })
   it('übernimmt ungefähre Adressen', () => {
     const [s] = expandTile([{ i: '7', n: 'X', c: [48.1, 11.5], s: 'x', st: 'Marienplatz 1', z: '80331', d: 'Altstadt', x: 1 }], index)
     expect(s.address).toMatchObject({ street: 'Marienplatz 1', postalCode: '80331', district: 'Altstadt', approximate: true })
