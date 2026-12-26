@@ -7,6 +7,7 @@ import { CATEGORY_META, SOURCE_LABEL, categoryOf } from '@/lib/categories'
 import { distanceM, formatDistance, type LatLng } from '@/lib/geo'
 import { memberKey, membersOf } from '@/lib/merges'
 import { USC_PLANS, formatLimit, minActivityPlan, minUscPlan, planLabel, planSize, type UscPlan, type ViewStudio } from '@/lib/plans'
+import type { StudioTexts } from '@/lib/texts'
 import { HIGHLIGHT_ROW, TEXT_TONE, WARN_CARD } from '@/lib/tones'
 import { cn } from '@/lib/utils'
 import type { Activity, Address, MatchCandidate, Member, ProviderDetail, ProviderKey, Studio } from '@/types/studio'
@@ -15,7 +16,6 @@ import { ConfirmButton } from '@/components/ui/confirm-button'
 import { EditDialog, NotesSection, RatingButtons, UserHint } from './PersonalSection'
 import type { EditField, Note, Rating } from '@/lib/userdata'
 
-export type StudioTexts = Record<string, { description?: string; importantInfo?: string; openingHours?: string }>
 
 const PROVIDER_NAME: Record<ProviderKey, string> = { urbanSportsClub: 'Urban Sports Club', wellpass: 'Wellpass' }
 

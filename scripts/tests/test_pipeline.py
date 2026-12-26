@@ -18,6 +18,7 @@ from studiomap.records import SourceRecord  # noqa: E402
 from studiomap.removed import rejoin_aliases, update_removed  # noqa: E402
 from studiomap.sources import manual, usc, usc_cities, wellpass_egym, wellpass_fff  # noqa: E402
 from studiomap import addresses, publish  # noqa: E402
+from studiomap.io import read_shards, shard_of, write_shards  # noqa: E402
 from studiomap.supplement import link_fair_for_fitness  # noqa: E402
 
 
@@ -29,6 +30,10 @@ def usc_rec(sid, name, street=None, lat=None, lng=None, **kw):
 def wp_rec(sid, name, street=None, lat=None, lng=None, **kw):
     return SourceRecord("wellpass", "fair-for-fitness", sid, name, street=street, latitude=lat, longitude=lng,
                         coordinatePrecision="source" if lat else None, fetchedAt="2026-11-03T10:00:00Z", **kw)
+
+
+SHARD_KEYS = ["urbanSportsClub:official:30104", "wellpass:official:2113", "manual:wellpass:Müller"]
+SHARD_NAMES = ["47", "6a", "73"]
 
 
 class NormalizeTests(unittest.TestCase):
@@ -402,6 +407,38 @@ class OfficialWellpassMergeTests(unittest.TestCase):
         self.assertEqual(index["total"], 1)
         self.assertEqual(core["tiles"]["total"], 1)
 
+    def test_split_puts_usc_studios_elsewhere_into_tiles(self):
+        far = usc_rec("20", "USC München", "Weg 1", 48.14, 11.58)
+        far.region = "Bayern"
+        near = usc_rec("21", "USC Cottbus", "Weg 2", 51.76, 14.33)
+        near.region = "Brandenburg"
+        dataset = merge([usc_rec("9", "USC Berlin", "Weg 1", 52.5, 13.4), far, near, self.off("2", "Yoga Bad Tölz", 47.76, 11.56, region="BY")])
+        side = lambda i: {"key": f"x:{i}", "studioId": i}  # noqa: E731
+        dataset["matchCandidates"] = [{"id": "a~b", "urbanSportsClub": side("usc-20"), "wellpass": side("usc-9")}]
+        before = {s["id"]: s for s in dataset["studios"]}
+        core, tiles, index = publish.split(dataset)
+        self.assertEqual({s["id"] for s in core["studios"]}, {"usc-9", "usc-21"})
+        self.assertEqual(tiles["48_11"], [{"studio": before["usc-20"]}])
+        self.assertEqual(index["total"], 2)
+        self.assertEqual(index["uscBounds"], [48.14, 52.5, 11.58, 14.33])
+        c = core["matchCandidates"][0]
+        self.assertEqual(c["urbanSportsClub"]["cell"], "48_11")
+        self.assertNotIn("cell", c["wellpass"])
+
+    def test_shards(self):
+        # dieselben Werte prüft src/lib/texts.test.ts
+        self.assertEqual([shard_of(k, 256) for k in SHARD_KEYS], SHARD_NAMES)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "x"
+            data = {f"studio-{i}": {"n": i} for i in range(50)}
+            self.assertGreater(write_shards(folder, data, 8), 1)
+            self.assertEqual(read_shards(folder), data)
+            self.assertEqual(write_shards(folder, data, 8), 0)
+            data["studio-3"] = {"n": 99}
+            self.assertEqual(write_shards(folder, data, 8), 1)
+            write_shards(folder, {"studio-3": {"n": 99}}, 8)
+            self.assertEqual(len(list(folder.glob("*.json"))), 1)
+
 
 class ActivityAndOverrideTests(unittest.TestCase):
     def test_usc_activities_from_limits(self):
@@ -452,6 +489,18 @@ class ActivityAndOverrideTests(unittest.TestCase):
         # Trennen der Gruppe: wieder einzeln, keine automatische Zusammenführung
         out3 = merge([u1, u2, u3, w], [dec, {"pair": "~".join(keys), "keys": keys, "decision": "reject"}])
         self.assertEqual(len(out3["studios"]), 4)
+
+    def test_usc_details_long_text_is_resolved(self):
+        from studiomap.sources.usc_details import _stale, parse_venue_page
+        from studiomap.io import now_iso
+        text = "Bitte pünktlich kommen.\n\nZweiter Absatz: 3 Räume."
+        block = '{"children":"Wichtige Infos"}}],{"className":"mt-2 whitespace-pre-line","children":"$65"}'
+        row = f"65:T{len(text.encode()):x},{text}66:[]\n"
+        self.assertEqual(parse_venue_page(f"1:{block}\n{row}")["importantInfo"], text)
+        self.assertNotIn("importantInfo", parse_venue_page(f"1:{block}\n"))
+        fresh = {"schema": 2, "fetchedAt": now_iso(), "importantInfo": "Ab 5 $"}
+        self.assertFalse(_stale(fresh, 90))
+        self.assertTrue(_stale({**fresh, "importantInfo": "$65"}, 90))
 
     def test_usc_details_parser(self):
         from studiomap.sources.usc_details import parse_venue_page
@@ -527,6 +576,42 @@ class UscRegionTests(unittest.TestCase):
         self.assertEqual((g.city, g.region, g.district, g.street), ("Wildau", "BB", None, "Schwartzkopffstraße 6"))
         self.assertIsNone(g.latitude)
         self.assertEqual(g.plans, [])
+
+    def test_interrupted_lists_continue(self):
+        calls: list[str] = []
+
+        class FakeClient:
+            def get_json(self, url, headers=None):
+                if "studios-map" in url:
+                    return {"success": True, "data": {"venues": [{"addressId": 1, "cityId": 1, "name": "G", "slug": "g", "location": {"lat": 52.5, "lng": 13.4}}]}}
+                city = url.split("city_id=")[1].split("&")[0]
+                calls.append(city)
+                frag = (f'<div class="smm-studio-snippet b-studio-item" data-address-id="{city}00">'
+                        f'<a class="smm-studio-snippet__studio-link" href="/de/venues/s{city}">Studio\u2028{city}</a></div>')
+                return {"data": {"content": frag, "showMore": False}}
+
+        cities = {"10": {"name": "A", "region": "BB"}, "11": {"name": "B", "region": "BB"}}
+        run = lambda stop, lists: usc.fetch(FakeClient(), lambda m: None, stop, cities, lists)  # noqa: E731
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "lists.jsonl"
+            with self.assertRaises(InterruptedError):
+                run(lambda: len(calls) >= 2, usc.ListCache(path))
+            with path.open("a", encoding="utf-8") as f:
+                f.write('\n{"city": "11", "at": "20')  # Abbruch mitten im Schreiben
+            lists = usc.ListCache(path)
+            recs = run(lambda: False, lists)
+            self.assertEqual(calls, ["1", "10", "11"])
+            self.assertEqual({r.sourceId for r in recs}, {"1", "100", "1000", "1100"})
+            self.assertEqual(set(usc.ListCache(path).lists), {"1", "10", "11"})
+            path.write_text(path.read_text(encoding="utf-8").replace('"at": "20', '"at": "19'), encoding="utf-8")
+            self.assertEqual(usc.ListCache(path).lists, {})  # zu alt
+            lists.clear()
+            self.assertFalse(path.exists())
+
+    def test_region_without_bounds_needs_no_preselection(self):
+        cities = usc_cities.parse_cities(self.PAGE)
+        usc_cities.assign_regions(cities, self.POINTS, ["BE", "BY"])
+        self.assertIn("2", usc_cities.select(cities, ["BY"]))
 
     def test_usc_bounds_cover_usc_studios_only(self):
         studios = [

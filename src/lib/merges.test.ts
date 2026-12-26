@@ -62,6 +62,15 @@ describe('Zusammenführen beliebig vieler Einträge', () => {
     const split = applyDecisions(once, [decisionFor([u1.key!, w1.key!, u2.key!], 'reject')])
     expect(split.studios).toHaveLength(5)
   })
+  it('behält Vorschläge zu Studios aus noch nicht geladenen Kacheln', () => {
+    const side = (d: ProviderDetail, studioId: string, cell?: string) => ({ key: d.key!, name: d.name, street: null, district: null, postalCode: null, studioId, cell })
+    const candidate = { id: `${u3.key}~x`, status: 'pending' as const, score: 0.5, distanceM: 0, nameSimilarity: 0.5, addressMatch: 'unknown' as const, reasons: [] }
+    const data = { ...ds(), matchCandidates: [{ ...candidate, urbanSportsClub: side(u3, 'usc-3'), wellpass: side(w1, 'wp-fern', '48_11') }] }
+    const d = [decisionFor([u1.key!, u2.key!], 'confirm')]
+    expect(applyDecisions(data, d).matchCandidates).toHaveLength(1)
+    // Kachel geladen, Studio trotzdem nicht da (z. B. schon zusammengeführt): hinfällig
+    expect(applyDecisions({ ...data, loadedCells: new Set(['48_11']) }, d).matchCandidates).toHaveLength(0)
+  })
   it('alte Paar-Entscheidungen (USC~Wellpass) gelten weiter', () => {
     const r = applyDecisions(ds(), [{ pair: `${u1.key}~${w1.key}`, decision: 'confirm', fields: { name: 'wellpass', address: 'wellpass' }, decidedAt: '' }])
     const m = r.studios.find((s) => s.id === 'usc-1')!

@@ -196,11 +196,12 @@ export function applyDecisions(ds: Dataset, rawDecisions: Decision[]): Dataset {
   }
   const decided = new Set(decisions.flatMap((d) => (keysOf(d).length === 2 ? [keysOf(d).join('~')] : [])))
   const present = new Set(studios.map((s) => s.id))
+  // Ein Studio aus einer noch nicht geladenen Kachel fehlt nur vorläufig: Der Vorschlag bleibt
+  const known = ({ studioId, cell }: { studioId: string | null; cell?: string }) =>
+    !studioId || present.has(studioId) || (!!cell && !ds.loadedCells?.has(cell))
   return {
     ...ds,
     studios,
-    matchCandidates: ds.matchCandidates.filter(
-      (c) => !decided.has(c.id) && (!c.urbanSportsClub.studioId || present.has(c.urbanSportsClub.studioId)) && (!c.wellpass.studioId || present.has(c.wellpass.studioId)),
-    ),
+    matchCandidates: ds.matchCandidates.filter((c) => !decided.has(c.id) && known(c.urbanSportsClub) && known(c.wellpass)),
   }
 }

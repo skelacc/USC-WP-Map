@@ -39,7 +39,7 @@ Farbe **und** Form unterscheiden die Kategorien, damit sie auch bei Farbsehschw�
 - **Ausschnitt** (Standard): Liste, Zähler in den Filtern und Aktivitätszahlen beziehen sich auf den sichtbaren Kartenausschnitt. Die Suche läuft über alles Geladene. Liegen Treffer außerhalb, nennt die Liste deren Anzahl und bietet „Hinzoomen“ oder „Alle zeigen“ an.
 - **Alle**: Liste, Suche und Zähler über alle Studios in Deutschland. Dafür werden alle Wellpass-Daten geladen (ca. 0,6 MB). Beim Tippen zoomt die Karte auf die Treffer.
 
-**Laden** (Einstellungen → Daten): Berlin mit allen Anbietern ist sofort da (ca. 350 KB). Wellpass außerhalb Berlins liegt in Kacheln von 1° × 1° und wird standardmäßig nur für den Kartenausschnitt nachgeladen. Wahlweise lädt die App beim Start gleich alles.
+**Laden** (Einstellungen → Daten): Berlin mit allen Anbietern ist sofort da (ca. 350 KB), ebenso die Studios mit USC-Eintrag in Brandenburg. Alles andere liegt in Kacheln von 1° × 1° und wird standardmäßig nur für den Kartenausschnitt nachgeladen. Wahlweise lädt die App beim Start gleich alles.
 
 **Details:** Bei zusammengeführten Studios gibt es Tabs **Übersicht | USC | Wellpass** mit allen Angaben je Anbieter: Name dort, Adresse, Website, Telefon, Bewertung, Plus-Kennzeichen, **Besuche pro Monat je Stufe (S/M/L/XL)** und **Aktivitäten mit Verfügbarkeit in deiner Stufe** (z. B. „M: 4× / Monat“, „erst ab L“).
 
@@ -135,12 +135,12 @@ Hinweise:
 |---|---|---|---|
 | **Urban Sports Club**<br>urbansportsclub.com/de/venues | Keine dokumentierte API, kein Export | Die öffentliche Standortsuche lädt ihre Daten ohne Login selbst nach: `/de/studios-map?city_id=1&plan_type=N` (JSON mit Name, Koordinaten, Slug) und `/de/venues?…&page=N` (HTML-Liste mit Straße, Bezirk, Sportarten). Diese Abfragen stellt der Import auf die gleiche Weise. | Name, Koordinaten, Straße (ohne PLZ), Bezirk, Sportarten, Link zur Studioseite, **USC-Stufen** (pro Stufe abgefragt) |
 | **EGYM Wellpass**<br>de.egym-wellpass.com/de-de/gym-finder | Keine dokumentierte API, kein Export | Der Gym-Finder bettet `locations.egym.com` ein. **Deren robots.txt sperrt alle automatisierten Zugriffe (`Disallow: /`)**, daher gibt es keinen direkten Abruf. Stattdessen wird die **dokumentierte öffentliche API von Fair for Fitness** verwendet (siehe nächste Zeile). | – |
-| **USC-Studioseiten**<br>urbansportsclub.com/de/venues/&lt;studio&gt; | Nein; die Seite lädt ihre Daten in einem eigenen Format (Next.js) | `enrich-usc`: eine Anfrage je Studio (Header `RSC: 1`, ~100 KB), 1 Anfrage/s, Zwischenspeicher `data/raw/usc_details.json` | **Plus**-Kennzeichen, **Besuchslimits je Stufe**, **Kategorie-Limits je Stufe** (z. B. Massage: M 0, L 1, XL 2 pro Monat), PLZ, Telefon, Bewertung |
+| **USC-Studioseiten**<br>urbansportsclub.com/de/venues/&lt;studio&gt; | Nein; die Seite lädt ihre Daten in einem eigenen Format (Next.js) | `enrich-usc`: eine Anfrage je Studio (Header `RSC: 1`, ~100 KB), 1 Anfrage/s, Zwischenspeicher `data/raw/usc_details/` | **Plus**-Kennzeichen, **Besuchslimits je Stufe**, **Kategorie-Limits je Stufe** (z. B. Massage: M 0, L 1, XL 2 pro Monat), PLZ, Telefon, Bewertung |
 | **EGYM Wellpass – offiziell** (Standard, sobald ein Export vorliegt) | Nicht dokumentiert: `gymfinder.int.api.egym.com/v1/gym/overview` (vom Gym-Finder genutzt) | **Export aus dem eigenen Browser** (HAR/JSON in `data/WP-network/`, siehe oben). Kein automatisierter Abruf, weil die robots.txt das untersagt. | Alle Partner in Deutschland: Name, Koordinaten, Bundesland, Studiotyp, Aktivitäten, Plus1, Link zum Gym-Finder. **Keine Adressen.** |
 | **Fair for Fitness**<br>fair-for-fitness.de | **Ja**: OpenAPI unter `/openapi.json`; robots.txt erlaubt `/api/search` ausdrücklich. Lizenz: „Daten ohne Gewähr; Nutzung mit Attribution + Link erlaubt“ | `GET /api/search?lat=…&lng=…&radius=30&networks=wellpass`, gefiltert auf Berliner PLZ | Name, Koordinaten, Adresse (meist mit PLZ), teils Website und Telefon. Die Wellpass-Zuordnung stammt von Fair for Fitness (**Drittquelle**) und ist überall so gekennzeichnet. |
 | **Eigene Dateien** | – | CSV/JSON in `data/manual/import/` oder Upload über die App | was man selbst einträgt (z. B. aus dem offiziellen Wellpass-Gym-Finder abgeschrieben) |
 
-**Umgang mit Zugriffen:** Die USC-Pfade sind laut robots.txt nicht gesperrt (gesperrt sind nur `/membership`, `/reservations` und `/account`). Der Import sendet einen eindeutigen User-Agent und wartet 1,5 s zwischen den Anfragen. Er ist für seltene, manuelle Läufe gedacht (ca. 75 Anfragen, ca. 2 Minuten). Die Nutzungsbedingungen von USC erwähnen automatisierte Abrufe nicht ausdrücklich. Die Anwendung ist nur für den privaten Gebrauch gedacht. Wer das anders bewertet, kann die Quelle `usc` beim Import abwählen.
+**Umgang mit Zugriffen:** Die USC-Pfade sind laut robots.txt nicht gesperrt (gesperrt sind nur `/membership`, `/reservations` und `/account`). Der Import sendet einen eindeutigen User-Agent und wartet 1,5 s zwischen den Anfragen. Er ist für seltene, manuelle Läufe gedacht (ca. 75 Anfragen, ca. 2 Minuten). Bricht er ab, übernimmt der nächste Lauf die schon geladenen Städte (`data/staging/usc_lists.jsonl`, höchstens 3 Tage alt). Die Nutzungsbedingungen von USC erwähnen automatisierte Abrufe nicht ausdrücklich. Die Anwendung ist nur für den privaten Gebrauch gedacht. Wer das anders bewertet, kann die Quelle `usc` beim Import abwählen.
 
 ## Datenimport und Aktualisierung
 
@@ -222,9 +222,10 @@ Trennzeichen `,` oder `;`, Dezimalkomma wird akzeptiert. Ungültige Zeilen (unbe
 
 ## Datenmodell
 
-Veröffentlicht wird in zwei Teilen (`scripts/studiomap/publish.py`):
-- **`public/data/studios.json`:** Großraum Berlin mit allen Anbietern, im vollen Format (unten).
-- **`public/data/tiles/`:** reine Wellpass-Studios außerhalb Berlins in Kurzform, je Kachel von 1° × 1° eine Datei (`48_11.json` = 48–49° N, 11–12° O). Dazu kommt `index.json` mit Kachelliste, Aktivitäts- und Typnamen. Die App baut daraus dieselben Studio-Objekte (`src/lib/tiles.ts`).
+Veröffentlicht wird in drei Teilen (`scripts/studiomap/publish.py`):
+- **`public/data/studios.json`:** Großraum Berlin mit allen Anbietern und die Studios mit USC-Eintrag in Brandenburg, im vollen Format (unten).
+- **`public/data/tiles/`:** alle übrigen Studios. Reine Wellpass-Studios stehen in Kurzform, Studios mit USC-Eintrag im vollen Format unter `studio`. Je Kachel von 1° × 1° eine Datei (`48_11.json` = 48–49° N, 11–12° O). Dazu kommt `index.json` mit Kachelliste, Aktivitäts- und Typnamen. Die App baut daraus dieselben Studio-Objekte (`src/lib/tiles.ts`). Zuordnungsvorschläge nennen mit `cell` die Kachel, die für sie geladen werden muss.
+- **`public/data/texts/`:** lange Texte (Beschreibung, Wichtige Infos, Öffnungszeiten), nach Eintragsschlüssel auf 256 kleine Dateien verteilt. Beim Öffnen eines Studios lädt die App nur dessen Dateien (`src/lib/texts.ts`).
 
 `public/data/studios.json`:
 
@@ -284,7 +285,8 @@ data/raw/                 normalisierte Quelldaten des veröffentlichten Stands
 data/manual/              eigene Importdateien, Match-Entscheidungen
 data/WP-network/          Browser-Exporte des Wellpass-Gym-Finders (nicht versioniert)
 public/data/studios.json  veröffentlichter Datenbestand Berlin (vom Frontend gelesen)
-public/data/tiles/        Wellpass außerhalb Berlins, nach Kartenausschnitt geladen
+public/data/tiles/        übriges Deutschland, nach Kartenausschnitt geladen
+public/data/texts/        lange Texte, beim Öffnen eines Studios geladen
 ```
 
 ## Tests

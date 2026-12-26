@@ -38,6 +38,7 @@ from .io import now_iso
 from .normalize import (address_key, branch_hint, haversine_m, name_similarity,
                         same_address, split_street)
 from .records import SourceRecord
+from .sources.usc_details import is_text_ref
 
 MAX_CANDIDATE_DISTANCE_M = 250
 AUTO_MAX_DISTANCE_M = 120
@@ -232,7 +233,7 @@ def _provider_detail(r: SourceRecord) -> dict[str, Any]:
         if det.get("venueId"):
             d["url"] = f"https://urbansportsclub.com/de/venues/{det['venueId']}"
         for k in ("description", "importantInfo", "openingHours", "image"):
-            if det.get(k):
+            if det.get(k) and not is_text_ref(det[k]):  # ältere Abrufe enthalten nur den Verweis
                 d[k] = det[k]
     elif "activities" in r.extra:  # offizieller Gym-Finder: Aktivitätscodes bereits übersetzt
         d["activities"] = [{"name": n, "limits": None} for n in r.extra["activities"]]

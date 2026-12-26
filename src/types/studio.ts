@@ -123,6 +123,7 @@ export interface Studio {
   // openingHours?, images?, amenities?, courses? …
 }
 
+/** cell: Kachel des Studios, falls es nicht in der Kerndatei liegt */
 export interface MatchCandidate {
   id: string
   status: 'pending'
@@ -131,8 +132,8 @@ export interface MatchCandidate {
   nameSimilarity: number
   addressMatch: 'exact' | 'different' | 'unknown'
   reasons: string[]
-  urbanSportsClub: { key: string; name: string; street: string | null; district: string | null; studioId: string | null }
-  wellpass: { key: string; name: string; street: string | null; postalCode: string | null; studioId: string | null; approximate?: boolean }
+  urbanSportsClub: { key: string; name: string; street: string | null; district: string | null; studioId: string | null; cell?: string }
+  wellpass: { key: string; name: string; street: string | null; postalCode: string | null; studioId: string | null; approximate?: boolean; cell?: string }
 }
 
 export interface SourceMeta {
@@ -156,8 +157,10 @@ export interface Dataset {
   sources: SourceMeta[]
   /** veraltete Eintragsschlüssel → aktuelle (z. B. Fair for Fitness → offizieller Gym-Finder) */
   keyAliases?: Record<string, string>
-  /** Wellpass außerhalb Berlins liegt in Kacheln (public/data/tiles) */
+  /** Studios außerhalb von Berlin und Brandenburg liegen in Kacheln (public/data/tiles) */
   tiles?: { index: string; total: number }
+  /** im Browser: schon geladene Kacheln */
+  loadedCells?: ReadonlySet<string>
 }
 
 /** Kartenausschnitt in Grad */
@@ -185,8 +188,10 @@ export interface TileIndex {
   cells: Record<string, number>
 }
 
-/** Kurzform eines Wellpass-Studios in einer Kachel */
-export interface TileRecord {
+/** Eintrag einer Kachel: Kurzform (einfache Wellpass-Studios) oder ganzes Studio (mit USC-Eintrag) */
+export type TileRecord = CompactRecord | { studio: Studio }
+
+export interface CompactRecord {
   i: string
   n: string
   c: [number, number]
