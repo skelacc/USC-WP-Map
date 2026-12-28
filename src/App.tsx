@@ -27,7 +27,7 @@ import { decideMatch, getStatus, type ApiStatus } from '@/lib/importApi'
 import { applyDecisions, decisionFor, loadDecisions, memberKey, membersOf, saveDecisions, upsertDecision, type Decision } from '@/lib/merges'
 import { DEFAULT_USC_PLAN, activityCounts, applyView, planLabel, type UscPlan, type ViewStudio } from '@/lib/plans'
 import { SyncNotSetUp, loadSyncConfig, saveSyncConfig, syncNow, type SyncConfig } from '@/lib/sync'
-import { addNote, applyEdits, deleteNote, editNote, editOf, loadProfile, loadUserData, notesOf, ratingOf, saveProfile, saveUserData, setEdit, setRating, type UserData } from '@/lib/userdata'
+import { addNote, applyEdits, copyRatings, deleteNote, editNote, editOf, loadProfile, loadUserData, notesOf, ratingOf, saveProfile, saveUserData, setEdit, setRating, type UserData } from '@/lib/userdata'
 import { SwipeDownSheet } from '@/components/detail/SwipeDownSheet'
 import { loadTexts, type StudioTexts } from '@/lib/texts'
 import { cn } from '@/lib/utils'
@@ -66,11 +66,15 @@ export default function App() {
       return next
     })
   }, [])
-  const setProfile = useCallback((p: string) => {
-    const name = p.trim() || 'Ich'
-    saveProfile(name)
-    setProfileState(name)
-  }, [])
+  const setProfile = useCallback(
+    (p: string, takeRatings: boolean) => {
+      const name = p.trim() || 'Ich'
+      if (takeRatings) updateUserData((d) => copyRatings(d, profile, name))
+      saveProfile(name)
+      setProfileState(name)
+    },
+    [profile, updateUserData],
+  )
   const [query, setQuery] = useState('')
   const deferredQuery = useDeferredValue(query)
 
@@ -335,7 +339,7 @@ export default function App() {
       }
       setMessage(
         `${keys.length} Einträge zusammengeführt.` +
-          (syncConfig.token ? ' Wird mit GitHub synchronisiert.' : ' Nur auf diesem Gerät gespeichert – für andere Geräte: Einstellungen → Sync.'),
+          (syncConfig.token ? ' Wird mit GitHub synchronisiert.' : ' Nur auf diesem Gerät gespeichert – für andere Geräte: Einstellungen → Geräte abgleichen.'),
       )
     },
     [addDecision, closeMerge, mergeFor, syncConfig.token],
@@ -438,6 +442,7 @@ export default function App() {
           <div className="xl:order-last xl:ml-auto">
             <DataDialog
               dataset={dataset}
+              byId={allById}
               api={api}
               onDataChanged={reload}
               decisions={decisions}
@@ -451,6 +456,8 @@ export default function App() {
               }}
               profile={profile}
               onProfileChange={setProfile}
+              plan={plan}
+              onPlanChange={setPlan}
               syncConfig={syncConfig}
               onSyncConfigChange={setSyncConfig}
               onSync={runSync}
@@ -471,6 +478,7 @@ export default function App() {
               }}
               onRejectCandidate={rejectPair}
               onShowStudio={(id) => whenLoaded([id], () => showStudio(id))}
+              onLoadStudios={(ids) => whenLoaded(ids, () => {})}
             />
           </div>
         </div>

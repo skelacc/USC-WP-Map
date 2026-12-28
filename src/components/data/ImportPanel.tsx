@@ -241,7 +241,7 @@ function ReportView({ report }: { report: ImportReport }) {
           <DiffList title="Neu hinzugekommen" items={d.added} total={d.totals?.added} />
           <DiffList title="Entfernt" items={d.removed} total={d.totals?.removed} />
           <DiffList title="Anbieter geändert" items={d.providersChanged} total={d.totals?.providersChanged} />
-          {!!report.matchCandidates && <p className="text-xs">{report.matchCandidates} unsichere Zuordnungen warten auf Prüfung (Reiter „Zuordnungen“ nach dem Übernehmen).</p>}
+          {!!report.matchCandidates && <p className="text-xs">{report.matchCandidates} unsichere Zuordnungen warten auf Prüfung (nach dem Übernehmen unter „Doppelte Studios“).</p>}
         </>
       )}
       {Object.entries(report.sources).some(([, s]) => s.errors?.length) && (

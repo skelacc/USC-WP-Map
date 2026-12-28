@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { ProviderDetail } from '@/types/studio'
 import { buildStudio, singleFromDetail } from './merges'
 import { issueBody, parseIssueBody } from './sync'
-import { EMPTY_USERDATA, addNote, applyEdits, deleteNote, editNote, editOf, mergeUserData, notesOf, ratingOf, setEdit, setRating } from './userdata'
+import { EMPTY_USERDATA, addNote, applyEdits, copyRatings, deleteNote, editNote, editOf, mergeUserData, notesOf, ownStudios, ratingCount, ratingOf, setEdit, setRating } from './userdata'
 
 const det = (p: 'urbanSportsClub' | 'wellpass', id: string, name: string): ProviderDetail => ({
   sourceId: id, source: 'official', key: `${p}:official:${id}`, name, url: null,
@@ -74,5 +74,30 @@ describe('Bewertungen, Notizen, Korrekturen', () => {
     expect(ratingOf(m, 'Martin', u)).toBe('dislike')
     // Hin- und Rückweg über das Issue-Format
     expect(parseIssueBody(issueBody({ decisions: [], userdata: m })).userdata).toEqual(m)
+  })
+  describe('Profil (#25)', () => {
+    let d = setRating(EMPTY_USERDATA, 'Ich', u, 'like')
+    d = setRating(d, 'Ich', w, 'dislike')
+    d = addNote(d, w, 'Nur mit Termin', 'Ich')
+
+    it('listet Favoriten, Ausgeblendete und Notizen nur für dieses Profil', () => {
+      const own = ownStudios(d, 'Ich', [u, w])
+      expect([own.liked, own.hidden, own.noted].map((l) => l.map((s) => s.id))).toEqual([['usc-1'], ['wp-a'], ['wp-a']])
+      expect(own.missing).toBe(0)
+      expect(ownStudios(d, 'Anna', [u, w])).toEqual({ liked: [], hidden: [], noted: [], missing: 0 })
+    })
+    it('zählt, was gerade nicht geladen ist, und lässt Zurückgenommenes weg', () => {
+      expect(ownStudios(d, 'Ich', [u]).missing).toBe(1)
+      const reset = deleteNote(setRating(d, 'Ich', w, null), notesOf(d, w)[0].id)
+      expect(ownStudios(reset, 'Ich', [u, w])).toMatchObject({ hidden: [], noted: [], missing: 0 })
+      expect(ratingCount(reset, 'Ich')).toBe(1)
+    })
+    it('nimmt Bewertungen beim Umbenennen mit, auch über den Abgleich hinweg', () => {
+      const renamed = mergeUserData(copyRatings(d, 'Ich', 'Martin'), d)
+      expect(ratingOf(renamed, 'Martin', u)).toBe('like')
+      expect(ratingOf(renamed, 'Martin', w)).toBe('dislike')
+      expect(ratingOf(renamed, 'Ich', u)).toBe('like')
+      expect(copyRatings(d, 'Neu', 'Martin')).toBe(d)
+    })
   })
 })

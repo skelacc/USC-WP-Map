@@ -39,7 +39,7 @@ Farbe **und** Form unterscheiden die Kategorien, damit sie auch bei Farbsehschw�
 - **Ausschnitt** (Standard): Liste, Zähler in den Filtern und Aktivitätszahlen beziehen sich auf den sichtbaren Kartenausschnitt. Die Suche läuft über alles Geladene. Liegen Treffer außerhalb, nennt die Liste deren Anzahl und bietet „Hinzoomen“ oder „Alle zeigen“ an.
 - **Alle**: Liste, Suche und Zähler über alle Studios in Deutschland. Dafür werden alle Wellpass-Daten geladen (ca. 0,6 MB). Beim Tippen zoomt die Karte auf die Treffer.
 
-**Laden** (Einstellungen → Daten): Berlin mit allen Anbietern ist sofort da (ca. 350 KB), ebenso die Studios mit USC-Eintrag in Brandenburg. Alles andere liegt in Kacheln von 1° × 1° und wird standardmäßig nur für den Kartenausschnitt nachgeladen. Wahlweise lädt die App beim Start gleich alles.
+**Laden** (Einstellungen → „Ganz Deutschland sofort laden“): Berlin mit allen Anbietern ist sofort da (ca. 350 KB), ebenso die Studios mit USC-Eintrag in Brandenburg. Alles andere liegt in Kacheln von 1° × 1° und wird standardmäßig nur für den Kartenausschnitt nachgeladen. Wahlweise lädt die App beim Start gleich alles.
 
 **Details:** Bei zusammengeführten Studios gibt es Tabs **Übersicht | USC | Wellpass** mit allen Angaben je Anbieter: Name dort, Adresse, Website, Telefon, Bewertung, Plus-Kennzeichen, **Besuche pro Monat je Stufe (S/M/L/XL)** und **Aktivitäten mit Verfügbarkeit in deiner Stufe** (z. B. „M: 4× / Monat“, „erst ab L“).
 
@@ -48,18 +48,23 @@ Farbe **und** Form unterscheiden die Kategorien, damit sie auch bei Farbsehschw�
 - **Beliebig viele Einträge:** Mit „Mit anderen Einträgen zusammenführen…“ bzw. „Weitere hinzufügen“ wählst du mehrere Einträge in der Nähe aus (mit Suche), **auch vom selben Anbieter**. Ein Beispiel ist eine Einrichtung, die bei USC mit je einem Eintrag für Tanzen, Fitness usw. gelistet ist. Die Details zeigen dann je Eintrag einen Tab („USC 1“, „USC 2“, „Wellpass“) und in der Übersicht alle Aktivitäten aller Anbieter.
 - **Angaben wählen:** Im Dialog legst du fest, welcher **Name** (USC, Wellpass oder eigener), welche **Adresse**, welche **Position** und welche **Website** gelten.
 - **Ändern und trennen:** Zusammengeführte Studios lassen sich über „Angaben ändern“ anpassen oder über „Trennen“ wieder aufteilen. Das geht auch bei automatischen Zuordnungen.
-- **Speicherort und Sync zwischen Geräten:** Entscheidungen liegen zunächst im Browser des Geräts. Unter **Einstellungen → Sync** gibt es zwei Wege:
-  - **Automatisch über GitHub:** Die App speichert sie im Issue „Studio Map: Zuordnungen (Sync)“ deines Repositorys. **Lesen** klappt ohne Anmeldung, weil das Repository öffentlich ist; jedes Gerät übernimmt beim Start den Stand. **Schreiben** braucht auf dem jeweiligen Gerät einmalig einen Fine-grained Token. Den erstellst du unter GitHub → Settings → Developer settings → Fine-grained tokens, mit Zugriff nur auf dieses Repository und der Berechtigung *Issues: Read and write*. Der Token bleibt im Browser. Zusammengeführt wird je Studio-Paar, bei Widersprüchen gilt die neuere Entscheidung. Das Issue ist öffentlich sichtbar, enthält aber nur Studio-IDs und gewählte Namen.
+- **Speicherort und Sync zwischen Geräten:** Entscheidungen liegen zunächst im Browser des Geräts. Unter **Einstellungen → Geräte abgleichen** gibt es zwei Wege:
+  - **Automatisch über GitHub:** Die App speichert sie im Issue „Studio Map: Zuordnungen (Sync)“ deines Repositorys. **Lesen** klappt ohne Anmeldung, weil das Repository öffentlich ist; jedes Gerät übernimmt beim Start den Stand. **Schreiben** braucht auf dem jeweiligen Gerät einmalig einen Fine-grained Token. Den erstellst du unter GitHub → Settings → Developer settings → Fine-grained tokens, mit Zugriff nur auf dieses Repository und der Berechtigung *Issues: Read and write*. Der Token bleibt im Browser. Zusammengeführt wird je Studio-Paar, bei Widersprüchen gilt die neuere Entscheidung. Das Issue ist öffentlich sichtbar. Es enthält Studio-IDs, Bewertungen, Notizen, Korrekturen und die gewählten Namen.
   - **Per Datei:** Auf einem Gerät exportieren, auf dem anderen importieren (wird zusammengeführt, nichts geht verloren).
   - Unter `npm run dev` landen Entscheidungen zusätzlich in `data/manual/match_decisions.json`.
 
 **Notizen** (in den Details): Eigene Notizen stehen rechts. **⋮** daneben klappt **Bearbeiten** und **Löschen** (zweistufig) auf, geänderte Notizen zeigen „bearbeitet am …“. Fremde Notizen haben kein Menü. Beim Sync gewinnt je Notiz der neuere Stand.
 
-**Einstellungen & Info** (Zahnrad oben rechts; der zuletzt geöffnete Tab und die Scrollposition werden gemerkt, nach einem Zusammenführen aus den Einstellungen öffnen sie sich wieder):
-- **Info:** wichtige Hinweise zur Aussagekraft der Daten (Wellpass unvollständig, USC-Limits gelten für Privatmitgliedschaften, Plus, Lücken) und Datenstand.
-- **Sync:** wie oben beschrieben.
-- **Zuordnungen:** offene Vorschläge.
-- **Daten:** Quellen, Aktualisierung (nur unter `npm run dev`) und Import eigener Dateien.
+**Einstellungen** (Zahnrad oben rechts): eine Übersicht nach Aufgaben, jede Zeile öffnet eine Seite mit einem Thema. Offene Seite und Scrollposition werden gemerkt, nach einem Zusammenführen geht es dort weiter.
+- **Für dich:**
+  - **Profil:** Name (beim Umbenennen kommen die Bewertungen auf Wunsch mit), USC-Stufe (dieselbe wie in der Filterleiste) und deine Favoriten, ausgeblendeten Studios und Studios mit eigenen Notizen zum Antippen.
+  - **Geräte abgleichen:** wie oben beschrieben.
+  - **Darstellung:** System, hell oder dunkel.
+- **Studios:**
+  - **Doppelte Studios:** offene Vorschläge. **Vergleichen** klappt beide Einträge nebeneinander auf: Adresse, Entfernung, Website, Telefon, Aktivitäten, Mitgliedschaft, Bild, Texte und Links. Steht ein Eintrag schon in einem anderen Studio, sagt ein Hinweis das dazu.
+  - **Ganz Deutschland sofort laden**
+- **Hilfe:** „Gut zu wissen“ und „Datenstand und Quellen“.
+- **App:** auf den Startbildschirm legen, teilen und „Daten pflegen“ (Aktualisierung und Import, nur unter `npm run dev`).
 
 **Weitere Funktionen:**
 - Fehlertolerante Suche (Tippfehler, fehlende Leerzeichen und Bindestriche, Umlaute).
@@ -218,7 +223,7 @@ Trennzeichen `,` oder `;`, Dezimalkomma wird akzeptiert. Ungültige Zeilen (unbe
 
 **Entfernte Studios:** Was ein Anbieter nicht mehr listet, verschwindet von der Karte und bleibt in `data/raw/removed.json` vermerkt (`removed.py`). Kommt es zurück, gelten frühere Zusammenführungen weiter, auch wenn der Anbieter eine neue ID vergibt (gleicher Name, höchstens 150 m entfernt).
 
-**Manuelle Entscheidungen:** In der App unter „Daten“ → „Zuordnungen“ oder in der Detailansicht („Gleiches Studio“ / „Verschiedene Studios“, bzw. „Zuordnung lösen“ bei automatisch zusammengeführten Studios). Per Kommandozeile geht es mit `npm run data:decide -- "<Paar-ID>" confirm|reject|reset`. Die Entscheidungen liegen in `data/manual/match_decisions.json`, haben Vorrang vor dem Algorithmus und bleiben über spätere Importe erhalten. Bestätigte Paare erhalten `matchConfidence: "verified"`.
+**Manuelle Entscheidungen:** In der App unter Einstellungen → „Doppelte Studios“ oder in der Detailansicht („Gleiches Studio“ / „Verschiedene Studios“, bzw. „Zuordnung lösen“ bei automatisch zusammengeführten Studios). Per Kommandozeile geht es mit `npm run data:decide -- "<Paar-ID>" confirm|reject|reset`. Die Entscheidungen liegen in `data/manual/match_decisions.json`, haben Vorrang vor dem Algorithmus und bleiben über spätere Importe erhalten. Bestätigte Paare erhalten `matchConfidence: "verified"`.
 
 ## Datenmodell
 

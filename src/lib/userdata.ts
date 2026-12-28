@@ -82,6 +82,43 @@ export function ratingOf(d: UserData, profile: string, s: Studio): Rating | null
   return newest(d.ratings[profile], keysOfStudio(s))?.value ?? null
 }
 
+const keysRated = (d: UserData, profile: string, value: Rating) => Object.entries(d.ratings[profile] ?? {}).flatMap(([k, e]) => (e.value === value ? [k] : []))
+
+/** Hat dieses Profil gerade gültige Bewertungen? */
+export const ratingCount = (d: UserData, profile: string) => keysRated(d, profile, 'like').length + keysRated(d, profile, 'dislike').length
+
+/** Eigene Bewertungen beim Umbenennen mitnehmen. Der alte Name behält seine, sonst brächte sie der Abgleich ohnehin zurück. */
+export function copyRatings(d: UserData, from: string, to: string): UserData {
+  if (from === to || !d.ratings[from]) return d
+  return mergeUserData(d, { ...EMPTY_USERDATA, ratings: { [to]: d.ratings[from] } })
+}
+
+export interface OwnStudios {
+  liked: Studio[]
+  hidden: Studio[]
+  noted: Studio[]
+  /** bewertet oder notiert, aber in einer noch nicht geladenen Region (oder nicht mehr im Bestand) */
+  missing: number
+}
+
+/** Alles, was unter diesem Profil bewertet oder notiert ist, nach Namen sortiert. */
+export function ownStudios(d: UserData, profile: string, studios: Studio[]): OwnStudios {
+  const wanted = new Set([...keysRated(d, profile, 'like'), ...keysRated(d, profile, 'dislike')])
+  for (const [k, list] of Object.entries(d.notes)) if (list.some((n) => !n.deleted && n.author === profile)) wanted.add(k)
+  const out: OwnStudios = { liked: [], hidden: [], noted: [], missing: 0 }
+  if (!wanted.size) return out
+  for (const s of studios) {
+    const keys = keysOfStudio(s).filter((k) => wanted.has(k))
+    if (!keys.length) continue
+    for (const k of keys) wanted.delete(k)
+    const rating = ratingOf(d, profile, s)
+    if (rating) out[rating === 'like' ? 'liked' : 'hidden'].push(s)
+    if (notesOf(d, s).some((n) => n.author === profile)) out.noted.push(s)
+  }
+  for (const list of [out.liked, out.hidden, out.noted]) list.sort((a, b) => a.name.localeCompare(b.name, 'de'))
+  return { ...out, missing: wanted.size }
+}
+
 export function setRating(d: UserData, profile: string, s: Studio, value: Rating | null): UserData {
   const keys = keysOfStudio(s)
   const mine = { ...(d.ratings[profile] ?? {}) }
