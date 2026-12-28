@@ -1,10 +1,11 @@
 // hub-925: „Zum Startbildschirm hinzufügen“ in der App selbst, nicht nur im Browsermenü.
-// - In den Einstellungen dauerhaft (`InstallButton`): Chrome/Edge öffnen ihren eigenen Dialog, iPhone/iPad und Firefox
+// - In den Einstellungen dauerhaft (`InstallRow`): Chrome/Edge öffnen ihren eigenen Dialog, iPhone/iPad und Firefox
 //   bekommen eine kurze Anleitung, weil es dort keine Schnittstelle gibt.
 // - Einmal als Fenster nach echter Nutzung (`InstallNudge`): 3 Tage, 60 s auf der Seite, nach „Später“ 30 Tage Ruhe.
 // Läuft die Seite schon als installierte App, gibt es beides nicht.
 import { useEffect, useState } from 'react'
-import { Download } from 'lucide-react'
+import { Download, Smartphone } from 'lucide-react'
+import { SettingsRow } from '@/components/data/SettingsList'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useInstallPrompt } from '@/hooks/useInstallPrompt'
@@ -60,23 +61,14 @@ function InstallDialog({ open, onClose, later = false }: { open: boolean; onClos
   )
 }
 
-/** Eintrag im Kopf der Einstellungen */
-export function InstallButton() {
+/** Zeile in den Einstellungen; fehlt, wo sich nichts installieren lässt */
+export function InstallRow() {
   const { available, install, show } = useInstallOption()
   const [open, setOpen] = useState(false)
   if (!show) return null
   return (
     <>
-      {/* hub-530: am Handy nur das Symbol, sonst passt der Kopf mit „Teilen“ nicht in eine Zeile */}
-      <Button
-        variant="ghost"
-        className="h-11 min-w-11"
-        aria-label="Zum Startbildschirm"
-        title="Zum Startbildschirm"
-        onClick={() => (available ? void install() : setOpen(true))}
-      >
-        <Download /> <span className="hidden sm:inline">Zum Startbildschirm</span>
-      </Button>
+      <SettingsRow icon={<Smartphone />} title="Zum Startbildschirm" sub="Öffnet sich dann wie eine App" onClick={() => (available ? void install() : setOpen(true))} />
       <InstallDialog open={open} onClose={() => setOpen(false)} />
     </>
   )

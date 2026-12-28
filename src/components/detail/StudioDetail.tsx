@@ -7,12 +7,14 @@ import { CATEGORY_META, SOURCE_LABEL, categoryOf } from '@/lib/categories'
 import { distanceM, formatDistance, type LatLng } from '@/lib/geo'
 import { memberKey, membersOf } from '@/lib/merges'
 import { USC_PLANS, formatLimit, minActivityPlan, minUscPlan, planLabel, planSize, type UscPlan, type ViewStudio } from '@/lib/plans'
+import { addressLines, shortUrl } from '@/lib/studioText'
 import type { StudioTexts } from '@/lib/texts'
 import { HIGHLIGHT_ROW, TEXT_TONE, WARN_CARD } from '@/lib/tones'
 import { cn } from '@/lib/utils'
-import type { Activity, Address, MatchCandidate, Member, ProviderDetail, ProviderKey, Studio } from '@/types/studio'
+import type { Activity, MatchCandidate, Member, ProviderDetail, ProviderKey, Studio } from '@/types/studio'
 import { ProviderBadges } from '../ProviderBadges'
 import { ConfirmButton } from '@/components/ui/confirm-button'
+import { LongTexts } from './LongTexts'
 import { EditDialog, NotesSection, RatingButtons, UserHint } from './PersonalSection'
 import type { EditField, Note, Rating } from '@/lib/userdata'
 
@@ -23,14 +25,6 @@ function formatDate(iso: string | null | undefined) {
   if (!iso) return 'unbekannt'
   const d = new Date(iso)
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('de-DE')
-}
-
-function addressLines(a?: Address | null) {
-  if (!a) return ['Adresse unbekannt', '']
-  const place = [[a.postalCode, a.city].filter(Boolean).join(' '), a.district, a.region].filter(Boolean).join(' · ')
-  // Der Wellpass-Gym-Finder liefert keine Straße – dann den Ort als Hauptzeile
-  if (!a.street) return place ? [place, 'Straße unbekannt (siehe Gym-Finder bzw. Route)'] : ['Adresse unbekannt', '']
-  return [a.approximate ? `ca. ${a.street}` : a.street, a.approximate ? [place, 'Adresse aus der Kartenposition ermittelt'].filter(Boolean).join(' · ') : place]
 }
 
 interface Props {
@@ -252,7 +246,7 @@ function Overview(props: Props) {
           {Object.keys(props.editValues).length > 0 && <span className="text-xs text-muted-foreground">(bearbeitet)</span>}
         </Button>
       ) : (
-        <p className="text-[11px] text-muted-foreground">Angaben korrigieren ist auf Geräten mit Sync-Token möglich (Einstellungen → Sync).</p>
+        <p className="text-[11px] text-muted-foreground">Angaben korrigieren ist auf Geräten mit Sync-Token möglich (Einstellungen → Geräte abgleichen).</p>
       )}
       {editing && <EditDialog current={current} original={original} onSave={(v) => { props.onSaveEdit(v); setEditing(false) }} onClose={() => setEditing(false)} />}
 
@@ -330,7 +324,7 @@ function Contact({ website, phone }: { website?: string | null; phone?: string |
       {website && (
         <a href={website} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-primary hover:underline">
           <Globe className="size-4 shrink-0" />
-          <span className="truncate">{website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+          <span className="truncate">{shortUrl(website)}</span>
         </a>
       )}
       {phone && (
@@ -358,7 +352,7 @@ function ProviderSection({
   plan: UscPlan
   highlight: string[]
   compact?: boolean
-  texts?: { description?: string; importantInfo?: string; openingHours?: string }
+  texts?: StudioTexts[string]
 }) {
   const size = planSize(plan)
   const [l1, l2] = addressLines(d.address)
@@ -389,24 +383,7 @@ function ProviderSection({
         )}
       </div>
       {d.image && <img src={d.image} alt="" loading="lazy" className="aspect-video w-full rounded-md object-cover" />}
-      {texts?.importantInfo && (
-        <details className="rounded-md bg-muted/60 p-2 text-xs" open>
-          <summary className="cursor-pointer font-semibold">Wichtige Infos</summary>
-          <p className="mt-1 whitespace-pre-line text-muted-foreground">{texts.importantInfo.replace(/\n\n/g, '\n')}</p>
-        </details>
-      )}
-      {texts?.openingHours && (
-        <details className="rounded-md bg-muted/60 p-2 text-xs">
-          <summary className="cursor-pointer font-semibold">Öffnungszeiten</summary>
-          <p className="mt-1 whitespace-pre-line text-muted-foreground">{translateDays(texts.openingHours)}</p>
-        </details>
-      )}
-      {texts?.description && (
-        <details className="rounded-md bg-muted/60 p-2 text-xs">
-          <summary className="cursor-pointer font-semibold">Beschreibung</summary>
-          <p className="mt-1 whitespace-pre-line text-muted-foreground">{texts.description}</p>
-        </details>
-      )}
+      <LongTexts texts={texts} />
       {!compact && (
         <>
           {d.name !== studioName && <p className="text-xs text-muted-foreground">Dort gelistet als „{d.name}“</p>}
@@ -465,9 +442,4 @@ function ProviderSection({
       </p>
     </div>
   )
-}
-
-const DAYS: Record<string, string> = { Monday: 'Mo', Tuesday: 'Di', Wednesday: 'Mi', Thursday: 'Do', Friday: 'Fr', Saturday: 'Sa', Sunday: 'So' }
-function translateDays(t: string) {
-  return t.replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g, (d) => DAYS[d])
 }
