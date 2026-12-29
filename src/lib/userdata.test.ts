@@ -24,7 +24,7 @@ describe('Bewertungen, Notizen, Korrekturen', () => {
   it('Notizen hinzufügen, löschen', () => {
     let d = addNote(EMPTY_USERDATA, u, 'Massage kostet 20 € Zuzahlung', 'Martin')
     expect(notesOf(d, u).map((n) => n.text)).toEqual(['Massage kostet 20 € Zuzahlung'])
-    d = deleteNote(d, notesOf(d, u)[0].id)
+    d = deleteNote(d, notesOf(d, u)[0].id, 'Martin')
     expect(notesOf(d, u)).toHaveLength(0)
   })
   describe('eigene Notizen bearbeiten (#5)', () => {
@@ -43,8 +43,16 @@ describe('Bewertungen, Notizen, Korrekturen', () => {
       expect(editNote(start, note.id, 'Anders', 'Anna')).toEqual(start)
       expect(editNote(start, note.id, '  ', 'Martin')).toEqual(start)
       expect(editNote(start, note.id, note.text, 'Martin')).toEqual(start)
-      const gone = deleteNote(start, note.id)
+      const gone = deleteNote(start, note.id, 'Martin')
       expect(editNote(gone, note.id, 'Anders', 'Martin')).toEqual(gone)
+    })
+
+    it('löscht nur eigene Notizen und erhält fremde sowie bereits gelöschte unverändert', () => {
+      expect(deleteNote(start, note.id, 'Anna')).toEqual(start)
+      const gone = deleteNote(start, note.id, 'Martin')
+      expect(notesOf(gone, u)).toEqual([])
+      expect(gone.notes['urbanSportsClub:official:1'][0]).toMatchObject({ id: note.id, deleted: true })
+      expect(deleteNote(gone, note.id, 'Martin')).toEqual(gone)
     })
 
     it('der neuere Stand gewinnt beim Sync, egal in welcher Richtung', () => {
@@ -88,7 +96,7 @@ describe('Bewertungen, Notizen, Korrekturen', () => {
     })
     it('zählt, was gerade nicht geladen ist, und lässt Zurückgenommenes weg', () => {
       expect(ownStudios(d, 'Ich', [u]).missing).toBe(1)
-      const reset = deleteNote(setRating(d, 'Ich', w, null), notesOf(d, w)[0].id)
+      const reset = deleteNote(setRating(d, 'Ich', w, null), notesOf(d, w)[0].id, 'Ich')
       expect(ownStudios(reset, 'Ich', [u, w])).toMatchObject({ hidden: [], noted: [], missing: 0 })
       expect(ratingCount(reset, 'Ich')).toBe(1)
     })
