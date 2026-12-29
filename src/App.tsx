@@ -404,7 +404,7 @@ export default function App() {
       profile={profile}
       onAddNote={(t) => updateUserData((d) => addNote(d, activeFull, t, profile))}
       onEditNote={(id, t) => updateUserData((d) => editNote(d, id, t, profile))}
-      onDeleteNote={(id) => updateUserData((d) => deleteNote(d, id))}
+      onDeleteNote={(id) => updateUserData((d) => deleteNote(d, id, profile))}
       canEditEntries={!!syncConfig.token || api.available}
       editValues={editOf(userData, activeFull)}
       onSaveEdit={(v) => updateUserData((d) => setEdit(d, activeFull, v, profile))}

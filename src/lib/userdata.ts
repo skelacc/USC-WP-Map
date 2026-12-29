@@ -150,9 +150,9 @@ export function editNote(d: UserData, id: string, text: string, author: string):
   return { ...d, notes }
 }
 
-export function deleteNote(d: UserData, id: string): UserData {
+export function deleteNote(d: UserData, id: string, author: string): UserData {
   const notes: UserData['notes'] = {}
-  for (const [k, list] of Object.entries(d.notes)) notes[k] = list.map((n) => (n.id === id ? { ...n, deleted: true, at: now() } : n))
+  for (const [k, list] of Object.entries(d.notes)) notes[k] = list.map((n) => (n.id === id && n.author === author && !n.deleted ? { ...n, deleted: true, at: now() } : n))
   return { ...d, notes }
 }
 
